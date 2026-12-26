@@ -29,6 +29,8 @@ export function bindWebInput(game:VigilView,canvas:HTMLCanvasElement){
         const x=(e.clientX-rect.left-rect.width/2)/k+VW/2;
         const y=(e.clientY-rect.top-rect.height/2)/k+VH/2;
         const type=e.type==='pointerdown'?'down':e.type==='pointermove'?'move':'up';
+        // Some touch browsers only grant audio playback on release.
+        if(e.type==='pointerup'&&game.sound.needsGesture)game.sound.unlock();
         if(type==='down'){
             if(x<0||y<0||x>VW||y>VH||e.button!==0)return;
             canvas.focus({preventScroll:true});

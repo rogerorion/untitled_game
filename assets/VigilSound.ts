@@ -19,21 +19,28 @@ export class VigilSound {
     private level=1;
     loadVoices(bank:VoiceBank){
         this.bank=bank;
+        // Start the score as soon as the title is ready, even before a keypress.
+        // A suspended context can be resumed by the title's sound button.
+        if(bank.music){
+            this.unlock();
+            const a=this.audio;
+            if(a)this.decode(a,bank.music).then(buffer=>{
+                if(a!==this.audio)return;
+                this.score=buffer;this.playScore();
+            }).catch(()=>console.warn('Music unavailable. Dialogue remains active.'));
+        }
         this.prepare();
+    }
+    private async decode(a:AudioContext,mp3:string){
+        const bytes=Uint8Array.from(atob(mp3),ch=>ch.charCodeAt(0));
+        return a.decodeAudioData(bytes.buffer);
     }
     private prepare(){
         const a=this.audio;
-        if(!a||!this.bank||this.decoding||this.voiceBuffer)return;
+        // Keep the much larger narration buffer out of the title's startup path.
+        if(!a||!this.bank||!this.line||this.decoding||this.voiceBuffer)return;
         this.decoding=true;
-        const decode=async (mp3:string)=>{
-            const bytes=Uint8Array.from(atob(mp3),ch=>ch.charCodeAt(0));
-            return a.decodeAudioData(bytes.buffer);
-        };
-        if(this.bank.music)decode(this.bank.music).then(buffer=>{
-            if(a!==this.audio)return;
-            this.score=buffer;this.playScore();
-        }).catch(()=>console.warn('Music unavailable. Dialogue remains active.'));
-        decode(this.bank.mp3).then(buffer=>{
+        this.decode(a,this.bank.mp3).then(buffer=>{
             if(a!==this.audio)return;
             this.voiceBuffer=buffer;
             this.playCurrent();
@@ -45,9 +52,11 @@ export class VigilSound {
     mix(section:Section, level:number){
         const change=section!==this.section;
         if(!change&&this.level===level)return;
+        // The title and opening use the same loop. Keep its playhead on Start.
+        const carry=this.section==='title'&&section==='road';
         this.level=level;
         this.section=section;
-        if(change)this.playScore();
+        if(change&&!carry)this.playScore();
         else this.duck();
     }
     private playScore(){
@@ -59,7 +68,6 @@ export class VigilSound {
             old.gain.gain.setTargetAtTime(0,a.currentTime,.07);
             old.source.stop(a.currentTime+.35);
         }
-        if(this.section==='title')return;
         const source=a.createBufferSource(),gain=a.createGain();
         source.buffer=this.score;
         // Loop in the quiet tail. At the west gate let the final chord decay once.
@@ -78,8 +86,8 @@ export class VigilSound {
     }
     private duck(fadeIn=false){
         if(!this.audio||!this.track)return;
-        const target=Math.min(this.level,this.player ? .36 : this.line ? .58 : 1);
-        const smoothing=fadeIn ? .12 : (this.player||!target) ? .025 : .48;
+        const target=Math.min(this.level,this.player ? .36 : this.line ? .58 : this.section==='title' ? .65 : 1);
+        const smoothing=fadeIn&&this.section==='title' ? .55 : fadeIn ? .12 : (this.player||!target) ? .025 : .48;
         this.track.gain.gain.setTargetAtTime(target,this.audio.currentTime,smoothing);
     }
     private updateMaster(){
@@ -109,8 +117,10 @@ export class VigilSound {
     }
     speak(line=''){
         this.line=line.replace(/\n/g,'');
+        this.prepare();
         this.playCurrent();
     }
+    get needsGesture(){return !this.audio||this.audio.state==='suspended'}
     get duration(){return this.bank?.cues[this.line]?.[1]??0}
     get preparingVoice(){return !!this.audio&&!this.muted&&!this.failed&&!this.voiceBuffer}
     get speaking(){return !!this.player||this.paused}

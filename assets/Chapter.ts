@@ -34,6 +34,11 @@ export const direction=(x:number,y:number)=>Math.abs(x)>Math.abs(y)?x<0?1:2:y<0?
 export const axis=[[0,1],[-1,0],[1,0],[0,-1]];
 type Mode='intro'|'gears'|'bells'|'seal'|'title'|'play'|'talk'|'journal'|'death'|'end'|'pause';
 
+// Minimum reading times for the field, festival, vigil and final night.
+const introSeconds=[9.5,10.5,10.5,11];
+const afterNarration=2.8;
+const ease=(t:number)=>{const u=clamp(t,0,1);return u*u*(3-2*u)};
+
 export class Chapter {
     world=surface(VW,VH);
     map:PilgrimMap|ForestMap;
@@ -51,7 +56,14 @@ export class Chapter {
     path:number[][]=[]; auto=false;
     loot=0; area='圣所石阶'; changed=0;
     forestUnlocked=false;
-    private introWait=0;
+    private introAge=0;
+    private quietTime=0;
+    get introDuration(){return Math.max(introSeconds[this.line],this.sound.duration+afterNarration)}
+    get introBlend(){return ease(this.introAge/1.35)}
+    get introOpacity(){
+        const remaining=Math.max(this.introDuration-this.elapsed,afterNarration-this.quietTime);
+        return Math.min(ease(this.introAge/.95),ease(remaining/1.15))
+    }
     private readSigns=new Set<string>();
     constructor(public art:Art) {
         this.map=new PilgrimMap(this.world,art);
@@ -90,17 +102,13 @@ export class Chapter {
     say(msg:string){this.toast=msg;this.toastTime=2}
     stop(){this.buffered='';this.keys.clear();this.path=[];this.auto=false;this.stick=null;this.moving=false}
     intro(i:number){
-        this.stop();this.elapsed=0;this.introWait=0;this.note=false;
+        // Replay restarts the reading clock without blanking the same picture.
+        if(this.mode!=='intro'||this.line!==i)this.introAge=0;
+        this.stop();this.elapsed=this.quietTime=0;this.note=false;
         if(i>=prologue.length){this.cameraX=968;this.cameraY=54;this.begin();return}
         this.mode='intro';this.line=i;this.lines=prologue;
         this.sound.speak(prologue[i]);
         if(i===1)this.sound.bell();
-        this.panIntro();
-    }
-    private panIntro(){
-        const [x,y,dx]=[[576,65,8],[292,77,6],[996,24,-6],[942,46,5]][this.line];
-        this.cameraX=x+Math.min(6,this.elapsed)*dx;
-        this.cameraY=y+Math.min(6,this.elapsed)*2;
     }
     enterForest(){
         this.stop();this.street=null;
@@ -240,8 +248,10 @@ export class Chapter {
     key(key:string, down=true){
         if(!down){this.keys.delete(key);return}
         if(this.keys.has(key))return;
-        this.keys.add(key);this.sound.unlock();
-        if(key==='KeyM'){this.sound.toggle();return}
+        this.keys.add(key);
+        const enableTitleMusic=this.mode==='title'&&this.sound.needsGesture&&!this.sound.muted;
+        this.sound.unlock();
+        if(key==='KeyM'){if(!enableTitleMusic)this.sound.toggle();return}
         if(this.mode==='talk'&&key==='KeyR'){this.sound.speak(this.lines[this.line]);return}
         const confirm=['KeyE','Enter','Space','KeyJ'].includes(key);
         if(this.mode==='title'){
@@ -299,12 +309,14 @@ export class Chapter {
             if(s&&s.id===id){s.dx=x-s.x;s.dy=y-s.y}
             return;
         }
-        this.sound.unlock();this.touch=mobile;
+        this.touch=mobile;
+        if(this.mode==='title'&&x>=299&&y<34){this.tap('KeyM');return}
+        this.sound.unlock();
         if(this.mode==='title'&&this.forestUnlocked&&y>=163&&y<=189&&x>=120&&x<=264){
             this.tap('Digit2');return
         }
         if(this.mode==='intro'){
-            this.tap(x>350&&y<32?'KeyM':x<108&&y>178?'KeyR':x>290&&y>178?'Escape':'Enter');return
+            this.tap(x>=348&&y<35?'KeyM':x<108&&y>178?'KeyR':x>290&&y>178?'Escape':'Enter');return
         }
         if(this.mode==='gears'){
             if(y<63&&x>272)this.tap('Escape');
@@ -516,10 +528,11 @@ export class Chapter {
         if(this.mode==='intro'){
             // On cold loads, give the first spoken line time to decode. If
             // loading fails, the cinematic can still play through on subtitles.
-            if(this.sound.preparingVoice&&this.introWait<6){this.introWait+=dt;return}
-            this.elapsed+=dt;this.panIntro();
-            const duration=this.sound.duration||Math.max(4,this.lines[this.line].length*.21);
-            if(this.elapsed>=duration+.55&&!this.sound.speaking)this.intro(this.line+1);
+            this.introAge+=dt;
+            if(this.sound.preparingVoice&&this.introAge<6)return;
+            this.elapsed+=dt;
+            this.quietTime=this.sound.speaking?0:this.quietTime+dt;
+            if(this.elapsed>=this.introDuration&&this.quietTime>=afterNarration)this.intro(this.line+1);
             return
         }
         if(this.mode==='talk'&&this.stage===7&&!this.note){

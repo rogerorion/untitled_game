@@ -1,7 +1,7 @@
 /* Offline web sample. Run with node tools/pack.cjs [path-to-typescript]. */
 const fs=require('node:fs');
 const ts=require(process.argv[2]||'typescript');
-const scripts=['PilgrimMap','VigilSound','Street','Forest','ForestMap','Chapter','ForestView','VigilView','WebInput'].map(name=>{
+const scripts=['PilgrimMap','VigilSound','Street','Forest','ForestMap','Chapter','ForestView','PrologueView','VigilView','WebInput'].map(name=>{
     const code=ts.transpileModule(fs.readFileSync('assets/'+name+'.ts','utf8'),{
         compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2019}
     }).outputText;

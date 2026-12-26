@@ -1,5 +1,5 @@
 import type { VigilView } from './VigilView';
-import { axis, direction } from './Chapter';
+import { direction } from './Chapter';
 import { sites } from './Forest';
 import { box, clamp, light, Prop, shadow, VW, VH } from './PilgrimMap';
 
@@ -88,27 +88,6 @@ export function forestActors(a:VigilView,actors:Prop[]){
         const [x,y]=sites[i];
         a.jewel(x,y-20+Math.sin(t*3),5,ink,c);a.jewel(x,y-20+Math.sin(t*3),3,i>=14?teal:amber,c)
     }
-}
-
-export function opening(a:VigilView){
-    const c=a.screen,[name,phrase]=a.lines[a.line].split('｜');
-    const shade=c.createLinearGradient(0,0,0,VH);
-    shade.addColorStop(0,'#181023dd');shade.addColorStop(.45,'#2415260d');
-    shade.addColorStop(.61,'#27132255');shade.addColorStop(.78,'#1a1122f4');shade.addColorStop(1,'#140e1c');
-    c.fillStyle=shade;c.fillRect(0,0,VW,VH);
-    box(c,0,0,VW,7,ink);box(c,0,211,VW,5,ink);
-    a.panel(356,8,22,22);a.volumeIcon();
-    a.text('序    幕     /     '+name,192,25,10,ivory,'center',true);
-    for(const x of [98,254])box(c,x,25,32,1,amber);
-    a.jewel(136,25,2);a.jewel(248,25,2);
-    phrase.split('\n').forEach((line,i)=>a.text(line,192,155+i*16,11,ivory,'center',true));
-    for(let j=0;j<4;j++){
-        const w=j<a.line?15:j===a.line?15*clamp(a.elapsed/(a.sound.duration||5),0,1):0;
-        box(c,156+19*j,187,15,1,'#906851');box(c,156+19*j,187,w,1,amber)
-    }
-    a.text(a.touch?'重听':'R  重听',43,199,8,amber);
-    a.text(a.sound.preparingVoice&&!a.elapsed?'旁白加载中…':a.touch?'轻触下一幕':'E  下一幕',192,199,7.6);
-    a.text(a.touch?'跳过序幕':'Esc  跳过序幕',334,199,8,amber)
 }
 
 export function gearView(a:VigilView){

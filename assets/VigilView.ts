@@ -1,4 +1,5 @@
-import { forestActors, gearView, opening } from './ForestView';
+import { forestActors, gearView } from './ForestView';
+import { PrologueView } from './PrologueView';
 import { ForestMap } from './ForestMap';
 import { landmarks, trials } from './Street';
 import { Chapter, goals, axis, dist, direction, relics } from './Chapter';
@@ -7,6 +8,7 @@ const cream='#fff0c2', gold='#ffd072', dark='#261722', border='#68372a', pale='#
 const S=3;
 export class VigilView extends Chapter {
     screen=surface(VW*S,VH*S);
+    private opening=new PrologueView();
     constructor(art:Art){super(art);this.screen.scale(S,S)}
     text(str:string,x:number,y:number,size=8,color=cream,align:CanvasTextAlign='center',bold=false) {
         const c=this.screen;
@@ -162,7 +164,7 @@ export class VigilView extends Chapter {
         }
         const actors:Prop[]=this.map.props.filter(p=>p.x>X-64&&p.x<X+VW+64&&p.y>=Y&&p.y<Y+VH+100);
         const actor=(x:number,y:number,draw:()=>void)=>actors.push({x,y,draw});
-        if(this.mode!=='title'&&(this.mode!=='intro'||this.line===3))actor(this.x,this.y,()=>this.player());
+        if(this.mode!=='title')actor(this.x,this.y,()=>this.player());
         if(this.forest)forestActors(this,actors);
         else if(this.street)this.villagers(actors);
         else{
@@ -242,10 +244,10 @@ export class VigilView extends Chapter {
             this.panel(163,7,49,20,'#462431');this.text('待核 '+this.street.marks+'/3',187,17,8,gold)
         }
     }
-    volumeIcon(){
+    volumeIcon(off=this.sound.muted){
         const c=this.screen;
         box(c,361,15,3,4,cream);for(let i=0;i<4;i++)box(c,364+i,15-i,1,4+i*2,cream);
-        if(this.sound.muted)this.text('×',371,17,9,gold);else {box(c,370,15,1,4,gold);box(c,372,13,1,8,gold)}
+        if(off)this.text('×',371,17,9,gold);else {box(c,370,15,1,4,gold);box(c,372,13,1,8,gold)}
     }
     hud(){
         this.top();const c=this.screen;
@@ -286,6 +288,10 @@ export class VigilView extends Chapter {
         const g=c.createRadialGradient(192,97,38,192,95,219);
         g.addColorStop(0,'#25112065');g.addColorStop(1,'#170f21c7');c.fillStyle=g;c.fillRect(0,0,VW,VH);
         for(let i=0;i<2;i++){box(c,0,i?211:0,384,5,dark);box(c,0,i?210:5,384,1,'#dea358')}
+        const off=this.sound.muted||this.sound.needsGesture;
+        this.panel(302,10,76,20,'#261722e8');
+        this.text((this.touch?'':'M  ')+(off?'开启音乐':'静音'),331,20,8,cream);
+        c.save();c.translate(-2,3);this.volumeIcon(off);c.restore();
         const center=(pos:number,w:number)=>{
             box(c,192-w,pos,w*2,1,'#ffce76');for(const x of [192-w,192+w])this.jewel(x,pos,2)
         };
@@ -403,9 +409,9 @@ export class VigilView extends Chapter {
         const section=this.mode==='title'?'title':this.mode==='end'?'ending':this.forest?'forest':this.street?'street':'road';
         const level=this.mode==='pause'?0:this.mode==='bells'||this.mode==='gears'||this.mode==='death' ? .24 : this.fighting ? .52 : this.forest ? .72 : 1;
         this.sound.mix(section,level);
+        if(this.mode==='intro'){this.opening.draw(this);return}
         this.scene();
         if(this.mode==='title')this.title();
-        else if(this.mode==='intro')opening(this);
         else if(this.mode==='gears')gearView(this);
         else if(this.mode==='play')this.hud();
         else if(this.mode==='talk')this.dialogue();

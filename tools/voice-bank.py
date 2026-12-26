@@ -18,8 +18,9 @@ from scipy.signal import resample_poly
 
 source = Path("local/VigilOriginals")
 audition = Path("local/Untitled-Audition")
-edit = Path("local/voice-edit")
-edit.mkdir(exist_ok=True)
+review = '--review' in sys.argv
+edit = Path('temp/untitled-voice-review' if review else 'local/voice-edit')
+edit.mkdir(exist_ok=True, parents=True)
 plan = json.loads((source / "cuts.json").read_text(encoding="utf-8-sig"))
 ffmpeg = shutil.which("ffmpeg") or str(next(Path("local/vigil-codecs").rglob("ffmpeg*.exe")))
 rate = 24000
@@ -132,11 +133,19 @@ def dialogue(line, edit_spec):
     return x * min(.83/np.max(abs(x)), .107/np.sqrt(np.mean(active**2)))
 
 assert len(plan)==109, "Review the performance cue sheet before changing the cut order"
+prologue = range(75, 79)
+assert [plan[i][0].split('｜', 1)[0] for i in prologue] == ['阿尔登', '丰收祭', '守夜礼', '第七夜']
 for i, (line, *edit_spec) in enumerate(plan):
     x = performance(i, lambda: dialogue(line, edit_spec), section, rate, energy_frames)
+    if i in prologue:
+        # Give the illustration time to appear. Keep the narrator's pitch intact.
+        x = filter_audio(x, 'atempo=0.92')
     ramp = np.linspace(0, 1, 120)
     x[:120] *= ramp
     x[-120:] *= ramp[::-1]
+    if i in prologue:
+        # Fade the actual recording before adding silence at the cue edges.
+        x = np.pad(x, (round(.65*rate), round(.24*rate)))
     assert line not in cues
     cues[line] = [round(samples/rate,4),round(len(x)/rate,4)]
     parts.extend([x, np.zeros(rate//4)])
@@ -150,7 +159,7 @@ music = audition / "01-Harvest.mp3"
 subprocess.run([ffmpeg,'-v','error','-i',str(music),'-f','null','-'],check=True)
 bank = {"cues":cues,"mp3":base64.b64encode(mp3.read_bytes()).decode('ascii'),
         "music":base64.b64encode(music.read_bytes()).decode('ascii')}
-path = edit/'review.json' if '--review' in sys.argv else Path('assets/resources/VigilVoices.json')
+path = edit/'review.json' if review else Path('assets/resources/VigilVoices.json')
 path.write_text(json.dumps(bank,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 (edit/'timings.json').write_text(json.dumps(list(cues.values())),encoding='utf8')
 print(len(cues), 'clips,', round(samples/rate,2), 'seconds,', mp3.stat().st_size, 'bytes')
