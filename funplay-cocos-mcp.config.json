@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 21282,
+  "portMode": "project",
+  "clientConfigEntries": {
+    "codex": {
+      "serverName": "cocos-untitled-9b2609",
+      "url": "http://127.0.0.1:21282/mcp/project/9b26098214c2c3f14a730a4b/",
+      "configPath": "C:\\Users\\梁汉杰\\.codex\\config.toml",
+      "projectIdentity": "9b26098214c2c3f14a730a4b"
+    }
+  },
+  "toolProfile": "full",
+  "enabledTools": [],
+  "disabledTools": [],
+  "enabledToolCategories": [],
+  "disabledToolCategories": [],
+  "enableSessions": false,
+  "enableConsoleLogging": true,
+  "executeJavascriptSafetyChecks": true,
+  "autostart": true,
+  "maxInteractionLogEntries": 50,
+  "lastClientTargetId": "codex",
+  "activeToolProfileName": "",
+  "savedToolProfiles": [],
+  "language": "auto"
+}
