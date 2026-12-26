@@ -8,20 +8,19 @@ require.extensions['.ts'] = (m, file) => {
     });
     m._compile(js.outputText, file);
 };
-global.document = {createElement: () => ({getContext: () => ({drawImage(){},fillRect(){}})})};
-const {Chapter, itemsAt, events, notes, relics} = require('../assets/Chapter.ts');
-const bank=JSON.parse(fs.readFileSync('assets/resources/VigilVoices.json','utf8'));
+const {Chapter, itemsAt, events, notes, relics} = require('../assets/script/chapter/Chapter.ts');
+const bank=JSON.parse(fs.readFileSync('assets/VigilVoices.json','utf8'));
 assert.ok(bank.music, 'Missing chapter music');
 const music=Buffer.from(bank.music,'base64');
 assert.ok(music.toString('ascii',0,3)==='ID3'||(music.readUInt16BE(0)&0xffe0)===0xffe0,'Invalid music MP3 header');
 const preview='local/Untitled-Audition/01-Harvest.mp3';
 if(fs.existsSync(preview))assert.ok(music.equals(fs.readFileSync(preview)),'Bundled music differs from approved track');
-const {streetLines,landmarks}=require('../assets/Street.ts');
-const {prologue,forestLines,sites}=require('../assets/Forest.ts');
+const {streetLines,landmarks}=require('../assets/script/chapter/Street.ts');
+const {prologue,forestLines,sites}=require('../assets/script/chapter/Forest.ts');
 const cues=events.flat().concat(notes.map(row=>row[2]),relics.slice(0,4).map(row=>row.join('｜')),streetLines.flat(),prologue,forestLines.flat());
 assert.equal(cues.length,109);
 assert.equal(Object.keys(bank.cues).length,cues.length);
-const sound = new Chapter({}).sound;
+const sound = new Chapter().sound;
 sound.loadVoices(bank);
 let previousEnd=0;
 for(const line of cues){
@@ -32,7 +31,7 @@ for(const line of cues){
     previousEnd=t+duration;
 }
 console.log('Checked all '+cues.length+' dialogue, note and inventory recordings');
-const a = new Chapter({});
+const a = new Chapter();
 const step = frames => {for(let i=0;i<frames;i++)a.tick(1/60)};
 function interact(stage) {
     assert.equal(a.stage, stage);

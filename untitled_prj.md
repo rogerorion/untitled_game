@@ -14,6 +14,7 @@
 - **资源管理。** 每类资源都要明确由谁加载、谁持有、何时释放。共享资源仍有使用者时不得提前释放。
 - **节点管理。** 每个动态实例都要明确父节点、创建者、激活条件和退出时的处理方式。退出页面或章节时，负责该实例的模块必须回收或销毁它。
 - **单场景。** 沿用 [ChapterOne.scene](assets/ChapterOne.scene) 作为唯一运行场景。章节、地图、界面和弹窗通过切换场景内的预制体实例完成。禁止为章节或页面新增运行场景。
+- **目录结构。** 游戏脚本必须统一放在独立的 `assets/script/` 目录下，预制体统一放在 `assets/Prefabs/` 下。两者都必须按功能建立子目录，禁止将脚本或预制体直接平铺在 `assets/`、`assets/script/` 或 `assets/Prefabs/` 根目录。
 - **先搭结构，再写脚本。** 先构建场景与预制体，再编写组件脚本并挂到预制体上，最后绑定引用、保存并验证。禁止用启动脚本临时拼出整套界面或关卡。
 
 ## 三、制作流程
@@ -30,6 +31,28 @@
 
 ## 四、实现细则
 
+### 脚本与预制体目录
+
+同一功能的脚本和预制体使用一致的功能目录名。功能较大时继续细分，例如将界面按行囊、对话、暂停等模块拆分。只有脚本的功能不需要创建空的预制体目录。离线导出和测试工具保留在项目根目录的 `tools/` 下。
+
+当前项目的目录示例如下。
+
+```text
+assets/
+├── script/
+│   ├── entry/ChapterOne.ts
+│   ├── map/MapLayer.ts
+│   ├── audio/JourneyAudio.ts
+│   └── ui/prologue/PrologueView.ts
+└── Prefabs/
+    ├── entry/Journey.prefab
+    ├── map/MapView.prefab
+    ├── ui/prologue/Prologue.prefab
+    └── ui/inventory/Inventory.prefab
+```
+
+移动已有文件时，通过 Cocos 编辑器或项目 MCP 工具保留原有 UUID。同步更新脚本导入路径、资源加载路径、生成工具的输出位置、测试和文档链接，再验证场景与预制体引用。
+
 ### 资源与异步加载
 
 - 固定素材优先在预制体中绑定。动态资源统一通过项目的资源管理接口调用 Cocos 加载能力，按功能或章节申请，避免启动时加载所有章节的素材。
@@ -45,15 +68,40 @@
 ### 跨平台与工程维护
 
 - 使用引擎的输入、音频和存储接口。核心流程不得依赖 `window`、`document`、`HTMLCanvasElement` 或浏览器 `AudioContext`。确有平台差异时隔离到适配层，原生端必须具备对应能力。
-- 新增预制体和组件按功能归档，名称体现用途。使用 Cocos 编辑器或项目 MCP 工具维护场景、预制体及资源关系。保留现有 UUID、动画轨道和嵌套引用，禁止复制其他资源的 `.meta`。
+- 预制体和组件名称应体现用途。使用 Cocos 编辑器或项目 MCP 工具维护场景、预制体及资源关系。保留现有 UUID、动画轨道和嵌套引用，禁止复制其他资源的 `.meta`。
 - 修改源文件，避免直接编辑 `library/`、`temp/`、`build/` 中的生成产物。保留无关改动，资源移动或重命名后检查依赖。
 
-## 五、现有差距与验收
+## 五、当前工程入口
 
-规范启用时，`assets/` 下只有一个场景，尚无预制体。[PilgrimMap.ts](assets/PilgrimMap.ts) 创建网页画布，[ChapterOne.ts](assets/ChapterOne.ts) 逐帧上传画面。[WebInput.ts](assets/WebInput.ts) 和 [VigilSound.ts](assets/VigilSound.ts) 使用浏览器接口。这些路径需要后续迁移，当前尚未验证原生运行。
+新增文件必须直接放入对应功能目录。
+
+- [ChapterOne.scene](assets/ChapterOne.scene) 的 `Canvas/PilgrimRoad` 限定 1280 × 720 的显示区域，子节点使用 [Journey.prefab](assets/Prefabs/entry/Journey.prefab)。[ChapterOne.ts](assets/script/entry/ChapterOne.ts) 挂在该预制体上，持有世界层、界面层、音频节点和各预制体引用。
+- [Chapter.ts](assets/script/chapter/Chapter.ts)、[Street.ts](assets/script/chapter/Street.ts) 和 [Forest.ts](assets/script/chapter/Forest.ts) 处理章节、战斗和解谜状态。调整规则后运行 [check-chapter.cjs](tools/check-chapter.cjs)，检查路线、重试、解锁和剧情推进。
+- 地图使用 [MapView.prefab](assets/Prefabs/map/MapView.prefab)。[MapLayer.ts](assets/script/map/MapLayer.ts) 按遮挡顺序复用精灵与特效节点。[JourneyAssets.ts](assets/script/resource/JourneyAssets.ts) 管理资源引用。切换地图时销毁旧地图实例并释放区域资源。
+- 标题、序幕、主界面、对话、行囊、暂停、结算和三种谜题分别使用 [界面目录](assets/Prefabs/ui) 下的预制体。[JourneyPage.ts](assets/script/ui/JourneyPage.ts) 负责界面状态，按钮和文字的调整需要同步检查 [Chapter.ts](assets/script/chapter/Chapter.ts) 中的点击范围。
+- [JourneyInput.ts](assets/script/input/JourneyInput.ts) 接收引擎输入，网页端只额外处理键盘焦点。[JourneyAudio.ts](assets/script/audio/JourneyAudio.ts) 使用三个 `AudioSource` 分别播放配乐、旁白和音效。进度通过 `sys.localStorage` 存取。
+
+### 资源更新与回归检查
+
+日常运行直接使用已导入的资源。项目根目录的旧 HTML 文件只作历史参考，预览和发布均从 Creator 的主场景开始。
+
+首次使用离线工具时，从项目根目录运行 `npm ci --prefix tools` 安装开发依赖。运行 `npm --prefix tools test` 可一次执行两组回归检查。
+
+1. 修改地图或序幕美术后，在项目根目录运行 `node tools/pack.cjs`。该工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出底图、物件图集、碰撞数据和序幕插画。绘制工具位于 `tools/art/`，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
+2. 更换配音母版 [VigilVoices.json](assets/VigilVoices.json) 后，用 `node tools/export-audio.cjs` 生成配乐、逐句音频和索引。可把 FFmpeg 可执行文件路径作为首个参数。更新音效参数后，同步修改并运行 `node tools/export-effects.cjs`。
+3. Creator 导入完成后运行 `node tools/check-chapter.cjs` 和 `node tools/check-journey.cjs`。两个检查脚本都支持把 TypeScript 模块路径作为首个参数。提交资源时带上 Creator 生成的对应 `.meta`。
+
+### Windows 本机调试
+
+使用 Creator 生成 Windows x64 工程后，在 Visual Studio 2022 编译 Debug 目标。若 Creator 3.8.5 附带的旧版 `msvcp140d.dll` 导致启动异常，可用 [stage-windows.ps1](tools/stage-windows.ps1) 组装本机调试目录。该脚本保留原构建目录，用本机安装的 VS 2022 运行库启动游戏。
+
+在项目根目录运行 `./tools/stage-windows.ps1 -BuildName JourneyWin64`，其中 `JourneyWin64` 对应 `build/` 下已编译的工程目录。若只更新了脚本和资源，可用 `-ResourceBuild` 指定同一引擎版本和配置下的新构建目录。输出目录已存在时，用 `-OutputName` 指定新目录。发布前另做 Release 构建和目标设备验收。
+
+## 六、验收清单
 
 后续按改动范围逐项检查，并记录实际结果。
 
+- [ ] 游戏脚本和预制体分别位于 `assets/script/` 和 `assets/Prefabs/` 的功能子目录中，根目录无平铺文件。同一功能的目录命名一致。
 - [ ] 主场景保持唯一。相关预制体重新打开后层级、组件、引用及事件完整，无丢失脚本或资源。
 - [ ] 脚本诊断、场景和预制体依赖检查通过，运行日志无本次改动引入的错误。
 - [ ] 重复进入和退出，节点与监听数量不持续增长。加载中途离开后，旧回调不会恢复已关闭的界面。

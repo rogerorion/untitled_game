@@ -1,0 +1,11 @@
+{
+  "name": "untitled-creator-tools",
+  "private": true,
+  "scripts": {
+    "test": "cd .. && node tools/check-chapter.cjs && node tools/check-journey.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.96",
+    "typescript": "5.5.4"
+  }
+}

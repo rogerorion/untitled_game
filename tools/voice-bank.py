@@ -159,7 +159,7 @@ music = audition / "01-Harvest.mp3"
 subprocess.run([ffmpeg,'-v','error','-i',str(music),'-f','null','-'],check=True)
 bank = {"cues":cues,"mp3":base64.b64encode(mp3.read_bytes()).decode('ascii'),
         "music":base64.b64encode(music.read_bytes()).decode('ascii')}
-path = edit/'review.json' if review else Path('assets/resources/VigilVoices.json')
+path = edit/'review.json' if review else Path('assets/VigilVoices.json')
 path.write_text(json.dumps(bank,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 (edit/'timings.json').write_text(json.dumps(list(cues.values())),encoding='utf8')
 print(len(cues), 'clips,', round(samples/rate,2), 'seconds,', mp3.stat().st_size, 'bytes')
