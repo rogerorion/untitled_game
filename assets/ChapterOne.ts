@@ -28,7 +28,8 @@ export class ChapterOne extends Component {
                 if(!this.isValid)return;
                 if(voiceError){console.warn('Voice bank not loaded',voiceError);return}
                 if(file.json?.mp3 && file.json.cues){
-                    chapter.sound.loadVoices({mp3:file.json.mp3,cues:file.json.cues});
+                    const {mp3,cues,music}=file.json;
+                    chapter.sound.loadVoices({mp3,cues,music});
                 }
             });
             this.dispose=bindWebInput(chapter,game.canvas!);

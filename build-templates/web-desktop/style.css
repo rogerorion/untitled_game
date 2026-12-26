@@ -1,0 +1,29 @@
+/* Keep the same 16:9 play area as the standalone page at every window size. */
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #180f18;
+}
+body {
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+.header, .footer {
+  display: none;
+}
+#GameDiv {
+  position: relative;
+  width: min(100vw, 177.777778vh) !important;
+  height: min(100vh, 56.25vw) !important;
+  overflow: hidden;
+}
+#Cocos3dGameContainer, #GameCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  display: block;
+  touch-action: none;
+}

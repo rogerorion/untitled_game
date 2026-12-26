@@ -27,7 +27,7 @@ export class PilgrimMap {
     props:Prop[]=[];
     blocks:number[][]=[];
     fires:number[][]=[];
-    constructor(public c:Pen, public art:Art) {
+    constructor(public c:Pen, public art:Art, public street=false) {
         const f=this.floor;
         let seed=4919;
         const rnd=(n:number)=>{seed=(seed*16807)%2147483647;return Math.floor(seed*n/2147483647)};
@@ -49,6 +49,8 @@ export class PilgrimMap {
             b(x,y,1+rnd(4),1,['#606b1c57','#ffe86d59','#fcdb4d4d'][rnd(3)]);
             if(i%7===0){b(x,y-2,1,2,'#686b1a');b(x+2,y-1,1,2,'#deda55')}
         }
+        const turf=street?surface(W,H):null;
+        if(turf)turf.drawImage(f.canvas,0,0);
         // Pilgrimage road, dry fields and pale furrows.
         for(let x=0;x<1070;x++){
             const y=Math.floor(route(x)), width=(x<550?60:32)+Math.round(5*Math.sin(x/21)+3*Math.cos(x/9))+rnd(6);
@@ -177,6 +179,88 @@ export class PilgrimMap {
             block(x-20,y-17,40,18);
             prop(x,y,()=>{shadow(c,x,y,24);c.drawImage(art.buildings,193,146,47,45,x-23,y-43,47,45);box(c,x-23,y-15,46,2,'#935023');box(c,x-23,y-13,46,1,'#ffc768')});
         };
+        if(turf){
+            this.props.length=this.blocks.length=this.fires.length=0;
+            f.drawImage(turf.canvas,0,0);
+            // Branching lanes, limewashed paving, open threshing yards.
+            const lane=(x:number,y:number,w:number,h:number)=>{
+                for(let i=0;i<w;i+=3){
+                    const dy=rnd(6);
+                    b(x+i,y+dy,3,h+rnd(6),'#c78745');b(x+i,y+dy+3,3,h-4,'#eeb66a');
+                    for(let k=0;k<h/7;k++)b(x+i,y+6+rnd(h-11),1+rnd(4),1,k%2?'#ffdc87':'#cc8b49');
+                }
+            };
+            lane(67,172,1287,66);lane(1003,108,215,175);lane(869,87,128,250);
+            lane(513,89,418,130);lane(390,192,118,145);lane(229,271,235,56);lane(176,117,193,199);
+            const square=(x:number,y:number,w:number,h:number)=>{
+                for(let i=x;i<x+w;i+=16)for(let j=y;j<y+h;j+=16){
+                    b(i,j,16,16,'#886854');b(i,j,15,15,'#f5d692');b(i+1,j+2,14,13,['#ceab82','#d9ba91','#deb680'][rnd(3)]);
+                    b(i+3+rnd(6),j+5+rnd(8),3,1,'#f1d096')
+                }
+            };
+            square(176,128,208,192);square(864,160,112,96);square(528,80,176,160);
+            for(let i=0;i<410;i++){
+                const x=rnd(W),y=rnd(H);
+                if(y<56||y>403||x<42||x>1360)tree(x,y);
+                else if(y>344||y<80)stamp('grass',rnd(4)*16,0,16,16,x,y,false);
+            }
+            for(const x of [1315,1190,1082,980,800,690,555,402,283,93])house(x,x>1000?91:76,x%3!==1);
+            for(const x of [1290,1155,1030,713,611,162])house(x,419,x%2===0);
+            for(const x of [1280,1030,744,467,128]){tree(x,122);tree(x+20,107)}
+            for(const x of [1288,1187,1118,1038,756,630,562])stamp('market',x%2?48:0,x>1000?48:0,48,48,x,x>1000?328:308);
+            for(const x of [1064,1136])f.drawImage(art.market,256,256,48,48,x,172,48,48);
+            stamp('market',48,0,48,48,1184,119);stamp('market',320,0,48,48,1237,150);
+            fence(990,279,5);fence(645,257,11);fence(340,342,11);fence(448,137,4);
+            stamp('market',384,48,48,48,397,113);
+            // Cloth bolts, scattered stalks and votive lamps at the edge of the squares.
+            for(const x of [1005,1223,1298]){
+                stamp('market',0,200,64,56,x,277);
+                stamp('market',400,128,16,16,x+33,279);
+            }
+            for(const x of [1060,1092,1148]){
+                stamp('market',256,208,32,32,x,130);
+                stamp('market',384,110,32,16,x,139,false)
+            }
+            for(const x of [200,348])for(const y of [164,294]){
+                stamp('market',384,0,32,32,x,y);
+            }
+            for(let x=214;x<346;x+=8)for(const y of [137,304]){
+                b(x,y,6,3,'#813b35');b(x+1,y+1,4,1,gold)
+            }
+            for(const x of [211,339])for(let y=141;y<304;y+=8)b(x,y,2,5,'#985135');
+            for(let i=0;i<65;i++){
+                const x=rnd(1160)+111,y=154+rnd(100);
+                for(let j=0;j<4;j++)b(x+rnd(13),y+rnd(6),2,1,j%2?'#ba7b3d':'#ffe69b')
+            }
+            // Well curb and pulley.
+            brick(935,291,48,21);b(940,295,36,9,'#443647');b(943,298,30,4,'#35808a');
+            prop(957,310,()=>{
+                for(const x of [936,976]){box(c,x,265,5,43,rim);box(c,x+1,265,2,41,wood)}
+                box(c,934,266,49,6,rim);box(c,935,267,47,3,'#dc8536');box(c,959,269,2,32,wood);
+                c.drawImage(art.market,384,126,16,16,951,283,16,16)
+            });
+            block(935,291,47,20);
+            stamp('market',352,180,16,28,870,333);
+            stamp('market',256,224,16,16,798,99);
+            // Three individually playable ropes.
+            prop(920,193,()=>{
+                for(const x of [883,951]){box(c,x,142,6,53,rim);box(c,x+1,144,3,50,wood)}
+                box(c,877,141,86,8,rim);box(c,879,142,82,4,'#bc6232');
+                for(const x of [901,920,939]){
+                    box(c,x-1,148,2,37,'#71382a');box(c,x-5,152,11,10,rim);box(c,x-4,153,9,8,'#e48628');
+                    box(c,x-6,160,13,3,gold);box(c,x-3,153,2,5,'#fff1b2');box(c,x-2,183,5,4,rim)
+                }
+            });
+            block(882,185,75,9);
+            for(const x of [500,735,827]){wheat(x,146);wheat(x,121)}
+            stamp('market',352,180,16,28,524,95);
+            for(let i=0;i<3;i++)for(let j=0;j<2;j++)f.drawImage(art.market,448,256,48,48,373+i*48,245+j*48,48,48);
+            for(let i=0;i<60;i++)b(379+rnd(125),251+rnd(82),4,1,gold);
+            for(const x of [190,356]){torch(x,147);torch(x,310)}
+            for(const x of [245,287,329])wheat(x,116);
+            for(const y of [198,266]){torch(76,y);tree(54,y+18)}
+            return;
+        }
         wheat(342,151); wheat(545,249);wheat(665,212);
         for(const [x,y] of [[268,147],[132,237],[437,238],[599,142],[506,249],[964,246],[669,256]]){
             stamp('market',400,128,16,16,x,y);
@@ -202,9 +286,9 @@ export class PilgrimMap {
     }
     festival(t:number) {
         const c=this.c;
-        for(let x=48;x<640;x+=144){
+        for(let x=48;x<(this.street?1344:640);x+=144){
             for(let i=0;i<144;i++){
-                const y=95+Math.sin(i*Math.PI/144)*19;
+                const y=(this.street?69:95)+Math.sin(i*Math.PI/144)*19;
                 box(c,x+i,y,1,2,rim);
                 const d=i%18;
                 if(d>=3&&d<=15){

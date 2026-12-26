@@ -3,11 +3,11 @@ import { VW, VH } from './PilgrimMap';
 
 export function bindWebInput(game:VigilView,canvas:HTMLCanvasElement){
     const previousTitle=document.title;
-    document.title='无题 · untitled — 第一章《十九》';
+    document.title='无题 · untitled — 第一章《十九》 · 第二章《磨剑声》';
     // The Cocos canvas stops propagation. Listen in capture, but leave preview
     // toolbar fields and other page controls alone.
     const movement=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
-    const shortcuts=movement.concat(['Enter','Space','Escape','KeyE','KeyJ','KeyK','KeyR','KeyM','KeyB','ShiftLeft','ShiftRight']);
+    const shortcuts=movement.concat(['Digit2','Numpad2','Enter','Space','Escape','KeyE','KeyJ','KeyK','KeyR','KeyM','KeyB','ShiftLeft','ShiftRight']);
     const down=(e:KeyboardEvent)=>{
         if(e.ctrlKey||e.metaKey||e.altKey||!shortcuts.includes(e.code))return;
         if(e.target!==canvas&&e.target!==document.body&&e.target!==window&&e.target!==document.documentElement)return;
