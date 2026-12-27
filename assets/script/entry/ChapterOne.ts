@@ -35,11 +35,12 @@ export class ChapterOne extends Component {
     private pageAssets?: JourneyAssets;
     private currentPath = '';
     private openingPage?: { path: string; assets: JourneyAssets };
-    private get wantedPath() { return pagePaths[this.chapter.mode]; }
+    private get wantedPath() { return pagePaths[this.chapter.pageMode]; }
 
     onLoad() {
         view.setDesignResolutionSize(1280, 720, ResolutionPolicy.SHOW_ALL);
         this.chapter = new VigilView(sys.localStorage);
+        if (!sys.isBrowser) this.chapter.sound.unlock();
         this.assets = new JourneyAssets();
         this.audio = new JourneyAudio(this, this.music, this.voice, this.effects);
         this.chapter.sound.playback = this.audio;
@@ -58,7 +59,8 @@ export class ChapterOne extends Component {
             }
             // The player can dismiss an overlay even while its prefab is loading.
             return !this.incoming && this.loaded === this.destination &&
-                (this.currentPath === this.wantedPath || ['journal', 'pause'].includes(this.chapter.mode));
+                (this.currentPath === this.wantedPath || this.chapter.settingsOpen ||
+                    (this.currentPath !== pagePaths.settings && ['journal', 'pause'].includes(this.chapter.mode)));
         });
         if (this.loaded !== this.destination && !this.loading)
             this.loadRegion();
@@ -205,6 +207,12 @@ export class ChapterOne extends Component {
             this.loadRegion();
             return;
         }
+        // Restore the original page before advancing its timers or narration.
+        if (!a.settingsOpen && this.currentPath === pagePaths.settings) {
+            this.loadPage(this.wantedPath);
+            return;
+        }
+        this.audio.setVoicePaused(a.settingsOpen);
         let left = Math.min(dt, .1);
         while (left > 0) {
             const step = Math.min(left, 1 / 60);
@@ -216,7 +224,7 @@ export class ChapterOne extends Component {
             return;
         }
         const section = a.mode === 'title' ? 'title' : a.mode === 'end' ? 'ending' : a.forest ? 'forest' : a.street ? 'street' : 'road';
-        const level = a.mode === 'pause' ? 0 : ['bells', 'gears', 'death'].includes(a.mode) ? .24 :
+        const level = a.mode === 'pause' && !a.settingsOpen ? 0 : ['bells', 'gears', 'death'].includes(a.mode) ? .24 :
             a.fighting ? .52 : a.forest ? .72 : 1;
         a.sound.mix(section, level);
         if (a.mode !== 'intro')

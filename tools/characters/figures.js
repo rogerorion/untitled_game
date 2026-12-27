@@ -1,0 +1,777 @@
+// Ground poses in pixels. The feet stay fixed while the shoulders rise.
+//            feet   drop  lean  head xy   shoulder span/tilt   step   lift   breath
+const poses={
+  xix:    [ 8, 8,    0,   0,   0, 0,      14, 0,              3,    3,     1   ],
+  pope:   [ 8, 8,   -2,   0,   0,-1,      16, 0,              2,    2,      .8 ],
+  priest: [ 6, 7,    1,  -1,  -1, 1,      13, 1,              2,    3,     1   ],
+  clerk:  [ 5, 7,   -1,   2,   2, 0,      12,-1,              3,    4,      .9 ],
+  farmer: [ 8, 5,    6,   2,   2, 4,      12, 1,              2,    2,     1.6 ],
+  debtor: [11, 9,    4,  -2,  -2, 2,      15,-2,              3,    3,     1.4 ],
+  hoe:    [ 6, 9,    2,   2,   1,-1,      12, 2,              4,    4,     1.2 ],
+  fork:   [11,12,    5,  -4,  -2, 2,      15,-2,              3,    3,     1.6 ],
+  lid:    [13,11,    5,   3,   1, 1,      16,-2,              3,    3,     1.1 ],
+  boy:    [ 7, 7,    2,   0,   0, 0,      12, 0,              2,    4,     1   ],
+  chain:  [14,10,    4,  -3,  -3, 1,      15, 2,              4,    4,     1.1 ],
+  elder:  [ 8,11,    1,   1,  -1, 0,      14,-1,              3,    2,     1.45],
+  shell:  [10,10,   -2,   0,   0, 0,      14, 0,              4,    5,     0   ]
+};
+// Front-view performance rig. Coordinates are in pixels, the ground is y=78.
+function paintActor(ctx,id,mode,time) {
+  const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
+  const round=Math.round, sin=Math.sin, tau=2*Math.PI;
+  const wave=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(t,1)));
+  const cue=(start,end)=>wave((time-start)/(end-start));
+  const beat=(a,b,c,d)=>cue(a,b)-cue(c,d);
+  const is=(...ids)=>ids.includes(id);
+  const hero=id==='xix', boy=id==='boy', hollow=id==='shell', elder=id==='elder';
+  const paired=elder||hollow, knight=paired||hero||boy||id==='chain';
+  const cleric=is('pope','priest','clerk'), plated=knight||id==='lid';
+  const special=mode==='pose', walk=mode==='walk', vigil=boy&&special;
+  
+  const cloth=({xix:wine,boy:blue,pope:bone,priest:plum,clerk:flax,farmer:moss,
+    debtor:soot,hoe:blue,fork:flax,lid:wine,elder:moss,chain:blue,shell:bone})[id];
+  const metal=hollow?ice:elder?bone:boy?ice:steel;
+  const [leftFoot,rightFoot,low,lean,hx,hy,span,tilt,stepSize,kneeHeight,air]=poses[id];
+  const swing=walk?sin(tau*time):0, stride=round(stepSize*swing);
+  const kneel=vigil?1:0;
+  const breath=hollow?0:(vigil?1-cue(.14,.36):1)*sin(tau*time);
+  const lift=walk?round(-(hero?1.7:kneeHeight*.55)*Math.abs(swing)):round(-breath*air);
+  const bow=!special?0:elder?beat(.13,.24,.36,.47):
+    is('debtor','hoe','fork','lid')?beat(.02,.07,.12,.18):0;
+  const move=special?beat(.06,.32,.63,.94):0;
+  const ready=paired&&special?beat(.02,.16,.68,.89):0;
+  const cut=paired&&special?(hollow?beat(.18,.3,.6,.83):beat(.34,.46,.6,.83)):0;
+  const thrust=special&&id==='fork'?beat(.09,.2,.23,.38)+beat(.48,.59,.62,.86):0;
+  const sweep=special&&id==='chain'?beat(.36,.54,.7,.91):0;
+  const lunge=round(lean*(1-ready)+4*cut-4*thrust-3*sweep+(hero||hollow?0:swing));
+  const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+(id==='lid'?move*2:0));
+  const G=gold, A=metal, C=cloth, D=boots, F=flesh;
+  const blink=!hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
+  function sun(x,y,r=3) {
+    O(G[0],x,y,r,r);O(G[3],x,y,r-1,r-1);
+    L(G[4],x-r-1,y,x+r+1,y);L(G[4],x,y-r-1,x,y+r+1);
+    B(G[1],x-1,y-1,3,3);B(G[5],x,y);
+  }
+  function buckle(x,y) {
+    B(ink,x-3,y-2,7,5);B(G[3],x-2,y-2,5,4);B(G[5],x-2,y-2,4);B(D[1],x-1,y-1,3,2);B(G[4],x,y-1,2);
+  }
+  function cape(c,wind) {
+    P(ink,-13,25,13,24,22,38,26+wind,50,33+wind,58,24,57,28,63,22,61,20,67,13,65,10,70,4,65,-5,66,-12,69,-11,65,-23,66,-20,59,-26,62,-19,46);
+    P(c[1],-12,27,12,25,24+wind,50,30+wind,57,21,55,25,61,20,59,19,65,9,62,10,67,2,63,-18,64,-14,53,-23,60);
+    P(c[2],12,27,25+wind,50,29+wind,56,21,53,21,58,17,54,14,61,11,46);
+    P(c[3],15,31,24+wind,49,30+wind,56,23,52,18,46);
+    P(c[3],-14,33,-12,46,-20,56,-16,56,-20,63,-11,58,-8,38);
+    T(c[4],19,43,24+wind,51,30+wind,56);
+    T(c[3],17,59,18,62,19,59);B(c[4],-19,60,1,2);
+  }
+  function leg(side) {
+    const hip=side*(plated?8:6);
+    const stance=side<0?-leftFoot:rightFoot;
+    const x=(walk?round((stance+hip*2)/3):stance)+(side<0?-2*cut:4*cut);
+    const step=side*stride, raised=walk?Math.max(0,round(kneeHeight*sin(tau*time+side*Math.PI/2))):0;
+    const y=78+step-raised;
+    at(x,y,()=>{
+      const h=46+body-y;
+      if(vigil) {
+        O(ink,0,-4,8,4);O(A[2],0,-5,6,3);
+        B(A[4],-4,-7,6);B(A[1],-4,-3,8);
+        return;
+      }
+      const m=plated?A:D, w=plated?5:4;
+      if(!hero){
+        const offset=round(lunge+hip-x);
+        L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
+        L(soot[2],offset-2,h, -3,-17,3);
+        T(soot[3],offset-3,h+3,-3,-21,-1,-20);
+        B(ink,-w,-17,2*w+1,17);
+      }else{
+        B(ink,-w,h,2*w+1,-h);
+        B(soot[1],1-w,h,w*2-1,-h-12);
+        for(let j=h+2;j<-14;j+=4) L(soot[2],1-w,j,2,j+1,2);
+      }
+      P(ink,-w,-9,w-1,-8,w+1,-5,w+3,-4,w+3,0,-w-2,0,-w-2,-4);
+      B(D[1],-w,-6,w*2,4);B(D[2],-w-1,-4,w*2+3,3);B(D[3],-w,-5,w,2);
+      B(m[1],1-w,-17,2*w-1,11);B(m[3],1-w,-16,w,9);B(m[4],2-w,-14,1,6);
+      L(m[2],1,-11,w-2,-13,2);B(ink,1-w,-8,w*2-1);B(D[3],1-w,-7,w+1);
+      if(plated){
+        P(ink,-6,-20,0,-23,6,-20,5,-15,0,-12,-5,-14);
+        P(m[2],-5,-19,0,-22,5,-19,4,-16,0,-14,-4,-15);
+        P(m[3],-5,-19,0,-22,0,-15,-4,-16);
+        T(m[4],-4,-19,0,-21,4,-19);B(m[5],-3,-19,2);B(m[4],-1,-18,1,3);
+        B(m[3],-w,-5,w*2,2);B(m[4],1-w,-5,w);B(m[2],-w-1,-3,w*2+3);B(ink,-w-2,-2,2,2);B(ink,w+2,-3,1,3);B(m[4],-w,-3,3);
+      } else {
+        B(ink,-w-1,-18,2*w+2,4);B(D[3],-w,-17,2*w,2);B(D[4],-w,-17,3);
+        L(D[2],-3,-10,2,-12);B(D[4],-3,-4,5);
+      }
+    });
+  }
+  function robe(c,bottom,w) {
+    P(ink,-10,24,10,24,w,bottom-2,6,bottom,-6,bottom-1,-w,bottom-3);
+    P(c[1],-9,26,9,26,w-1,bottom-3,6,bottom-1,-5,bottom-2,1-w,bottom-4);
+    for(let i=-2;i<=2;i++){
+      const x=round((w-1)*i/2.7), y=bottom-2-Math.abs(i)+round(i*swing);
+      P(c[i>0?2:3],i*3,39,x+4,y-1,x-3,y-1);
+      P(c[i>0?3:4],i*3,42,x,y-6,x-2,y-2);
+    }
+    if(cleric) {
+      T(G[2],2-w,bottom-6,0,bottom-4,w-2,bottom-5);
+      T(G[4],2-w,bottom-7,0,bottom-5,w-2,bottom-6);
+    }
+  }
+  function torso() {
+    if(knight){
+      robe(C,57,14);
+      for(let y=46;y<53;y+=2) for(let x=-12;x<12;x+=3) B(A[x<0?3:2],x+(y%4?1:0),y,2);
+      P(C[1],-7,45,6,45,9,58,1,61,-6,58);
+      P(C[3],-6,45,1,46,-1,59,-5,57);
+      T(G[3],-5,56,1,59,7,56);B(G[4],0,52,2,4);
+    } else robe(C,cleric?73-low-lift:55,id==='pope'?21:id==='priest'?16:id==='clerk'?13:14);
+    P(ink,-16,26,-8,21,9,21,16,26,11,43,14,48,2,50,-13,48,-11,39);
+    if(knight) {
+      P(A[1],-15,26,14,26,10,40,3,44,-11,41);
+      P(A[2],-14,29,0,26,13,29,11,34,3,41,-9,39);
+      P(A[3],-13,29,-5,27,3,32,2,39,-9,37);
+      P(A[4],-13,31,-9,29,-2,30,-7,31,-12,34);
+      T(A[5],-11,31,-7,30,-5,30);T(A[1],-11,36,2,40,12,34);
+      T(A[4],-9,36,1,39,2,32);T(A[3],5,36,10,32,12,32);
+      for(let i=0;i<3;i++) {
+        const y=39+i*3;
+        T(ink,-11-i,y,1,y+3,11+i,y);
+        T(A[3],-10-i,y+1,1,y+4,10+i,y+1);
+        B(A[4],-9,y+1,3);B(G[3],9,y+1);
+      }
+      if(hollow) {
+        P(bone[4],-8,30,-3,33,-5,34,-1,38,-7,36);
+        T(ink,-8,29,-4,33,-6,34,-2,37,-3,39);B(bone[5],-6,32,2);
+      } else sun(3,34,3);
+    } else {
+      P(C[2],-14,26,-4,22,13,26,9,43,12,47,-11,47,-9,40);
+      P(C[3],-13,27,-3,24,4,28,0,38,-8,43,-10,34);
+      T(C[4],-11,29,-4,26,0,28);P(C[1],11,32,8,43,-5,42,6,40);
+      T(C[1],-8,34,0,37,7,35);T(C[3],-7,36,1,39,6,37);
+      if(is('debtor','hoe','farmer','fork')){
+        B(D[2],-11,48,6,5);B(D[3],-10,48,4,4);
+        T(flax[3],-12,49,-10,50,-9,49);B(flax[3],-8,52,2);
+        for(let n=0;n<4;n++)B(C[0],3+n*2,51-n%2,1,3);
+      }
+      if(id==='lid'){
+        for(let i=0;i<4;i++) {
+          B(D[1],-10,29+3*i,21,3);B(D[3],-10,29+3*i,16,2);
+          for(let x=-8;x<=8;x+=4)B(G[4],x,29+3*i);
+        }
+      }
+      if(is('debtor','hoe','farmer','lid','chain','clerk')){
+        L(ink,-10,24,9,46,5);L(D[2],-10,24,9,46,3);L(D[4],-10,23,9,45);
+        buckle(1,36);
+      }
+    }
+    B(ink,-12,42,25,6);B(D[2],-11,43,23,3);B(D[3],-11,43,18);
+    for(let x=-9;x<12;x+=4) B(G[3],x,44);
+    buckle(2,45);
+    B(ink,-12,44,7,8);B(D[2],-11,45,5,6);B(D[3],-11,45,5,3);B(G[4],-9,48);
+    if(id==='pope'){
+      P(wine[1],-17,22,-10,20,0,28,10,20,17,23,13,32,0,37,-14,32);
+      P(wine[3],-16,23,-10,21,0,29,10,21,16,23,12,29,0,34,-13,30);
+      T(G[4],-15,26,-10,29,0,35,11,29,15,25);
+      T(wine[4],-13,24,-7,27,-8,24);T(wine[2],9,24,7,28,12,25);
+    }
+    if(is('pope','priest')){
+      const trim=id==='pope'?wine:flax;
+      for(const x of [-7,6]){
+        B(trim[1],x,25,6,40);B(trim[3],x+1,26,4,38);
+        B(G[4],x,26,1,38);B(G[4],x+1,61,4,2);sun(x+2,56,2);
+      }
+      sun(2,32,4);
+    }
+  }
+  function shoulder(sign,damaged) {
+    // A fractional sign is the visiting knight in the vigil sequence.
+    const visitor=Math.abs(sign)!==1;
+    const x=sign*(visitor?14:span);
+    at(x,visitor?0:sign*tilt*(1-ready),()=>{
+      P(ink,-8,30,-6,24,-1,21,5,22,8,26,9,32,3,34,-7,33);
+      P(A[1],-7,30,-5,25,-1,22,5,23,7,27,8,31,2,33,-6,32);
+      P(A[3],-6,29,-4,24,0,23,4,24,6,28,0,27);
+      P(A[4],-6,28,-3,24,1,23,3,24,-1,25);
+      T(A[5],-5,26,-2,24,1,24);T(A[2],-6,30,0,28,6,29);
+      T(A[4],-6,31,0,30,7,31);B(G[4],-4,30);B(G[3],4,30);
+      if(damaged) {
+        P(ink,-6,25,1,23,4,26,0,30,-3,28);
+        T(A[4],-6,26,-2,30,1,30,4,27);T(A[1],-4,26,-1,28,2,26);
+        B(A[5],0,29,2);
+      }
+      if(vigil&&time>.24) {
+        for(let i=-5;i<=4;i++) B(ice[5],i,23+Math.floor(i*i/9),1,1+((i+7)%3));
+      }
+    });
+  }
+  function scarf(c) {
+    P(ink,-14,22,-4,19,12,20,15,24,10,29,-1,32,-11,28);
+    P(c[2],-14,23,-5,20,12,21,14,24,8,28,-1,31,-10,27);
+    P(c[3],-13,23,0,24,11,21,6,26,-2,28,-7,26);
+    T(c[4],-12,23,-2,26,6,24);T(c[1],-9,26,-1,29,11,24);
+    if(hero){
+      for(let x=-9;x<0;x+=2) L(flax[4],x,24+Math.floor((x+9)/3),x+1,23+Math.floor((x+9)/3));
+      sun(-9,27,2);
+    }
+  }
+  function helm(closed, visitor=false) {
+    P(ink,-11,18,-11,7,-8,3,-3,1,5,1,10,5,12,10,11,18,6,24,-6,24);
+    P(A[1],-10,16,-10,7,-6,3,4,2,9,5,11,11,9,19,6,22,-5,22);
+    P(A[2],-10,9,-7,4,-3,2,5,2,9,5,10,9,2,7);
+    P(A[3],-10,8,-6,4,0,2,5,3,0,4,-4,8);
+    T(A[4],-9,7,-6,4,-2,3,2,3);B(A[5],-7,5,3);
+    P(ink,-12,11,-7,8,5,6,12,9,13,13,4,11,-8,15,-13,15);
+    P(A[3],-12,12,-7,9,5,7,11,9,12,12,4,10,-11,14);
+    T(A[5],-11,12,-6,9,3,8);T(A[2],-6,12,4,9,11,11);
+    P(ink,0,2,3,-1,5,1,6,10,4,13,2,11);
+    P(hero?G[3]:A[3],1,2,3,0,4,1,5,10,3,11);
+    L(hero?G[5]:A[5],2,2,3,9);B(A[5],-9,14,2);
+    B('#100f17',-6,14,16,6);
+    if(boy&&!closed&&!visitor){
+      P(F[1],-7,12,0,9,10,11,9,19,5,23,-2,23,-7,19);
+      P(F[3],-6,13,8,11,8,18,4,22,-2,21,-5,19);
+      B(F[4],-4,13,11,4);B(F[5],-3,17,3);B(F[4],5,17,3);
+      for(const x of [-4,4]){
+        T(D[2],x-1,14,x+1,13,x+3,14);
+        B(F[2],x,15,4,2);B(ink,x,16,4);
+        if(!blink){B(ink,x+1,15,2,3);B(flax[5],x+2,15);B(flax[5],x,16);}
+        B(F[2],x,18);B(F[2],x+2,18);
+      }
+      B(F[5],1,16,2,2);B(F[1],1,18,3);B(F[0],0,20,4);B(F[4],1,21,2);
+      P(flax[2],-7,17,-8,11,4,9,9,11,9,15,6,12,1,14,2,11,-4,14,-4,12);
+      T(flax[4],-6,14,-4,11,2,10);
+    } else if(!closed&&!hollow){
+      B(F[0],-4,14,13,5);B(F[2],-3,15,11,4);
+      B(ink,-4,15,5);B(ink,6,15,3);
+      if(!blink||visitor) {B(flax[5],-2,16,2);B(flax[5],7,16);}
+      B(F[4],3,16,2,2);B(F[1],2,18,4);
+    }
+    if(!boy||closed||visitor) {
+    P(A[2],-10,15,-7,14,-4,19,4,18,10,16,8,22,3,25,-6,22);
+    P(A[3],-9,16,-7,16,-5,20,4,19,3,24,-6,21);
+    T(A[4],-8,16,-6,20,3,19,9,17);B(A[4],-7,21,3);B(A[5],3,20,1,3);
+    for(let i=-3;i<9;i+=3) B(ink,i,20+(i<2?1:0),1,2);
+    }
+    if(boy&&!closed&&!visitor){
+      P(A[2],-10,12,-8,5,3,2,11,5,12,9,2,8);
+      T(A[4],-9,9,2,3,10,5);for(let i=-6;i<9;i+=3)B(A[0],i,6+(i<1?1:0),1,2);
+    }
+    if(hollow||closed) {
+      P(A[2],-7,16,4,14,11,14,9,20,4,24,-4,21);
+      P(A[3],-6,16,4,15,4,23,-4,20);
+      T(A[4],-6,16,4,15,9,15);B(A[5],4,16,1,5);
+      for(let i=-4;i<10;i+=3) B(ink,i,17,1,3);
+      if(hollow){
+        // A lifeless, deep slit and fractured plaster under the cheek plate.
+        P(ink,-9,11,0,9,10,11,9,15,1,17,-8,15);
+        T(A[4],-9,11,1,9,10,11);T(A[2],-7,15,1,17,8,15);
+        T(ink,7,4,5,6,8,8,7,9,9,11);B(bone[4],6,6,2);
+        P(bone[3],-8,16,-4,18,-5,20,-1,23,-6,22);
+        T(bone[5],-8,16,-5,18,-6,20,-3,22);
+        T(ink,-3,17,-4,19,0,22,-1,24);B(bone[5],-6,18,2);
+      }
+    }
+    B(ink,-11,13,5,5);B(A[3],-10,14,3,3);B(G[4],-9,15);
+  }
+  // Local pixel clusters, lit from the upper left. Jaw, brow, gaze and mouth
+  // are composed per portrait so expression survives the 42px roster crop.
+  function face() {
+    const [shade,shadow,rust,skin,light,glint]=F;
+    function eye(x,y,w,look=1) {
+      B(ink,x,y,w);
+      if(!blink){
+        B(ink,x+1,y+1,w-2);
+        B(flax[5],x+(look>0?0:w-1),y);
+      }
+    }
+    function whiskers(h,x,y) {
+      T(h[1],x-6,y+2,x-3,y,x+3,y,x+6,y+2);
+      T(h[3],x-6,y+3,x-3,y+1,x+3,y+1,x+5,y+3);
+      B(h[4],x-4,y+1,3);B(h[2],x+1,y+1,3);
+    }
+    if(id==='pope'){
+      // Wide jowls, level lids, white curls and a clipped, forked beard.
+      O(ink,0,14,12,11);O(bone[2],0,14,11,10);
+      P(shadow,-9,8,9,7,10,19,6,23,-5,24,-10,18);
+      P(skin,-9,8,7,8,8,17,3,21,-6,20,-9,16);
+      B(light,-7,9,11,2);B(glint,-6,9,4);
+      for(const s of [-1,1]){
+        const x=s*5;
+        B(rust,x-3,11,6,4);B(shade,x-2,11,5,2);
+        B(bone[4],x-3,11,5);B(bone[5],x-2,10,4);
+        eye(x-2,13,4);B(light,x-2,15,5,2);B(glint,x-2,15,3);
+        T(shadow,s*3,16,s*5,18,s*5,20);
+        O(bone[3],s*10,12,2,4);B(bone[5],s*10-1,10,2,3);
+      }
+      B(shadow,-2,16,5,2);B(light,-1,12,3,5);B(glint,-1,13,1,3);
+      P(bone[1],-10,15,-6,19,0,18,6,19,10,15,9,22,5,27,0,28,-7,25);
+      P(bone[3],-9,17,-5,21,4,21,8,18,6,24,1,27,-5,25);
+      whiskers(bone,0,17);B(shade,-3,20,7);B(glint,-1,21,3);
+      T(bone[5],-7,20,-5,23,-3,24);B(bone[4],-2,23,4,3);B(bone[2],4,22,1,3);
+    } else if(id==='priest'){
+      // Long nose and worried, inward-raised brows beneath the cowl.
+      P(ink,-9,6,7,4,10,15,5,25,-2,28,-8,21);
+      P(shadow,-8,7,7,6,8,14,4,24,-2,26,-7,20);
+      P(skin,-6,11,1,6,6,10,5,19,2,24,-3,21);
+      B(light,-3,10,7,3);B(glint,-2,10,4);
+      T(shade,-7,14,-3,12,-2,12);T(shade,2,12,4,12,7,14);
+      B(rust,-5,14,4,3);B(rust,3,14,4,3);
+      eye(-5,15,4,-1);eye(3,15,3,-1);
+      T(light,-5,17,-3,18,-3,20);T(glint,0,14,0,19,2,19);
+      B(shadow,0,20,4);T(shade,-2,23,0,22,3,22,4,23);
+      B(light,0,23,2);B(D[1],-2,25,5,2);B(D[3],-1,25,2,3);
+    } else if(id==='clerk'){
+      // Small pointed chin, high temples, a single raised eyebrow.
+      P(ink,-10,5,6,3,10,9,8,18,4,25,0,24,-8,17);
+      P(shadow,-8,7,6,6,9,12,6,20,3,24,-4,19);
+      P(skin,-5,8,6,8,8,14,4,22,0,21,-5,16);
+      P(light,-4,7,5,7,5,12,-4,13);B(glint,-3,10,6);
+      T(D[0],-5,12,-2,11,0,12);B(ink,5,13,4);
+      B(rust,-4,14,5,3);B(shadow,5,14,3,2);
+      eye(-4,14,5,-1);eye(5,14,3,-1);
+      B(light,-3,16,4);T(glint,3,13,3,16,6,18);B(shade,3,19,4);
+      T(shade,0,20,3,21,5,20);B(light,2,22,2);
+      B(D[1],-9,9,4,9);B(rust,-10,14,3,4);B(light,-9,14,2);
+      B(D[3],-7,10,1,6);B(D[2],-5,9,2,3);
+      P(ink,-12,5,-6,0,7,1,10,7,9,10,-10,10);
+      P(plum[2],-11,5,-6,1,6,2,9,7,-10,8);
+      T(plum[4],-9,5,-5,2,2,3);B(plum[1],-10,8,19);B(G[4],6,6,2,3);
+    } else if(id==='farmer'){
+      // Hollow cheeks, spare sideburns and a drooping grey moustache.
+      P(ink,-10,8,8,6,10,16,6,23,0,27,-7,22);
+      P(shadow,-9,9,7,9,9,16,5,22,0,25,-6,21);
+      P(rust,-6,11,5,11,7,17,3,24,-3,22,-3,19,-7,17);
+      B(skin,-5,11,10,3);B(shadow,-5,12,9);B(skin,-3,13,7);
+      for(const s of [-1,1]){
+        B(bone[2],s*9-1,12,3,8);B(bone[4],s*9-1,12,1,6);
+        const x=s*5;
+        B(shade,x-2,14,5,3);B(bone[3],x-2,14,5);
+        eye(x-1,15,3);B(light,x-2,17,4);B(shadow,x-1,18,3);
+      }
+      B(light,-1,15,2,4);B(glint,0,17,2);B(shade,-1,19,5);
+      whiskers(bone,1,19);B(bone[3],-5,22,1,3);B(bone[2],6,21,1,3);
+      B(ink,-1,22,4);B(skin,0,23,3);B(bone[3],-2,24,4,2);
+    } else if(id==='debtor'){
+      // Broad cheekbones, rough stubble and a broken line to the left brow.
+      P(ink,-11,8,4,4,10,9,10,20,4,26,-5,24,-10,18);
+      P(D[1],-10,11,3,6,9,10,9,20,3,25,-5,23,-9,18);
+      P(shadow,-9,10,2,6,8,10,8,17,4,21,-4,20,-9,16);
+      P(rust,-7,11,1,7,6,11,4,18,0,20,-6,17);
+      T(skin,-6,11,1,9,5,11);B(light,-2,10,5);
+      L(ink,-7,11,-2,14,2);L(ink,2,14,8,11,2);B(rust,-5,11,1,3);
+      eye(-7,15,5);eye(3,15,4);
+      T(light,-7,17,-4,17,-3,18);B(skin,4,17,3);B(skin,-1,14,2,4);
+      B(shade,-2,18,5,2);B(light,0,17,3);B(ink,-3,21,6);B(rust,-2,22,3);
+      for(let x=-6;x<=6;x+=2) B(D[2],x,23-Math.abs(x)/2);
+    } else if(id==='hoe'){
+      // Freckles, wide eyes, light curls sticking out in uneven tufts.
+      P(ink,-11,6,-5,1,7,0,12,8,9,18,4,24,-4,23,-10,16);
+      O(shadow,0,13,9,10);O(skin,1,14,8,8);
+      P(light,-6,10,7,7,7,14,0,16,-6,15);B(glint,-2,10,6);
+      T(D[2],-6,12,-4,11,-2,11);T(D[2],3,11,6,11,8,12);
+      for(const x of [-4,5]){
+        B(rust,x-2,13,5,4);eye(x-1,14,4,-1);
+        if(!blink){B(ink,x,13,2,3);B(flax[5],x,14);}
+        B(rust,x-2,17);B(shadow,x,18);B(shadow,x+2,17);
+      }
+      B(glint,1,15,2,2);B(shadow,1,17,3);B(shade,0,20,4);B(light,1,21,2);
+      P(flax[1],-12,15,-10,8,-13,6,-6,4,-5,0,-1,2,4,-2,5,1,11,1,9,5,13,7,8,11,6,7,3,11,2,7,-4,13,-4,9,-8,17);
+      P(flax[3],-11,12,-9,7,-11,6,-4,5,-4,2,0,3,3,0,4,3,9,2,7,5,11,7,8,9,6,5,4,8,2,5,-3,11,-3,7);
+      T(flax[5],-9,7,-3,5,0,5,-3,8);T(flax[4],0,4,3,2,3,4,7,4);
+      B(rust,-10,15,3,4);B(light,-10,15,2,2);
+    } else if(id==='fork'){
+      // A high bare forehead and a lean, dark, almost triangular beard.
+      P(ink,-11,9,-8,3,-3,0,5,1,10,7,9,18,4,27,-2,29,-9,21);
+      P(D[1],-10,8,-6,2,5,2,9,8,7,20,3,26,-2,28,-8,20);
+      O(shadow,0,11,8,10);O(rust,-1,10,7,9);O(skin,-2,7,6,5);
+      T(light,-7,7,-4,3,1,3,4,5);B(glint,-5,5,4);B(rust,-4,8,8);B(rust,-2,10,6);
+      L(D[0],-9,12,-3,13,2);L(D[0],1,13,6,11,2);
+      B(shade,-8,14,6,3);B(shade,1,14,6,3);
+      eye(-7,14,4,-1);eye(2,14,4,-1);
+      T(light,-7,17,-5,17,-4,19);B(skin,2,17,4);
+      B(skin,-2,13,2,6);B(light,-3,16,2,3);B(shade,-4,19,5);
+      T(D[3],-8,18,-5,23,-2,26);T(D[2],5,20,3,24,1,26);
+      B(ink,-5,21,6,2);B(flax[3],-4,21,4);B(D[3],-3,24,2);
+    } else if(id==='lid'){
+      // Square jaw, cropped salt-and-pepper hair and a thick cavalry moustache.
+      P(ink,-12,6,-7,0,6,0,12,6,11,21,6,25,-6,25,-11,21);
+      P(shadow,-10,7,8,5,10,17,7,23,-5,24,-10,19);
+      P(skin,-9,7,6,6,8,17,4,22,-4,22,-9,16);
+      B(light,-6,7,11,4);B(rust,-5,9,9);B(glint,-3,8,6);
+      P(soot[1],-12,16,-11,4,-6,0,7,0,12,5,10,17,7,14,7,6,2,8,-4,5,-9,9,-8,16);
+      T(bone[3],-10,9,-10,5,-6,2,3,1);T(bone[2],-6,4,0,5,6,3);
+      B(bone[4],-11,11,2,6);B(bone[3],9,9,2,7);
+      L(ink,-9,11,-3,13,3);L(ink,3,13,9,11,3);
+      eye(-7,14,5);eye(4,14,4);B(light,-7,16,5);B(light,5,16,3);
+      B(rust,-2,13,5,5);B(glint,-1,14,2,4);B(shadow,-2,18,6);
+      P(soot[0],-10,22,-6,18,0,18,5,18,10,22,5,21,0,20,-7,22);
+      T(bone[2],-9,21,-5,19,-2,19);B(bone[2],3,19,4);
+      B(shade,-3,21,6);B(light,-2,22,4);B(soot[2],-4,24,9);
+    } else if(elder){
+      // Receding hairline, long side locks, deep eye sockets, split beard.
+      P(ink,-13,22,-10,7,-5,1,4,0,10,5,10,15,13,24,6,22,4,30,-4,32,-8,23);
+      P(bone[2],-12,21,-9,6,-5,2,5,1,9,7,9,15,11,23,5,19,-5,20);
+      P(shadow,-8,8,-4,3,4,3,8,10,7,18,4,25,-4,24,-8,16);
+      P(skin,-6,9,-3,4,3,4,6,9,4,17,2,21,-3,20,-6,16);
+      T(light,-6,9,-3,5,3,5);B(rust,-4,8,9);B(light,-3,9,6);
+      for(const s of [-1,1]){
+        const x=s*5;
+        T(bone[4],s*2,2,s*7,4,s*9,11,s*9,16,s*11,21);
+        T(bone[3],s*5,4,s*7,9,s*8,16);
+        B(shade,x-3,12,6,5);L(bone[4],s*8,10,s*2,13,2);
+        eye(x-2,14,4);B(light,x-2,17,4);B(rust,x-1,18,2,2);
+      }
+      B(rust,-1,13,3,7);T(glint,0,14,0,18,2,19);B(shade,-1,20,5);
+      P(bone[1],-8,17,-4,21,5,21,8,17,7,26,3,33,1,31,-2,35,-6,28);
+      P(bone[3],-7,19,-3,23,5,22,7,19,6,26,3,31,1,27,-2,33,-5,27);
+      whiskers(bone,1,20);B(shade,-2,23,6);
+      T(bone[5],-6,23,-4,27,-2,30);T(bone[4],1,25,3,28,4,25);
+      B(bone[2],-1,25,1,4);
+    }
+    if(id==='pope'){
+      O(G[1],0,0,13,12);O(G[4],0,0,12,11);O(G[2],0,0,11,10);
+      for(let x=-12;x<=12;x+=4) {
+        const y=-13+Math.abs(x)*.65;
+        L(G[4],x*.6,4,x,y,2);B(G[5],x-1,y,2,2);
+      }
+      P(ink,-10,10,-10,-6,-6,-1,1,-13,7,-1,11,-6,10,10);
+      P(bone[4],-9,8,-9,-4,-5,2,1,-11,6,1,10,-3,9,8);
+      P(bone[5],-5,5,1,-9,1,7);B(G[3],-9,6,19,3);B(G[5],-8,6,17);sun(1,3,4);
+    }
+    if(id==='farmer'){
+      O(ink,-1,9,17,4);O(flax[1],-1,8,16,4);
+      P(ink,-16,9,-9,4,-6,0,5,0,9,5,15,9);
+      P(flax[3],-15,8,-8,4,-5,1,4,1,8,5,14,8);
+      B(boots[2],-8,5,16,2);B(flax[4],-6,3,9);
+      for(let i=-15;i<=13;i+=3)L(flax[4],i,9,i+1,8);
+      B(flax[4],-13,10,1,3);B(flax[3],9,10,1,2);
+    }
+    if(id==='chain'){
+      // A broad folded hood with an asymmetric slit, no visible mouth.
+      P(ink,-15,24,-12,7,-4,-3,6,0,13,9,15,25,4,29);
+      P(C[1],-14,23,-11,7,-4,-2,5,1,12,9,13,23,5,28);
+      P(C[2],-13,21,-10,7,-4,0,5,2,10,8,0,5,-8,13);
+      T(C[4],-12,16,-8,6,-4,1,3,3);T(C[3],-7,9,0,5,6,6);
+      P(ink,-10,17,-4,9,5,7,9,11,12,20,3,26,-10,22);
+      P(shadow,-9,16,-4,11,6,9,8,15,-2,18);
+      T(skin,-7,14,-4,15,-2,15);T(skin,1,14,3,13,6,12);
+      L(ink,-7,12,-3,14,2);L(ink,1,13,6,10,2);
+      if(!blink){B(ice[5],-5,15,2);B(ice[5],3,13,2);}
+      B(light,-1,14,1,3);
+      P(C[1],-11,16,-2,18,10,14,7,22,2,26,-9,21);
+      T(C[3],-10,16,-2,18,9,14);T(C[2],-8,20,0,22,7,18);B(C[4],-2,18,3);
+    }
+    if(id==='priest'){
+      P(ink,-14,24,-11,4,-2,-3,8,1,12,8,13,25,7,19,5,10,1,7,-6,12,-8,22);
+      P(C[2],-13,23,-10,5,-2,-2,7,2,11,8,12,23,8,18,6,9,1,5,-7,11,-10,20);
+      T(C[4],-11,15,-8,5,-2,0,6,3);T(C[3],-10,15,-7,9,1,4,7,9);
+    }
+    if(id==='debtor'){
+      P(ink,-14,22,-12,6,-6,1,7,1,13,8,11,21,8,16,7,9,-6,9,-9,17);
+      P(C[2],-13,21,-11,6,-6,2,6,2,12,8,11,17,8,9,0,7,-7,9);
+      T(C[4],-12,13,-9,6,-5,3,4,3);T(C[3],-9,9,-3,6,6,7);
+      P(D[1],-8,9,-2,7,5,8,1,11,1,9,-3,11,-2,9,-7,12);
+    }
+  }
+  // Blade and guard share a pivot with the sword hand.
+  function blade(x,y,a,len,broken=false) {
+    const dx=Math.sin(a),dy=Math.cos(a), X=x+dx*len,Y=y+dy*len;
+    const q=(d,w)=>[x+dx*d+dy*w,y+dy*d-dx*w];
+    L(ink,...q(-7,0),...q(6,0),4);L(D[3],...q(-6,0),...q(6,0),2);
+    O(G[3],...q(-7,0),2,2);B(G[5],...q(-7,0));
+    const point=broken?[...q(len-1,-3),...q(len-4,0),...q(len-2,3)]:q(len+1,0);
+    P(ink,...q(5,-3),...q(len-4,-3),...point,...q(len-4,3),...q(5,3));
+    P(A[3],...q(6,-2),...q(len-4,-2),...(broken?q(len-4,0):[X,Y]),...q(len-4,2),...q(6,2));
+    L(A[1],...q(7,0),...q(len-4,0));L(A[5],...q(6,-2),...q(len-4,-2));
+    L(A[4],...q(6,1),...q(len-4,1));
+    if(broken){L(ink,...q(len-4,-2),...q(len-2,2),2);L(A[4],...q(len-5,-2),...q(len-3,2));}
+    L(ink,...q(5,-7),...q(5,7),4);L(G[3],...q(5,-6),...q(5,6),2);
+    L(G[5],...q(4,-6),...q(4,4));O(G[1],...q(5,0),2,2);B(G[4],...q(5,0));
+  }
+  function arm(sign,x,y,hand=true) {
+    const m=knight?A:C, sx=sign*span, sy=27+sign*tilt*(1-ready);
+    const reach=is('lid','pope')?5:is('clerk','farmer','hoe')?1:3;
+    const ex=round((x+sx)/2+sign*reach),ey=Math.max(34,(y+sy+3)/2+2);
+    const width=is('clerk','hoe')?8:is('pope','lid','debtor')?12:10;
+    for(const [a,b,i,j,w,t] of [[sx,sy,ex,ey,width,m],[ex,ey,x,y,width-2,plated?A:C]]){
+      L(ink,a,b,i,j,w+2);L(t[1],a,b,i,j,w);
+      L(t[2],a-1,b-1,i-1,j-1,w-3);L(t[3],a-2,b-2,i-2,j-2,3);
+      L(t[4],a-3,b-2,i-3,j-2);
+    }
+    if(id==='chain'){
+      at(sign*15,0,()=>{
+        P(ink,-7,24,0,21,6,24,9,38,-7,34);
+        P(C[1],-6,25,0,22,5,25,8,36,-6,33);
+        P(C[2],-6,25,0,22,4,25,6,32,-2,29,-6,31);
+        T(C[3],-5,26,0,23,4,26);T(C[3],-6,32,1,33,6,35);
+      });
+    }
+    if(id==='pope'||id==='priest'){
+      const trim=id==='pope'?wine:plum;
+      P(ink,sx-7,sy+3,sx-5,sy-5,sx+3,sy-6,sx+8,sy+3,sx+2,sy+7);
+      P(trim[2],sx-6,sy+3,sx-4,sy-4,sx+3,sy-5,sx+7,sy+3,sx+2,sy+6);
+      T(trim[4],sx-5,sy,sx-3,sy-3,sx+2,sy-4);
+      T(G[3],sx-5,sy+3,sx+2,sy+5,sx+6,sy+3);
+      B(G[4],sx-3,sy+3,3);
+    }
+    if(knight&&id!=='chain') shoulder(sign,paired&&sign<0);
+    if(hand) fist(x,y,knight&&(sign<0||!hero)?A:plated?D:F);
+  }
+  function fist(x,y,m){
+    at(x,y,()=>{
+      O(ink,0,0,4,4);B(m[1],-3,-3,6,6);B(m[3],-3,-2,6,4);B(m[4],-2,-3,4);
+      B(m[2],-1,-1,1,3);B(m[2],1,-1,1,3);B(m[4],-3,-2,1,3);B(m[4],2,-2,2,2);
+    });
+  }
+  function armed() {
+    if(boy){
+      // Both gauntlets share the hilt. Raise the point just clear of the
+      // ground on the march, but leave the tip planted on watch.
+      const x=walk?stride:0, y=vigil?33:walk?36:40-lift;
+      arm(-1,x-2,y,false);arm(1,x+2,y-5,false);
+      // Two seals on the register held in the breast strap.
+      at(10,38,()=>{
+        B(ink,-4,-4,10,14);B(D[2],-3,-3,8,12);B(flax[4],-2,-3,6,11);
+        B(flax[1],-1,-1,4);B(flax[2],-1,1,3);
+        B(wine[3],0,3,2,2);B(wine[3],0,6,2,2);
+        B(D[3],-4,-3,2,12);B(G[4],-4,-1,2);B(G[4],-4,5,2);
+        B(D[1],-4,-4,10,2);
+      });
+      blade(x,y,walk?swing*.12:0,vigil?30:35);
+      fist(x+2,y-5,A);fist(x-2,y,A);
+      return;
+    }
+    if(id==='chain'){
+      const x=-17-6*move+9*sweep, y=38+stride-8*move+9*sweep;
+      const angle=-1.53-.13*swing-1.05*move+3.96*sweep;
+      const u=16+4*move,v=45-stride-6*move;
+      arm(1,u,v,false);
+      for(let i=-2;i<=7;i++){
+        const a=u+i*1.6,b=v+3*i+sin(i*.7)*2;
+        const w=i%2?1:3;
+        O(ink,a,b,w+1,4);O(A[3],a,b,w,3);O(A[0],a,b,Math.max(0,w-1),2);
+        B(A[5],a-w,b-1,1,2);
+      }
+      fist(u,v,A);arm(-1,x,y,false);
+      blade(x,y,angle,33);fist(x,y,A);
+      return;
+    }
+    if(paired){
+      // Only their approach differs. Both reach exactly the same guard
+      // and cut, separated by the old man's moment of hesitation.
+      const restX=elder?-19:-15, restY=elder?41:39;
+      const restAngle=elder?-.21+.12*swing:-2.84;
+      const x=restX+(-20-restX)*ready-4*cut;
+      const y=restY+stride+(34-restY)*ready+6*cut;
+      const a=restAngle+(-2.54-restAngle)*ready+2.18*cut;
+      arm(-1,x,y,false);blade(x,y,a,34);fist(x,y,A);
+      const freeX=elder?10:18,freeY=elder?40:47;
+      arm(1,freeX+(13-freeX)*ready,freeY-stride+(40-freeY)*ready);
+      return;
+    }
+    const x=-18,y=45+stride;
+    arm(-1,x,y,false);blade(x,y,-.71,37);fist(x,y,A);
+    const tuck=special?beat(.06,.26,.68,.9):0;
+    const pull=special?beat(.29,.41,.46,.6):0;
+    const handX=18-6*tuck+4*pull,handY=44-stride-3*tuck+6*pull;
+    arm(1,handX,handY);
+    const tail=round(7-6*(special?beat(.46,.6,.9,1):0));
+    T(flax[3],13,39,14,40,13,42,13+4*pull,42+tail);B(flax[4],13+4*pull,42+tail,2);
+    if(tuck>.65)fist(handX,handY,D);
+  }
+  function civilian() {
+    const m=move;
+    if(id==='pope') {
+      const X=-21-6*m,Y=36-23*m;
+      arm(-1,X,Y,false);
+      for(let i=-2;i<=2;i++){
+        const u=X+i*4,v=Y-15-Math.abs(i%2)*2;
+        L(G[1],X+i,Y+6,u,v,2);L(G[4],X+i,Y+6,u,v);
+        for(let j=0;j<4;j++){
+          L(G[2],u,v-j*2,u-2,v-j*2-2,2);L(G[4],u,v-j*2,u+1,v-j*2-2,2);
+          B(G[5],u,v-j*2-1);
+        }
+        L(G[4],u,v-6,u+i,v-11);
+      }
+      B(wine[3],X-4,Y-5,8,3);fist(X,Y,F);
+      const open=special?beat(.23,.41,.56,.78):0;
+      arm(1,13+11*open,38-stride-10*open,false);
+      if(open>.6){B(F[3],21,27,7,5);for(let i=0;i<4;i++) L(F[4],22+i*2,28,22+i*2,22+Math.abs(i-2));B(G[5],24,29,2);}
+      else {
+        fist(13+11*open,38-stride-10*open,F);
+        B(G[4],13+11*open,37-stride-10*open,2,2);
+      }
+    } else if(is('priest','clerk')){
+      const pen=id==='clerk', open=round(m*4), X=(pen?-11:-6)+stride;
+      const u=pen?12-6*m:11-7*m,v=(pen?38:40)-stride-(pen?8:5)*m;
+      arm(-1,X-4,42+stride,false);
+      arm(1,u,v,false);
+      at(X,36+stride,()=>{
+        if(pen) {
+          for(let i=0;i<2;i++){
+            const a=-6+i*5;
+            L(ink,a,-6,a+2,17,6);L(flax[3],a,-6,a+2,17,4);L(flax[5],a-1,-6,a+1,16);
+            B(wine[3],a-2,11,6,3);O(flax[1],a,-6,2,1);
+          }
+        }else{
+          B(ink,-10,-4,19+open,17);B(D[2],-9,-3,17+open,15);B(G[4],-8,-2,15+open,12);
+          B(wine[1],-7,-1,13+open,10);sun(-1,4,3);
+          if(open){B(flax[4],2-open,-2,open*3,13);for(let j=0;j<4;j++)B(D[3],3-open,1+j*2,2*open);}
+        }
+        fist(-4,8,F);
+      });
+      if(pen){
+        const turn=special?beat(.6,.71,.8,.95):0;
+        L(ink,u-4,v+6,u+7,v-14,2);
+        P(bone[4],u+2,v-5,u+4,v-14,u+12,v-22,u+10,v-12);
+        L(bone[2],u+3,v-6,u+11,v-20);B(bone[5],u+7,v-16,2);
+        if(turn) P(flax[5],-9,37,-6,31-6*turn,7,32,5,40);
+      } else L(F[4],u,v,u-6,v-1,2);
+      fist(u,v,F);
+    } else if(id==='farmer') {
+      const shake=special?0:round(sin(time*6*tau));
+      const X=7-3*m,Y=40+shake-6*m;
+      arm(-1,-X,Y,false);arm(1,X,Y,false);
+      O(ink,0,Y+3,9,7);O(D[3],0,Y+3,8,6);B(D[4],-5,Y+1,3,6);
+      B(D[1],-6,Y-3,13,2);
+      for(let sign of [-1,1]){
+        fist(sign*X,Y,F);B(F[4],sign*X-3,Y-3,7,2);
+        T(F[1],sign*X-1,Y-2,sign*X,Y,sign*X+2,Y+1);
+      }
+      for(let i=-3;i<=3;i++)B(i%2?G[5]:G[3],1.5*i,Y-4-(i*i%3),2,1);
+    } else if(id==='lid'){
+      const salute=special?beat(.2,.36,.5,.66):0,light=special?beat(.03,.12,.17,.26):0;
+      if(special){
+        const slide=cue(.11,.27)-cue(.87,1);
+        at(-28-8*slide,76-body,()=>{
+          B(ink,-5,-15,11,15);B(D[3],-4,-14,9,13);B(G[3],-3,-12,7,9);
+          O(G[4],0,-7,2,4);L(G[5],0,-4,0,-9,2);B(G[5],1,-9-Math.floor(2*sin(33*time)));
+          B(D[1],-4,-4,9);T(D[1],-3,-15,-2,-19,2,-19,3,-15);
+          B(G[4],-3,-15,7);B(G[3],-4,-2,9);
+        });
+      }
+      const X=-21+14*salute-3*light,Y=42+stride-4*salute+8*light;
+      arm(-1,X,Y,false);blade(X,Y,-2.22-.47*salute+2.05*light+.1*swing,22,true);fist(X,Y,D);
+      const shieldX=11+6*salute-4*m,shieldY=36+6*salute-stride;
+      arm(1,shieldX,shieldY);
+      at(shieldX,shieldY,()=>{
+        O(ink,0,0,13,14);O(steel[3],0,0,12,13);O(steel[1],0,0,11,12);
+        O(steel[2],0,-1,10,10);O(steel[3],-1,-2,8,8);
+        T(A[5],-11,-5,-7,-10,-3,-12,2,-12);T(A[4],-9,-3,-6,-7,-2,-9);
+        O(A[1],0,0,4,4);B(ink,-1,-3,3,7);B(D[3],-1,-2,2,4);B(D[4],-1,-2,1,3);
+        T(A[1],5,6,8,4,7,7);B(A[5],-5,-6,2);
+      });
+    } else {
+      const hoe=id==='hoe', short=id==='debtor';
+      const tap=special&&short?beat(.04,.15,.16,.23):0;
+      const fork=id==='fork', release=hoe&&special&&time>.25&&time<.77;
+      const prop=hoe&&special?beat(.13,.25,.77,.94):0;
+      // Rest the hoe on the ground before letting go. The long fork is
+      // braced across the body, both hands tracking points on one shaft.
+      const X=short?-22:hoe?-15-7*prop:-10-5*thrust;
+      const Y=short?39+stride-9*tap:hoe?39+stride+(3-lift)*prop:37+stride*.5+thrust;
+      const angle=short?-.09+.06*swing:hoe?.53-.6*prop+.09*swing:.8+.64*thrust+.06*swing;
+      const dx=Math.sin(angle),dy=Math.cos(angle);
+      const length=short?16:hoe?24:22,endX=X-length*dx,endY=Y-length*dy;
+      const gripX=X+24*dx,gripY=Y+24*dy;
+      if(!release)arm(-1,X,Y,false);
+      if(fork)arm(1,gripX,gripY,false);
+      const handle=fork?35:hoe?32:walk?27:(76-body-Y-9*tap)/dy;
+      const baseX=X+handle*dx,baseY=Y+handle*dy;
+      L(ink,baseX,baseY,endX,endY,5);
+      L(D[3],baseX,baseY,endX,endY,3);
+      L(D[4],baseX-1,baseY,endX-1,endY);
+      at(endX,endY,()=>{
+        if(hoe){
+          B(ink,-3,-6,6,10);B(A[2],-2,-5,4,8);
+          P(ink,-2,-6,12,-3,11,6,0,0);P(steel[3],-2,-5,11,-2,10,4,0,0);
+          L(A[5],10,-2,9,3);B(flax[2],-2,3,5,7);
+          for(let j=0;j<3;j++)L(flax[4],-2,3+j*2,2,4+j*2);
+        } else {
+          for(let i=-1;i<=1;i++){
+            const len=short&&i===1?5:14;
+            const a=i*5*dy,b=-i*5*dx,u=a-len*dx,v=b-len*dy;
+            L(ink,0,0,a,b,4);L(ink,a,b,u,v,3);
+            L(A[3],0,-1,a,b,2);L(A[4],a,b,u,v);
+            B(A[5],u,v);
+          }
+          B(D[1],-2,0,5,5);B(G[3],-2,1,5);B(G[3],-2,3,5);
+        }
+      });
+      if(!release)fist(X,Y,D);
+      if(fork)fist(gripX,gripY,D);
+      else if(release){
+        const hang=beat(.25,.41,.61,.77), h=round(13*hang);
+        arm(1,12,42-h);arm(-1,X+17*hang,42-h);
+        if(hang>.5){
+          P(wine[2],-4,40-h,11,39-h,9,56-h,2,51-h,-3,56-h);
+          T(G[4],-3,42-h,9,41-h);sun(4,47-h,2);
+        }
+      } else if(hoe) arm(1,11,42-stride-3*m);
+      else {
+        arm(1,12-6*m,43-stride-6*m);
+        sun(-4,34,3);
+      }
+    }
+  }
+  // Layering is deliberate: legs stay planted while the torso breathes.
+  at(lunge,body,()=>{
+    if(knight&&!hollow||id==='pope'||id==='lid') cape(id==='pope'?wine:C,round(swing*2+breath));
+    if(vigil){O(ink,0,64,17,2);B(A[1],-15,58,29,6);}
+  });
+  if(!walk&&id==='fork'){
+    // Place the leaking mouth under the boot, independent of the lunge.
+    O(ink,24,70,11,8);O(flax[2],24,70,10,7);
+    P(flax[3],13,67,20,64,25,64,31,69,26,73,18,73);
+    T(flax[4],19,66,24,65,28,67);T(flax[1],24,74,29,73,32,70);
+    B(D[1],13,68,7,6);B(flax[3],11,69,7,4);B(flax[4],12,70,7);
+    T(D[1],19,68,22,73,19,71,20,74);
+  }
+  leg(-1);leg(1);
+  if(id==='fork'&&special)for(let i=0;i<16;i++){
+    B(bone[3],16+i%6,76+((i+time*12)%4));
+  }
+  at(lunge,body,()=>{
+    torso();
+    if(knight&&id!=='chain') armed();
+    if(id==='chain'){
+      P(C[0],-22,39,-17,23,9,18,19,25,23,42,6,36,-6,30);
+      P(C[2],-21,37,-16,24,7,19,18,25,21,39,8,35,-6,29);
+      T(C[3],-19,33,-14,25,2,23,16,27);
+    }
+    if(id!=='pope'&&id!=='clerk')scarf(hollow?A:C);
+    if(id==='chain')armed();
+    if(!knight)civilian();
+    const glance=round(hx+2*bow+(id==='farmer'?move*2:0));
+    const nod=round(hy+3*bow+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
+    at(glance,nod,()=>{
+      if(hero||hollow||boy)helm(hollow||(vigil&&time>=.82));
+      else face();
+    });
+    if(vigil&&time>.36) {
+      const enter=cue(.36,.56);
+      const elbow=38+(1-enter)*19;
+      ctx.globalAlpha=enter;
+      // Nineteen kneels beside him and reaches in with the iron glove.
+      at(elbow,4-9*enter,()=>{
+        P(ink,-11,25,8,21,20,40,21,66,6,70,-10,64,-13,41);
+        P(wine[1],-6,22,10,24,20,61,13,65,1,60);
+        P(wine[3],-6,22,5,26,13,59,6,54);
+        B(steel[1],-13,35,14,24);B(steel[2],-12,39,8,19);
+        O(ink,-8,61,10,8);O(steel[2],-8,61,9,7);B(steel[4],-13,56,8);
+        T(steel[3],-16,59,-12,57,-7,57,-4,59,-3,63);
+        T(steel[1],-16,64,-7,65,0,62);B(steel[5],-13,57,3);B(G[3],-3,61,2);
+        scarf(wine);at(-6,3,()=>{ctx.scale(-1,1);helm(false,true);B(G[4],3,2,1,8);});
+        shoulder(-.35,false);
+      });
+      const t=beat(.51,.81,.86,.99);
+      {
+        const x=elbow-9-27*t,y=46-28*t;
+        L(ink,elbow-5,34,x,y,12);L(steel[1],elbow-5,34,x,y,10);
+        L(steel[3],elbow-5,31,x,y-2,4);L(steel[5],elbow-5,29,x,y-4);
+        B(steel[2],elbow-9,30,8,6);B(steel[4],elbow-8,30,7);fist(x,y,steel);
+      }
+    }
+  });
+}

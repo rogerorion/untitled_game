@@ -1,19 +1,25 @@
+import { AudioSettings, referenceMaster, SettingsStorage } from './AudioSettings';
+
 type Cue = [
     string | number,
     number
 ];
 export type Section = 'title' | 'road' | 'street' | 'forest' | 'ending';
 export interface Playback {
+    setLevels(voice: number, effects: number): void;
     music(section: Section, level: number): void;
     voice(clip: string): void;
     effect(id: string, volume: number, delay: number): void;
     readonly pending: boolean;
     readonly playing: boolean;
+    readonly voicePaused: boolean;
 }
 // Chapter tests use the same cue table without needing a device or engine.
 
 export class VigilSound {
-    muted = false;
+    readonly settings: AudioSettings;
+    constructor(storage?: SettingsStorage) { this.settings = new AudioSettings(storage); }
+    get muted() { return this.settings.muted; }
     line = '';
     playback?: Playback;
     private cues: Record<string, Cue> = {};
@@ -35,7 +41,12 @@ export class VigilSound {
         this.section = section;
         this.level = level;
         const limit = this.speaking ? .36 : this.line ? .58 : section === 'title' ? .65 : 1;
-        this.playback?.music(section, this.silent ? 0 : Math.min(level, limit));
+        const levels = this.settings.levels;
+        const master = this.silent ? 0 : levels.master;
+        // Effects keep their original WAVs. Scale their low cue gains at playback.
+        const effects = level > 0 ? master * levels.effects / (referenceMaster * 100) : 0;
+        this.playback?.setLevels(master * levels.voice / 10000, effects);
+        this.playback?.music(section, Math.min(level, limit) * (master * levels.music / 10000));
     }
 
     speak(line = '') {
@@ -43,13 +54,14 @@ export class VigilSound {
         const id = this.cues[this.line]?.[0];
         this.playback?.voice(!this.silent && typeof id === 'string' ? id : '');
     }
-    toggle() { this.muted = !this.muted; this.speak(this.line); this.mix(this.section, this.level); }
+    toggle() { this.settings.toggle(); this.mix(this.section, this.level); this.speak(this.line); }
 
     focus(active: boolean) {
+        if (!active) this.settings.save();
         if (this.paused === !active)
             return;
         this.paused = !active;
-        this.speak(this.line);
+        if (!this.playback?.voicePaused) this.speak(this.line);
         this.mix(this.section, this.level);
     }
     unlock() { this.unlocked = true; }

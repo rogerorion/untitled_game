@@ -9,6 +9,101 @@ require.extensions['.ts'] = (m, file) => {
     m._compile(js.outputText, file);
 };
 const {Chapter, itemsAt, events, notes, relics} = require('../assets/script/chapter/Chapter.ts');
+function checkSettings() {
+    const saved = new Map([['untitled.chapter2','1']]);
+    const storage = {getItem:k=>saved.get(k), setItem:(k,v)=>saved.set(k,v)};
+    const game = new Chapter(storage);
+    const settings = game.sound.settings;
+    assert.deepEqual(settings.levels,{master:70,music:100,voice:100,effects:100});
+    game.pointer(0,324,20,'down',false);
+    assert.equal(game.pageMode,'settings');
+    assert.equal(game.sound.muted,false);
+    game.pointer(0,192,157,'down',false);
+    game.tap('Digit2');
+    assert.equal(game.mode,'title');
+    game.tap('ArrowLeft');
+    assert.equal(settings.levels.master,70);
+    game.tap('Enter');
+    assert.equal(game.volumeOpen,true);
+    game.tap('ArrowLeft');
+    assert.equal(settings.levels.master,69);
+    let mix;
+    game.sound.playback = {
+        setLevels(voice,effects){mix = {voice,effects}},
+        music(section,music){mix.music = music}, voice(){}
+    };
+    settings.set('master',70);
+    game.sound.mix('road',1);
+    assert.deepEqual(mix,{music:.7,voice:.7,effects:1});
+    settings.set('master',100);
+    game.sound.mix('road',1);
+    assert.deepEqual(mix,{music:1,voice:1,effects:100/70});
+    settings.set('master',0);
+    game.sound.mix('road',1);
+    assert.deepEqual(mix,{music:0,voice:0,effects:0});
+    settings.set('master',80);
+    settings.set('music',50);
+    settings.set('effects',25);
+    settings.set('voice',120);
+    game.sound.mix('road',1);
+    assert.deepEqual(mix,{music:.4,voice:.8,effects:20/70});
+    settings.set('music',-1);
+    game.sound.mix('road',1);
+    assert.deepEqual(mix,{music:0,voice:.8,effects:20/70});
+    game.tap('KeyM');
+    assert.deepEqual(mix,{music:0,voice:0,effects:0});
+    game.tap('Escape');
+    assert.equal(game.pageMode,'settings');
+    assert.equal(game.volumeOpen,false);
+    game.tap('Escape');
+    assert.equal(game.pageMode,'title');
+    const next = new Chapter(storage);
+    assert.equal(next.sound.muted,true);
+    next.pointer(1,355,20,'down',true);
+    assert.equal(next.pageMode,'settings');
+    assert.equal(next.sound.muted,true);
+    next.tap('Escape');
+    assert.equal(next.pageMode,'title');
+    assert.equal(next.forestUnlocked,true);
+    assert.deepEqual(next.sound.settings.levels,settings.levels);
+    next.mode='play';
+    next.stage=5;
+    next.tap('Escape');
+    next.pointer(1,192,119,'down',true);
+    assert.equal(next.pageMode,'settings');
+    next.openVolume();
+    next.tap('Enter');
+    assert.equal(next.volumeOpen,false);
+    assert.equal(next.pageMode,'settings');
+    next.tap('KeyR');
+    next.pointer(1,192,146,'down',true);
+    next.tick(.5);
+    assert.equal(next.activeTime,0);
+    assert.equal(next.stage,5);
+    next.tap('KeyM');
+    next.tap('Escape');
+    assert.equal(next.pageMode,'pause');
+    assert.equal(new Chapter(storage).sound.muted,false);
+    next.tap('Escape');
+    assert.equal(next.mode,'play');
+    for (const master of [0,50,100]) {
+        saved.set('untitled.audio',JSON.stringify({master,music:42,voice:62,effects:81,muted:true}));
+        for (let boot=0;boot<2;boot++) {
+            const restored = new Chapter(storage).sound;
+            assert.deepEqual(restored.settings.levels,{master:master*.7,music:42,voice:62,effects:81});
+            assert.equal(restored.muted,true);
+        }
+    }
+    saved.set('untitled.audio','{');
+    const fallback = new Chapter(storage);
+    assert.equal(fallback.sound.settings.levels.master,70);
+    assert.equal(fallback.sound.settings.levels.music,100);
+    const disabled = new Chapter({getItem(){throw Error()},setItem(){throw Error()}});
+    disabled.sound.toggle();
+    assert.equal(disabled.sound.muted,true);
+    console.log('Settings input, pause, mixing, mute and storage passed');
+}
+checkSettings();
 const bank=JSON.parse(fs.readFileSync('assets/VigilVoices.json','utf8'));
 assert.ok(bank.music, 'Missing chapter music');
 const music=Buffer.from(bank.music,'base64');

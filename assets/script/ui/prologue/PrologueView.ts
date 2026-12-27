@@ -40,7 +40,6 @@ export class PrologueView {
         box(c, 14, 13, 1, 17, gold);
         for (let j = 0; j < a.lines.length; j++)
             jewel(c, 50 + j * 10, 21, j === i ? 4 : 2, j <= i ? gold : '#98633f');
-        box(c, 352, 13, 18, 17, '#141025dc');
         labels.Name.string = name.split('').join('  ');
         labels.Narration.string = line;
         const alpha = Math.round(a.introOpacity * 255);

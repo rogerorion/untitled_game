@@ -1,13 +1,13 @@
 {
   "host": "127.0.0.1",
-  "port": 21282,
+  "port": 23836,
   "portMode": "project",
   "clientConfigEntries": {
     "codex": {
-      "serverName": "cocos-untitled-9b2609",
-      "url": "http://127.0.0.1:21282/mcp/project/9b26098214c2c3f14a730a4b/",
-      "configPath": "C:\\Users\\梁汉杰\\.codex\\config.toml",
-      "projectIdentity": "9b26098214c2c3f14a730a4b"
+      "serverName": "cocos-untitled-gam-1db99d",
+      "url": "http://127.0.0.1:23836/mcp/project/1db99ddcf2043486e094c0e7/",
+      "configPath": "C:\\Users\\90387\\.codex\\config.toml",
+      "projectIdentity": "1db99ddcf2043486e094c0e7"
     }
   },
   "toolProfile": "full",

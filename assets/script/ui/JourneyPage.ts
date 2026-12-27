@@ -3,6 +3,7 @@ import { axis, dist, goals, relics } from '../chapter/Chapter';
 import { JourneyAssets } from '../resource/JourneyAssets';
 import { box, Effects, jewel, ScenePool } from '../map/MapLayer';
 import { PrologueView } from './prologue/PrologueView';
+import { SettingsView } from './settings/SettingsView';
 import type { VigilView } from '../map/VigilView';
 const cream = '#fff0c2', gold = '#ffd072', dark = '#261722', border = '#68372a';
 const scale = 1280 / 384;
@@ -25,6 +26,7 @@ export class JourneyPage {
     private labels: Record<string, Label> = {};
     private pool: ScenePool;
     private intro?: PrologueView;
+    private settings?: SettingsView;
     private layout = '';
 
     constructor(public root: Node, private art: JourneyAssets, sprite: Prefab, effect: Prefab) {
@@ -38,16 +40,21 @@ export class JourneyPage {
             this.labels[n.name] = n.getComponent(Label)!;
         if (root.name === 'Prologue')
             this.intro = new PrologueView(root);
+        if (root.name === 'Settings') {
+            this.settings = root.getComponent(SettingsView)!;
+            if (!this.settings) throw Error('Missing SettingsView');
+        }
     }
 
     private paintPanels(a: VigilView, notice: string) {
-        const state = [a.mode, a.forestUnlocked, a.touch, !!a.verb, !!notice, !!a.street, a.forest?.step].join('/');
+        const state = [a.mode, a.volumeOpen, a.forestUnlocked, a.touch, !!a.verb, !!notice, !!a.street, a.forest?.step].join('/');
         if (this.layout === state)
             return;
         this.layout = state;
+        this.settings?.showPage(a);
         const c = new Effects(this.panels);
         this.panels.clear();
-        if (a.mode === 'title') {
+        if (a.pageMode === 'title') {
             box(c, 0, 0, 384, 216, '#170f219e');
             for (const y of [0, 211])
                 box(c, 0, y, 384, 5, dark);
@@ -60,9 +67,10 @@ export class JourneyPage {
             }
             jewel(c, 192, 74, 4);
         }
-        else if (!['intro', 'play', 'talk'].includes(a.mode))
+        else if (!['intro', 'play', 'talk'].includes(a.pageMode))
             box(c, 0, 0, 384, 216, '#190e1db8');
         for (const n of this.panels.node.children) {
+            if (this.settings && !n.active) continue;
             const id = n.name;
             if ((id === 'Keyboard' && a.touch) || (['Bag', 'Attack', 'Dodge'].includes(id) && !a.touch) ||
                 (id === 'Notice' && !notice) || (id === 'Action' && !a.verb) || (id === 'Forest' && a.forest?.step !== 0) ||
@@ -70,7 +78,8 @@ export class JourneyPage {
                 continue;
             const { width: w, height: h } = n.getComponent(UITransform)!;
             const x = n.position.x + 192 - w / 2, y = 108 - n.position.y - h / 2 - (id === 'Start' && a.forestUnlocked ? 9 : 0);
-            const primary = ['Start', 'Replay', 'Resume', 'Restart', 'Next'].includes(id);
+            const primary = ['Start', 'Replay', 'Resume', 'Restart', 'Next', 'Back'].includes(id) ||
+                (a.pageMode === 'pause' && id === 'Settings');
             const fill = primary ? '#963525' : id === 'Paper' ? '#edc389' : id === 'Speaker' || id === 'Attack' ? '#853129' : '#321e23f5';
             panel(c, x, y, w, h, fill, primary ? gold : undefined);
             if (primary) {
@@ -82,7 +91,7 @@ export class JourneyPage {
         }
     }
 
-    private volume(off: boolean, x = 361, y = 15) {
+    private volume(off: boolean, x: number, y: number) {
         const c = this.c;
         box(c, x, y, 3, 4, cream);
         for (let i = 0; i < 4; i++)
@@ -155,9 +164,8 @@ export class JourneyPage {
         box(c, 34, 21, .6 * a.stamina, 3, '#66c990');
         box(c, 34, 21, .6 * a.stamina, 1, '#b2eda2');
         jewel(c, 226, 16);
-        for (const x of [338, 343])
+        for (const x of [364, 369])
             box(c, x, 13, 2, 8, gold);
-        this.volume(a.sound.muted);
         l.Area.string = a.area;
         l.Objective.string = a.forest?.objective ?? a.street?.objective ?? goals[a.stage];
         l.Progress.string = a.forest ? '桥链 ' + (+a.forest.north + +a.forest.south) + '/2' : a.street ? '待核 ' + a.street.marks + '/3' : '';
@@ -201,13 +209,11 @@ export class JourneyPage {
             jewel(c, 41, 179, 13, '#38222a');
             jewel(c, 41, 179, 10, '#a05c35');
         }
-        this.volume(a.sound.muted);
         jewel(c, 360, 197 + Math.sin(a.t * 5), 2);
     }
 
     private inventory(a: VigilView) {
         const l = this.labels, c = this.c, n = a.inventorySize;
-        this.volume(a.sound.muted);
         l.Progress.string = a.forest ? '枯圣林     旧迹 ' + a.forest.seen.size + ' / 3' : a.street ?
             '功绩簿   待核 ' + a.street.marks + '/3      旧迹 ' + a.street.seen.size + '/3' : '';
         const later = a.forest || a.street;
@@ -282,15 +288,17 @@ export class JourneyPage {
     }
 
     draw(a: VigilView, region: JourneyAssets) {
-        const l = this.labels, notice = a.mode === 'play' ? this.notice(a) : '';
+        const l = this.labels, notice = a.pageMode === 'play' ? this.notice(a) : '';
         this.paintPanels(a, notice);
         this.details.clear();
         this.pool.begin();
-        switch (a.mode) {
+        switch (a.pageMode) {
+            case 'settings':
+                this.settings!.draw(a, this.c);
+                if (a.volumeOpen) this.volume(a.sound.muted, 257, 34);
+                break;
             case 'title': {
-                const off = a.sound.muted || a.sound.needsGesture;
-                l.Sound.string = (a.touch ? '' : 'M  ') + (off ? '开启音乐' : '静音');
-                this.volume(off, 359, 18);
+                l.Settings.string = a.touch ? '设置' : 'S  设置';
                 l.Start.string = a.forestUnlocked ? (a.touch ? '从序幕开始' : 'Enter  从序幕开始') : '开 始 旅 程';
                 l.Start.node.setPosition(0, (108 - (a.forestUnlocked ? 148 : 157)) * scale);
                 l.Replay.node.active = a.forestUnlocked;
@@ -300,7 +308,6 @@ export class JourneyPage {
             }
             case 'intro':
                 this.intro!.draw(a, region, this.c, l);
-                this.volume(a.sound.muted, 355, 19);
                 break;
             case 'play':
                 this.hud(a, notice);
@@ -318,7 +325,7 @@ export class JourneyPage {
                 break;
             case 'pause':
                 l.Hint.string = a.street || a.forest ? '金菱指路  ·  青菱标出三处旧迹' : '追随金菱，靠近后交互';
-                l.Controls.string = a.touch ? '轻触上方继续' : 'Esc  继续     R  从头开始';
+                l.Controls.string = a.touch ? '轻触上方继续' : 'Esc  继续     S  设置     R  从头开始';
                 break;
             default: {
                 const end = a.mode === 'end';

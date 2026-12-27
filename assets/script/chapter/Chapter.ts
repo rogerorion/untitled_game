@@ -1,5 +1,6 @@
 import { clamp, PilgrimMap, route, VW, VH, W, H } from '../map/PilgrimMap';
 import { VigilSound } from '../audio/VigilSound';
+import { channels, SettingsStorage } from '../audio/AudioSettings';
 
 import { Forest, forestLines, prologue } from './Forest';
 import { ForestMap } from '../map/ForestMap';
@@ -41,7 +42,12 @@ const ease=(t:number)=>{const u=clamp(t,0,1);return u*u*(3-2*u)};
 
 export class Chapter {
     map:PilgrimMap|ForestMap;
-    sound=new VigilSound();
+    sound: VigilSound;
+    private settingsPage:'home'|'volume'|null=null;
+    get settingsOpen(){return this.settingsPage!==null}
+    get volumeOpen(){return this.settingsPage==='volume'}
+    settingsSelection=-1;
+    get pageMode(){return this.settingsOpen ? 'settings' : this.mode}
     keys = new Set<string>();
     mode:Mode='title';
     stage=0; t=0; elapsed=0; activeTime=0;
@@ -64,7 +70,8 @@ export class Chapter {
         return Math.min(ease(this.introAge/.95),ease(remaining/1.15))
     }
     private readSigns=new Set<string>();
-    constructor(private storage?:{getItem(key:string):string|null;setItem(key:string,value:string):void}) {
+    constructor(private storage?:SettingsStorage) {
+        this.sound=new VigilSound(storage);
         this.map=new PilgrimMap();
         try{this.forestUnlocked=this.storage?.getItem('untitled.chapter2')==='1'}
         catch{/* Some devices can have storage disabled. */}
@@ -244,6 +251,30 @@ export class Chapter {
         this.ex=337;this.ey=183;this.mode='play';this.enemy='approach';this.timer=0;this.face=1;
         this.say('草叉落地时，趁他停顿出剑');
     }
+    openVolume(){
+        if(this.settingsPage!=='home')return;
+        this.settingsSelection=-1;
+        this.settingsPage='volume';
+    }
+    closeSettings(){
+        this.sound.settings.save();
+        this.settingsPage=this.volumeOpen?'home':null;
+    }
+    private settingsKey(key:string){
+        if(key==='Enter'&&!this.volumeOpen){this.openVolume();return}
+        if(key==='Escape'||key==='Enter'){this.closeSettings();return}
+        if(!this.volumeOpen)return;
+        const count=channels.length;
+        if(key==='ArrowDown'||key==='ArrowUp'){
+            const i=this.settingsSelection;
+            this.settingsSelection=key==='ArrowDown'?(i+1)%count:(i<1?count:i)-1;
+        }else if(key==='ArrowLeft'||key==='ArrowRight'){
+            if(this.settingsSelection<0)this.settingsSelection=0;
+            const channel=channels[this.settingsSelection], settings=this.sound.settings;
+            settings.set(channel,settings.levels[channel]+(key==='ArrowLeft'?-1:1));
+            settings.save();
+        }
+    }
     key(key:string, down=true){
         if(!down){this.keys.delete(key);return}
         if(this.keys.has(key))return;
@@ -251,6 +282,11 @@ export class Chapter {
         const enableTitleMusic=this.mode==='title'&&this.sound.needsGesture&&!this.sound.muted;
         this.sound.unlock();
         if(key==='KeyM'){if(!enableTitleMusic)this.sound.toggle();return}
+        if(this.settingsOpen){this.settingsKey(key);return}
+        if(key==='KeyS'&&['title','pause','intro','talk','journal'].includes(this.mode)){
+            this.settingsPage='home';
+            return;
+        }
         if(this.mode==='talk'&&key==='KeyR'){this.sound.speak(this.lines[this.line]);return}
         const confirm=['KeyE','Enter','Space','KeyJ'].includes(key);
         if(this.mode==='title'){
@@ -302,6 +338,7 @@ export class Chapter {
     }
     tap(key:string){this.key(key);this.key(key,false)}
     pointer(id:number,x:number,y:number,type:string,mobile:boolean){
+        if(this.settingsOpen)return;
         if(type==='up'){if(this.stick?.id===id)this.stick=null;return}
         if(type==='move'){
             const s=this.stick;
@@ -309,13 +346,18 @@ export class Chapter {
             return;
         }
         this.touch=mobile;
-        if(this.mode==='title'&&x>=299&&y<34){this.tap('KeyM');return}
+        if((this.mode==='title'&&x>=290&&x<=372&&y>=8&&y<=32)||
+           (this.mode==='pause'&&x>=129&&x<=255&&y>=107&&y<133)||
+           (this.mode==='intro'&&x>=348&&y<35)||
+           ((this.mode==='talk'||this.mode==='journal')&&x>354&&y<30)){
+            this.tap('KeyS');return
+        }
         this.sound.unlock();
         if(this.mode==='title'&&this.forestUnlocked&&y>=163&&y<=189&&x>=120&&x<=264){
             this.tap('Digit2');return
         }
         if(this.mode==='intro'){
-            this.tap(x>=348&&y<35?'KeyM':x<108&&y>178?'KeyR':x>290&&y>178?'Escape':'Enter');return
+            this.tap(x<108&&y>178?'KeyR':x>290&&y>178?'Escape':'Enter');return
         }
         if(this.mode==='gears'){
             if(y<63&&x>272)this.tap('Escape');
@@ -325,7 +367,6 @@ export class Chapter {
             }
             return
         }
-        if((this.mode==='play'||this.mode==='talk'||this.mode==='journal')&&y<28&&x>354){this.tap('KeyM');return}
         if(this.mode==='talk'&&this.sound.voiced&&x>=22&&x<=63&&y>=157&&y<=203){this.tap('KeyR');return}
         if(this.mode==='bells'||this.mode==='seal'){
             if(y<62&&x>273){this.tap('Escape');return}
@@ -347,13 +388,13 @@ export class Chapter {
             }else this.tap('KeyB');return;
         }
         if(this.mode!=='play'){
-            if(this.mode==='pause'&&y>=121&&y<=148&&x>127&&x<257)this.tap('KeyR');
+            if(this.mode==='pause'&&y>=133&&y<=159&&x>127&&x<257)this.tap('KeyR');
             else this.tap('Enter');
             return;
         }
-        if(x>325&&y<30){this.tap('Escape');return}
+        if(x>354&&y<30){this.tap('Escape');return}
         if((x<96&&y<37)||(x>295&&y>190&&!mobile)){this.tap('KeyB');return}
-        if((y<34&&x>163)||(this.verb&&y>141&&x>120&&x<258)){this.tap('KeyE');return}
+        if((y<34&&x>163&&x<=325)||(this.verb&&y>141&&x>120&&x<258)){this.tap('KeyE');return}
         if(mobile){
             if(x>285&&y>104){this.tap(y<153?'KeyB':x<333?'Space':this.fighting?'KeyJ':'KeyE');return}
             if(x<130&&y>101){this.path=[];this.stick={id,x,y,dx:0,dy:0};return}
@@ -523,6 +564,7 @@ export class Chapter {
         }else if(this.enemy==='recover'&&this.timer<=0)this.enemy='approach';
     }
     tick(dt:number){
+        if(this.settingsOpen)return;
         this.t+=dt;
         if(this.mode==='intro'){
             // On cold loads, give the first spoken line time to decode. If

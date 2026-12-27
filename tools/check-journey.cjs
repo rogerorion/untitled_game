@@ -1,5 +1,6 @@
 // From the project root: node tools/check-journey.cjs [path-to-typescript]
 const fs = require('node:fs');
+const {createHash} = require('node:crypto');
 const assert = require('node:assert/strict');
 const ts = require(process.argv[2] || 'typescript');
 const read = path => fs.readFileSync(path, 'utf8');
@@ -38,7 +39,7 @@ function checkScene() {
     assert.equal(app.spritePrefab.__uuid__,uuid('map/MapSprite'));
     assert.equal(app.effectPrefab.__uuid__,uuid('map/MapEffect'));
     assert.equal(app.mapPrefab.__uuid__,uuid('map/MapView'));
-    const pages = ['Title','Prologue','Dialogue','Hud','Inventory','Pause','Result','Bells','Seal','Gears'];
+    const pages = ['Title','Prologue','Dialogue','Hud','Inventory','Pause','Settings','Result','Bells','Seal','Gears'];
     const {pagePaths} = moduleFrom('assets/script/ui/PagePaths.ts');
     const paths = [...new Set(Object.values(pagePaths))];
     assert.deepEqual(paths.map(p => p.split('/').pop()).sort(), pages.sort());
@@ -51,6 +52,24 @@ function checkScene() {
         const page = json(file);
         const children = page[page[0].data.__id__]._children.map(id=>page[id.__id__]._name);
         for (const id of ['Panels','Text','Details','Icons']) assert.ok(children.includes(id),name+' '+id);
+        if (name === 'Settings') {
+            const at = ref => page[ref.__id__];
+            const view = at(page[0].data)._components.map(at).find(c => c.sliders);
+            const names = ['Master','Music','Voice','Effects'];
+            assert.deepEqual(view.sliders.map(ref => at(ref)._progress),[.7,1,1,1]);
+            assert.deepEqual(view.values.map(ref => at(ref)._string),['70%','100%','100%','100%']);
+            assert.deepEqual(view.sliders.map(ref => at(at(ref).node)._name),names);
+            assert.deepEqual(view.values.map(ref => at(at(ref).node)._name),names.map(k => k+'Value'));
+            for (const ref of view.sliders) {
+                const slider = at(ref);
+                assert.equal(slider.__type__,'cc.Slider');
+                assert.equal(at(slider._handle).__type__,'cc.Sprite');
+                assert.equal(at(at(slider._handle).node)._parent.__id__,slider.node.__id__);
+            }
+            for (const ref of [view.mute,view.back,view.volume]) assert.equal(at(ref).__type__,'cc.Button');
+            assert.equal(at(view.volumeLabel)._string,'音量设置');
+            assert.equal(at(view.muteLabel).__type__,'cc.Label');
+        }
     }
     console.log('Scene, entry component, map bindings and '+pages.length+' bundle paths passed');
 }
@@ -73,15 +92,22 @@ function checkAssets() {
     }
     const master = json('assets/VigilVoices.json');
     const cues = json(dir+'sound/cues.json');
+    const signature = json('tools/audio-export.json');
+    const {referenceMaster} = moduleFrom('assets/script/audio/AudioSettings.ts');
+    assert.equal(signature.reference,referenceMaster);
+    const source = createHash('sha256').update(Buffer.from(master.music,'base64')).update(Buffer.from(master.mp3,'base64'));
+    assert.equal(source.digest('hex'),signature.source,'Audio master changed. Re-export clips.');
+    const playback = createHash('sha256').update(fs.readFileSync(dir+'sound/score.mp3'));
     assert.deepEqual(Object.keys(cues).sort(),Object.keys(master.cues).sort());
     assert.equal(new Set(Object.values(cues).map(c=>c[0])).size,Object.keys(cues).length);
     for (const [line,[id,seconds]] of Object.entries(cues)) {
         assert.equal(seconds,master.cues[line][1]);
         const file = dir+'sound/'+id+'.mp3';
+        playback.update(fs.readFileSync(file));
         assert.ok(fs.statSync(file).size > seconds*10000,file);
         assert.equal(json(file+'.meta').imported,true);
     }
-    assert.deepEqual(fs.readFileSync(dir+'sound/score.mp3'),Buffer.from(master.music,'base64'));
+    assert.equal(playback.digest('hex'),signature.playback,'Playback clips differ from the calibrated export');
     console.log('Map bounds, prologue plates and '+Object.keys(cues).length+' imported voice clips passed');
 }
 
