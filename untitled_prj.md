@@ -8,6 +8,11 @@
 
 根目录的 [AGENTS.md](./AGENTS.md) 指引 Codex 读取本文件。项目开发规则统一在本文件维护。
 
+### 改动后的自行验收与按需测试
+
+- 每次修改完成后，Codex 自行对照需求复查改动，按第六节核对相关项。默认不运行测试脚本、不启动游戏做流程测试，也不为验收额外构建工程。
+- 仅在用户明确要求测试时，按指定范围执行。自行验收时如有无法确认的行为，说明未验证的部分，不将其记为测试通过。
+
 ### 故事与剧情
 
 - 任务涉及故事或剧情时，先完整阅读最新版 [untitled_Story.md](./requirements/01_Story/untitled_Story.md)，以其中的故事背景和大纲为依据。此要求也适用于涉及叙事的章节脚本、任务、对白、旁白、演出和分支逻辑。
@@ -30,7 +35,7 @@
 2. **制作预制体。** 在编辑器中搭好节点层级、布局、图像、文字和交互控件。保存预制体，并确认在编辑器中可以检查静态结构。
 3. **编写脚本。** 使用 TypeScript。把可独立测试的剧情、状态和计算逻辑与显示组件分开。组件负责展示、输入和生命周期。
 4. **挂载并绑定。** 将组件挂到预制体根节点或对应子节点。通过 `@property` 绑定节点、组件和资源。保存预制体，检查实例是否正确继承变更，避免只改场景里的单个实例。
-5. **验证。** 重新打开预制体，检查脚本、引用和事件。运行进入、退出、再次进入的完整流程。
+5. **自行验收。** 核对预制体的脚本、引用和事件，复查进入、退出、再次进入时的初始化与清理逻辑。
 
 例如，增加背包弹窗时，先确认主场景的弹窗容器，再制作背包面板与物品格预制体。完成布局后才编写并挂载两个组件。打开时按数据实例化物品格，关闭时解绑事件并回收或销毁实例。再次打开时，点击一次只能触发一次回调。
 
@@ -84,20 +89,24 @@ assets/
 新增文件必须直接放入对应功能目录。
 
 - [ChapterOne.scene](assets/ChapterOne.scene) 的 `Canvas/PilgrimRoad` 限定 1280 × 720 的显示区域，子节点使用 [Journey.prefab](assets/Prefabs/entry/Journey.prefab)。[ChapterOne.ts](assets/script/entry/ChapterOne.ts) 挂在该预制体上，持有世界层、界面层、音频节点和地图相关预制体引用，负责按游戏状态加载和切换界面。
-- [Chapter.ts](assets/script/chapter/Chapter.ts)、[Street.ts](assets/script/chapter/Street.ts) 和 [Forest.ts](assets/script/chapter/Forest.ts) 处理章节、战斗和解谜状态。调整规则后运行 [check-chapter.cjs](tools/check-chapter.cjs)，检查路线、重试、解锁和剧情推进。
+- [Chapter.ts](assets/script/chapter/Chapter.ts)、[Street.ts](assets/script/chapter/Street.ts) 和 [Forest.ts](assets/script/chapter/Forest.ts) 处理章节、战斗和解谜状态。调整规则后复查路线、重试、解锁和剧情推进逻辑。
 - 地图使用 [MapView.prefab](assets/Prefabs/map/MapView.prefab)。[MapLayer.ts](assets/script/map/MapLayer.ts) 按遮挡顺序复用精灵与特效节点。[JourneyAssets.ts](assets/script/resource/JourneyAssets.ts) 管理资源引用。切换地图时销毁旧地图实例并释放区域资源。
 - 标题、序幕、主界面、对话、行囊、暂停、结算和三种谜题分别使用 [界面目录](assets/Prefabs/ui) 下的预制体。[JourneyPage.ts](assets/script/ui/JourneyPage.ts) 负责界面状态，按钮和文字的调整需要同步检查 [Chapter.ts](assets/script/chapter/Chapter.ts) 中的点击范围。
 - [JourneyInput.ts](assets/script/input/JourneyInput.ts) 接收引擎输入，网页端只额外处理键盘焦点。[JourneyAudio.ts](assets/script/audio/JourneyAudio.ts) 使用三个 `AudioSource` 分别播放配乐、旁白和音效。进度通过 `sys.localStorage` 存取。
 
-### 资源更新与回归检查
+### 资源更新
 
 日常运行直接使用已导入的资源。项目根目录的旧 HTML 文件只作历史参考，预览和发布均从 Creator 的主场景开始。
 
-首次使用离线工具时，从项目根目录运行 `npm ci --prefix tools` 安装开发依赖。运行 `npm --prefix tools test` 可一次执行两组回归检查。
+首次使用离线工具时，从项目根目录运行 `npm ci --prefix tools` 安装开发依赖。
 
 1. 修改地图或序幕美术后，在项目根目录运行 `node tools/pack.cjs`。该工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出底图、物件图集、碰撞数据和序幕插画。绘制工具位于 `tools/art/`，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
 2. 更换配音母版 [VigilVoices.json](assets/VigilVoices.json) 后，用 `node tools/export-audio.cjs` 生成配乐、逐句音频和索引。可把 FFmpeg 可执行文件路径作为首个参数。更新音效参数后，同步修改并运行 `node tools/export-effects.cjs`。
-3. Creator 导入完成后运行 `node tools/check-chapter.cjs` 和 `node tools/check-journey.cjs`。两个检查脚本都支持把 TypeScript 模块路径作为首个参数。提交资源时带上 Creator 生成的对应 `.meta`。
+3. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
+
+### 回归检查（仅在用户要求时执行）
+
+按测试范围运行 [`node tools/check-chapter.cjs`](tools/check-chapter.cjs) 或 [`node tools/check-journey.cjs`](tools/check-journey.cjs)。两个脚本都支持把 TypeScript 模块路径作为首个参数。需要同时执行两组回归检查时，运行 `npm --prefix tools test`。
 
 ### Windows 本机调试
 
@@ -107,10 +116,16 @@ assets/
 
 ## 六、验收清单
 
-后续按改动范围逐项检查，并记录实际结果。
+### 日常自行验收
+
+只核对与本次改动有关的项目，记录实际检查结果。
 
 - [ ] 游戏脚本和预制体分别位于 `assets/script/` 和 `assets/Prefabs/` 的功能子目录中，根目录无平铺文件。同一功能的目录命名一致。
-- [ ] 主场景保持唯一。相关预制体重新打开后层级、组件、引用及事件完整，无丢失脚本或资源。
+- [ ] 主场景保持唯一。相关预制体的层级、组件、引用及事件完整，无丢失脚本或资源。
+- [ ] 改动符合需求，已复查相关代码逻辑、资源路径、事件解绑和节点回收。
+
+### 测试验收（仅在用户要求时按范围执行）
+
 - [ ] 脚本诊断、场景和预制体依赖检查通过，运行日志无本次改动引入的错误。
 - [ ] 重复进入和退出，节点与监听数量不持续增长。加载中途离开后，旧回调不会恢复已关闭的界面。
 - [ ] 涉及原生兼容时，在目标原生平台构建并运行，验证画面、输入、音频和资源加载。仅完成网页预览时，标明原生端尚未验证。
