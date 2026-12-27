@@ -6,11 +6,6 @@ import { PrologueView } from './prologue/PrologueView';
 import type { VigilView } from '../map/VigilView';
 const cream = '#fff0c2', gold = '#ffd072', dark = '#261722', border = '#68372a';
 const scale = 1280 / 384;
-const pages = {
-    title: 'Title', intro: 'Prologue', play: 'Hud', talk: 'Dialogue', journal: 'Inventory',
-    pause: 'Pause', death: 'Result', end: 'Result', bells: 'Bells', seal: 'Seal', gears: 'Gears'
-};
-export function pageName(a: VigilView) { return pages[a.mode]; }
 function panel(c: Effects, x: number, y: number, w: number, h: number, fill = '#321e23f5', trim = '#df9951') {
     box(c, x + 2, y + 2, w - 4, h + 1, '#2c122067');
     box(c, x + 2, y, w - 4, h, dark);

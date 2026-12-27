@@ -1,13 +1,48 @@
-import { Asset, resources, Texture2D, SpriteFrame, Rect, Size } from 'cc';
+import { Asset, assetManager, AssetManager, Prefab, resources, Texture2D, SpriteFrame, Rect, Size } from 'cc';
 type AssetType<T extends Asset> = new (...args: any[]) => T;
 const pending = new Map<string, Promise<Asset>>();
-// Each owner holds one reference per path. In-flight requests can outlive a page.
+let opening: Promise<AssetManager.Bundle> | undefined;
 
+// The engine caches the bundle. Only share the request while it is opening.
+async function prefabBundle() {
+    const bundle = assetManager.getBundle('prefabs');
+    if (bundle)
+        return bundle;
+    if (opening)
+        return opening;
+    opening = new Promise<AssetManager.Bundle>((resolve, reject) => {
+        assetManager.loadBundle('prefabs', (err, bundle) => err ? reject(err) : resolve(bundle));
+    });
+    try {
+        return await opening;
+    }
+    finally {
+        opening = undefined;
+    }
+}
+
+// Each owner holds one reference per path. In-flight requests can outlive a page.
 export class JourneyAssets {
     private held = new Map<string, Asset>();
     private frames = new Map<string, SpriteFrame>();
     closed = false;
-    async load<T extends Asset>(path: string, type: AssetType<T>): Promise<T> {
+    load<T extends Asset>(path: string, type: AssetType<T>): Promise<T> {
+        return this.acquire(path, () => new Promise<T>((resolve, reject) => {
+            resources.load(path, type, (err, item) => err ? reject(err) : resolve(item));
+        }));
+    }
+
+    // Relative to assets/Prefabs, without the .prefab extension.
+    prefab(path: string): Promise<Prefab> {
+        return this.acquire('prefabs:' + path, async () => {
+            const bundle = await prefabBundle();
+            return new Promise<Prefab>((resolve, reject) => {
+                bundle.load(path, Prefab, (err, item) => err ? reject(err) : resolve(item));
+            });
+        });
+    }
+
+    private async acquire<T extends Asset>(path: string, fetch: () => Promise<T>): Promise<T> {
         if (this.closed)
             throw Error('Closed resource scope');
         const cached = this.held.get(path);
@@ -15,12 +50,7 @@ export class JourneyAssets {
             return cached as T;
         let request = pending.get(path);
         if (!request) {
-            request = new Promise<T>((resolve, reject) => resources.load(path, type, (err, item) => {
-                if (err)
-                    reject(Error(path + ' ' + err.message));
-                else
-                    resolve(item);
-            }));
+            request = fetch().catch(err => { throw Error(path + ' ' + err.message); });
             pending.set(path, request);
         }
         try {

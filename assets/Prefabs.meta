@@ -5,5 +5,10 @@
   "uuid": "2b80baa8-fec3-43cd-a235-01966610fdaa",
   "files": [],
   "subMetas": {},
-  "userData": {}
+  "userData": {
+    "isBundle": true,
+    "bundleName": "prefabs",
+    "bundleConfigID": "default",
+    "priority": 1
+  }
 }

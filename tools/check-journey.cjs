@@ -25,30 +25,34 @@ function checkScene() {
     }
     assert.deepEqual(scenes, ['ChapterOne.scene']);
     const scene = json('assets/ChapterOne.scene');
-    function prefab(name) {
-        let folder = 'ui/' + name.toLowerCase();
-        if (name === 'Journey') folder = 'entry';
-        if (name.startsWith('Map')) folder = 'map';
-        if (['Bells','Seal','Gears'].includes(name)) folder = 'ui/puzzles';
-        return 'assets/Prefabs/' + folder + '/' + name + '.prefab';
-    }
-    const uuid = name => json(prefab(name) + '.meta').uuid;
-    assert.equal(scene.filter(item => item.asset?.__uuid__ === uuid('Journey')).length, 1);
-    const journey = json(prefab('Journey'));
-    const app = journey.find(obj => obj.mapPrefab && obj.pages);
+    const prefab = path => 'assets/Prefabs/' + path + '.prefab';
+    const uuid = path => json(prefab(path) + '.meta').uuid;
+    assert.equal(scene.filter(item => item.asset?.__uuid__ === uuid('entry/Journey')).length, 1);
+    const journey = json(prefab('entry/Journey'));
+    const app = journey.find(obj => obj.mapPrefab && obj.spritePrefab);
+    const config = json('assets/Prefabs.meta').userData;
+    assert.equal(config.isBundle, true);
+    assert.equal(config.bundleName, 'prefabs');
     for (const key of ['worldRoot','interfaceRoot','music','voice','effects','status'])
         assert.ok(journey[app[key].__id__], 'Missing property '+key);
-    assert.equal(app.spritePrefab.__uuid__,uuid('MapSprite'));
-    assert.equal(app.effectPrefab.__uuid__,uuid('MapEffect'));
-    assert.equal(app.mapPrefab.__uuid__,uuid('MapView'));
+    assert.equal(app.spritePrefab.__uuid__,uuid('map/MapSprite'));
+    assert.equal(app.effectPrefab.__uuid__,uuid('map/MapEffect'));
+    assert.equal(app.mapPrefab.__uuid__,uuid('map/MapView'));
     const pages = ['Title','Prologue','Dialogue','Hud','Inventory','Pause','Result','Bells','Seal','Gears'];
-    assert.deepEqual(app.pages.map(p=>p.__uuid__).sort(),pages.map(uuid).sort());
-    for (const name of pages) {
-        const page = json(prefab(name));
+    const {pagePaths} = moduleFrom('assets/script/ui/PagePaths.ts');
+    const paths = [...new Set(Object.values(pagePaths))];
+    assert.deepEqual(paths.map(p => p.split('/').pop()).sort(), pages.sort());
+    const startup = JSON.stringify([scene,journey]);
+    for (const path of paths) {
+        const name = path.split('/').pop();
+        const file = prefab(path);
+        assert.ok(files.includes(file.slice('assets/'.length)), 'Check bundle path and case: '+path);
+        assert.ok(!startup.includes(uuid(path)), 'Static reference: '+path);
+        const page = json(file);
         const children = page[page[0].data.__id__]._children.map(id=>page[id.__id__]._name);
         for (const id of ['Panels','Text','Details','Icons']) assert.ok(children.includes(id),name+' '+id);
     }
-    console.log('Scene, entry component, prefab bindings and '+pages.length+' pages passed');
+    console.log('Scene, entry component, map bindings and '+pages.length+' bundle paths passed');
 }
 
 function checkAssets() {
@@ -111,6 +115,55 @@ async function checkLifetime() {
     console.log('Coalesced loading, late completion, retry and balanced releases passed');
 }
 
+async function checkPrefabs() {
+    const opens = [], loads = [];
+    let bundle, refs = 0;
+    class Prefab {
+        addRef() { refs++; }
+        decRef() { refs--; }
+    }
+    const {JourneyAssets} = moduleFrom('assets/script/resource/JourneyAssets.ts', {
+        Prefab,
+        assetManager: {
+            getBundle(name) { assert.equal(name,'prefabs'); return bundle; },
+            loadBundle(name,done) { assert.equal(name,'prefabs'); opens.push(done); }
+        }
+    });
+    const {journal, pause} = moduleFrom('assets/script/ui/PagePaths.ts').pagePaths;
+    const old = new JourneyAssets(), current = new JourneyAssets();
+    const missing = current.prefab(journal);
+    opens.shift()(new Error('bundle unavailable'));
+    await assert.rejects(missing,/prefabs:ui\/inventory\/Inventory bundle unavailable/);
+
+    const first = old.prefab(journal), next = current.prefab(journal), other = current.prefab(pause);
+    assert.equal(opens.length,1);
+    bundle = {load(path,type,done) {
+        assert.equal(type,Prefab);
+        loads.push({path,done});
+    }};
+    opens.shift()(null,bundle);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(loads.map(job=>job.path).sort(),[journal,pause].sort());
+    old.close();
+    const item = new Prefab();
+    loads.find(job=>job.path===journal).done(null,item);
+    loads.find(job=>job.path===pause).done(new Error('missing'));
+    await assert.rejects(first,/Cancelled/);
+    await assert.rejects(other,/pause\/Pause missing/);
+    assert.equal(await next,item);
+    assert.equal(await current.prefab(journal),item);
+    assert.equal(refs,1);
+    const retry = current.prefab(pause);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(loads.length,3);
+    loads[2].done(null,new Prefab());
+    await retry;
+    assert.equal(refs,2);
+    current.close();
+    assert.equal(refs,0);
+    console.log('Bundle and prefab deduplication, cancellation, retry and release passed');
+}
+
 checkScene();
 checkAssets();
-checkLifetime().catch(e=>{console.error(e);process.exitCode=1});
+checkLifetime().then(checkPrefabs).catch(e=>{console.error(e);process.exitCode=1});

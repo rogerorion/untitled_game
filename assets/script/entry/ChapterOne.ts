@@ -3,7 +3,8 @@ import { VigilView } from '../map/VigilView';
 import { JourneyAssets } from '../resource/JourneyAssets';
 import { JourneyAudio } from '../audio/JourneyAudio';
 import { bindInput } from '../input/JourneyInput';
-import { JourneyPage, pageName } from '../ui/JourneyPage';
+import { JourneyPage } from '../ui/JourneyPage';
+import { pagePaths } from '../ui/PagePaths';
 import { Effects, ScenePool } from '../map/MapLayer';
 const { ccclass, property } = _decorator;
 const sharedSheets = ['knight', 'walk', 'strike', 'fallen', 'icons', 'defeat', 'youth', 'scribe', 'peasant', 'man', 'villager', 'clerk'];
@@ -20,18 +21,21 @@ export class ChapterOne extends Component {
     @property(Prefab) mapPrefab!: Prefab;
     @property(Prefab) spritePrefab!: Prefab;
     @property(Prefab) effectPrefab!: Prefab;
-    @property([Prefab]) pages: Prefab[] = [];
     private chapter!: VigilView;
     private assets!: JourneyAssets;
     private region?: JourneyAssets;
     private loaded = '';
     private incoming?: JourneyAssets;
-    private get loading() { return !!this.incoming; }
-    private failed = false;
+    private get loading() { return !!this.incoming || !!this.openingPage; }
+    private failed?: 'region' | 'page';
     private audio!: JourneyAudio;
     private unbind?: () => void;
     private field?: Node;
     private page?: JourneyPage;
+    private pageAssets?: JourneyAssets;
+    private currentPath = '';
+    private openingPage?: { path: string; assets: JourneyAssets };
+    private get wantedPath() { return pagePaths[this.chapter.mode]; }
 
     onLoad() {
         view.setDesignResolutionSize(1280, 720, ResolutionPolicy.SHOW_ALL);
@@ -46,10 +50,15 @@ export class ChapterOne extends Component {
         this.chapter.sound.focus(true);
         this.unbind = bindInput(this.chapter, () => {
             if (this.failed) {
-                this.loadRegion();
+                if (this.failed === 'region' || this.loaded !== this.destination)
+                    this.loadRegion();
+                else
+                    this.loadPage(this.wantedPath);
                 return false;
             }
-            return !this.loading && this.loaded === this.destination;
+            // The player can dismiss an overlay even while its prefab is loading.
+            return !this.incoming && this.loaded === this.destination &&
+                (this.currentPath === this.wantedPath || ['journal', 'pause'].includes(this.chapter.mode));
         });
         if (this.loaded !== this.destination && !this.loading)
             this.loadRegion();
@@ -60,6 +69,7 @@ export class ChapterOne extends Component {
         this.unbind = undefined;
         this.incoming?.close();
         this.incoming = undefined;
+        this.cancelPageLoad();
         this.unscheduleAllCallbacks();
         this.chapter?.sound.focus(false);
     }
@@ -69,7 +79,8 @@ export class ChapterOne extends Component {
 
     private async loadRegion() {
         const name = this.destination;
-        this.failed = false;
+        this.cancelPageLoad();
+        this.failed = undefined;
         this.status.string = '正在载入…';
         this.status.node.active = true;
         const next = this.incoming = new JourneyAssets();
@@ -103,7 +114,7 @@ export class ChapterOne extends Component {
             if (next.closed || this.assets.closed)
                 return;
             next.close();
-            this.failed = true;
+            this.failed = 'region';
             this.status.string = '载入失败，点击或按键重试';
             console.error('Journey ' + name, error);
         }
@@ -113,15 +124,71 @@ export class ChapterOne extends Component {
         }
     }
 
-    private clearRegion() {
-        this.chapter?.detachMap();
-        for (const node of [this.page?.root, this.field]) {
-            if (node?.isValid) {
-                node.active = false;
-                node.destroy();
-            }
+    private cancelPageLoad() {
+        if (!this.openingPage)
+            return;
+        this.openingPage.assets.close();
+        this.openingPage = undefined;
+        this.status.node.active = false;
+    }
+
+    private clearPage() {
+        if (this.page?.root.isValid) {
+            this.page.root.active = false;
+            this.page.root.destroy();
         }
         this.page = undefined;
+        this.currentPath = '';
+        this.pageAssets?.close();
+        this.pageAssets = undefined;
+    }
+
+    private async loadPage(path: string) {
+        const assets = new JourneyAssets();
+        this.openingPage = { path, assets };
+        this.failed = undefined;
+        this.status.string = '正在载入…';
+        this.status.node.active = true;
+        const stale = () => assets.closed || !this.isValid || this.loaded !== this.destination || path !== this.wantedPath;
+        let root: Node | undefined;
+        try {
+            const template = await assets.prefab(path);
+            if (stale())
+                return;
+            root = instantiate(template);
+            const page = new JourneyPage(root, this.assets, this.spritePrefab, this.effectPrefab);
+            this.clearPage();
+            root.parent = this.interfaceRoot;
+            this.page = page;
+            this.currentPath = path;
+            this.pageAssets = assets;
+        }
+        catch (error) {
+            root?.destroy();
+            if (!stale()) {
+                this.failed = 'page';
+                this.status.string = '界面载入失败，点击或按键重试';
+                console.error('prefabs/' + path, error);
+            }
+        }
+        finally {
+            if (this.pageAssets !== assets)
+                assets.close();
+            if (this.openingPage?.assets === assets) {
+                this.openingPage = undefined;
+                this.status.node.active = this.failed === 'page';
+            }
+        }
+    }
+
+    private clearRegion() {
+        this.chapter?.detachMap();
+        this.cancelPageLoad();
+        this.clearPage();
+        if (this.field?.isValid) {
+            this.field.active = false;
+            this.field.destroy();
+        }
         this.field = undefined;
         this.region?.close();
         this.region = undefined;
@@ -129,6 +196,8 @@ export class ChapterOne extends Component {
     }
 
     update(dt: number) {
+        if (this.openingPage && (this.openingPage.path !== this.wantedPath || this.loaded !== this.destination))
+            this.cancelPageLoad();
         if (this.failed || this.loading)
             return;
         const a = this.chapter;
@@ -152,18 +221,9 @@ export class ChapterOne extends Component {
         a.sound.mix(section, level);
         if (a.mode !== 'intro')
             a.scene();
-        const name = pageName(a);
-        if (this.page?.root.name !== name) {
-            const template = this.pages.find(p => p.name === name);
-            if (!template)
-                throw Error('Missing page prefab ' + name);
-            if (this.page) {
-                this.page.root.active = false;
-                this.page.root.destroy();
-            }
-            const root = instantiate(template);
-            root.parent = this.interfaceRoot;
-            this.page = new JourneyPage(root, this.assets, this.spritePrefab, this.effectPrefab);
+        if (!this.page || this.currentPath !== this.wantedPath) {
+            this.loadPage(this.wantedPath);
+            return;
         }
         this.page.draw(a, this.region!);
     }

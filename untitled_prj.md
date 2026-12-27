@@ -55,6 +55,9 @@ assets/
 
 ### 资源与异步加载
 
+- `assets/Prefabs/` 配置为本地 Asset Bundle，名称为 `prefabs`。场景保留入口预制体，入口保留首屏所需的地图、精灵和特效预制体。各界面按需加载，避免从场景或入口直接引用这些界面。
+- 新增界面时，在 [PagePaths.ts](assets/script/ui/PagePaths.ts) 登记游戏状态与预制体路径的对应关系。路径相对于 `assets/Prefabs/`，大小写与文件一致，省略扩展名，例如 `ui/inventory/Inventory`。同步更新 [check-journey.cjs](tools/check-journey.cjs) 的界面清单。
+- 每个动态界面创建自己的 `JourneyAssets` 实例，通过 `await assets.prefab(path)` 取得模板，再用 `instantiate` 实例化。页面替换或退出时先销毁节点，再调用该实例的 `close()` 释放引用。取消加载时也要关闭该实例。Bundle 由引擎共享，关闭单个界面时不得清空整个包。
 - 固定素材优先在预制体中绑定。动态资源统一通过项目的资源管理接口调用 Cocos 加载能力，按功能或章节申请，避免启动时加载所有章节的素材。
 - 区分全局共享、章节独占和界面临时资源。合并同一资源的并发请求。显式增加的引用由持有者配对释放，先清理使用资源的实例，再释放持有的引用。
 - 加载完成时检查目标节点与本次请求是否仍有效。页面已关闭或实例已复用时，释放本次持有的资源，禁止把旧结果写回新界面。加载失败时记录资源路径和原因，提供可恢复的界面状态。
@@ -75,7 +78,7 @@ assets/
 
 新增文件必须直接放入对应功能目录。
 
-- [ChapterOne.scene](assets/ChapterOne.scene) 的 `Canvas/PilgrimRoad` 限定 1280 × 720 的显示区域，子节点使用 [Journey.prefab](assets/Prefabs/entry/Journey.prefab)。[ChapterOne.ts](assets/script/entry/ChapterOne.ts) 挂在该预制体上，持有世界层、界面层、音频节点和各预制体引用。
+- [ChapterOne.scene](assets/ChapterOne.scene) 的 `Canvas/PilgrimRoad` 限定 1280 × 720 的显示区域，子节点使用 [Journey.prefab](assets/Prefabs/entry/Journey.prefab)。[ChapterOne.ts](assets/script/entry/ChapterOne.ts) 挂在该预制体上，持有世界层、界面层、音频节点和地图相关预制体引用，负责按游戏状态加载和切换界面。
 - [Chapter.ts](assets/script/chapter/Chapter.ts)、[Street.ts](assets/script/chapter/Street.ts) 和 [Forest.ts](assets/script/chapter/Forest.ts) 处理章节、战斗和解谜状态。调整规则后运行 [check-chapter.cjs](tools/check-chapter.cjs)，检查路线、重试、解锁和剧情推进。
 - 地图使用 [MapView.prefab](assets/Prefabs/map/MapView.prefab)。[MapLayer.ts](assets/script/map/MapLayer.ts) 按遮挡顺序复用精灵与特效节点。[JourneyAssets.ts](assets/script/resource/JourneyAssets.ts) 管理资源引用。切换地图时销毁旧地图实例并释放区域资源。
 - 标题、序幕、主界面、对话、行囊、暂停、结算和三种谜题分别使用 [界面目录](assets/Prefabs/ui) 下的预制体。[JourneyPage.ts](assets/script/ui/JourneyPage.ts) 负责界面状态，按钮和文字的调整需要同步检查 [Chapter.ts](assets/script/chapter/Chapter.ts) 中的点击范围。
