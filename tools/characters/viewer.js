@@ -100,16 +100,23 @@ function refresh(){
   progress=0;last=null;
   draw();
 }
+function showingLesson(){
+  return mode==='pose'&&(people[first].id==='elder'||dual&&people[second].id==='elder');
+}
 function draw(){
   for(let k=0;k<(dual?2:1);k++){
-    const {ctx,caption}=scenes[k], id=people[k?second:first].id;
+    const {ctx,caption}=scenes[k], {id,action}=people[k?second:first];
     if(id==='boy'&&mode==='pose'){
       const phase=progress<.32?'披甲跪守':progress<.54?'报晓 · 凝霜':progress<.94?'十九合盔':'守夜已尽';
+      if(caption.textContent!==phase)caption.textContent=phase;
+    }else if(id==='elder'&&mode==='pose'){
+      const phase=progress<offerEnd?'递出剑柄':action;
       if(caption.textContent!==phase)caption.textContent=phase;
     }
     ctx.clearRect(0,0,128,128);
     ctx.save();ctx.translate(id==='boy'&&mode==='pose'?48:64,22);
-    paintActor(ctx,id,mode,progress);
+    // In the comparison, the cast copies the drill but never the greeting.
+    paintActor(ctx,id,mode,id==='shell'&&showingLesson()?drillTime(progress):progress);
     ctx.restore();
   }
   track.value=Math.round(1000*progress);track.style.setProperty('--t',progress*100+'%');
@@ -125,7 +132,7 @@ function tick(now){
   if(playing&&(last===null||now-last>=40)){
     const vigil=mode==='pose'&&(people[first].id==='boy'||dual&&people[second].id==='boy');
     const breathing=dual?3600:({elder:4400,farmer:2800,pope:4200,debtor:3000})[people[first].id]||3600;
-    const duration=mode==='walk'?920:mode==='pose'?(vigil?5100:3200):breathing;
+    const duration=mode==='walk'?920:mode==='pose'?(vigil?5100:showingLesson()?lessonMs:poseMs):breathing;
     progress+=last===null?0:Math.min(120,now-last)/duration;
     last=now;
     if(progress>=1){
