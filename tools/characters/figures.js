@@ -1,7 +1,7 @@
 // Ground poses in pixels. The feet stay fixed while the shoulders rise.
 //            feet   drop  lean  head xy   shoulder span/tilt   step   lift   breath
 const poses={
-  xix:    [ 7, 7,    0,   0,   0, 0,      11, 0,              3,    3,     1   ],
+  xix:    [11, 9,    0,   0,  -2, 0,      11,-1,              3,    3,     1   ],
   pope:   [ 8, 8,   -2,   0,   0,-1,      16, 0,              2,    2,      .8 ],
   priest: [ 6, 7,    1,  -1,  -1, 1,      13, 1,              2,    3,     1   ],
   clerk:  [ 5, 7,   -1,   2,   2, 0,      12,-1,              3,    4,      .9 ],
@@ -22,6 +22,7 @@ const homespun=ramp('302729 4c3d38 705b4d 917961 b09879 d1b995');
 const poseMs=3200, greetingMs=1600, lessonMs=greetingMs+poseMs;
 const offerEnd=.26, drillStart=greetingMs/lessonMs;
 const drillTime=t=>Math.max(0,(t*lessonMs-greetingMs)/poseMs);
+const watchPoseMs=4400;
 // Front-view performance rig. Coordinates are in pixels, the ground is y=78.
 function paintActor(ctx,id,mode,progress) {
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
@@ -38,6 +39,12 @@ function paintActor(ctx,id,mode,progress) {
   const paired=elder||hollow, knight=paired||hero||boy||id==='chain';
   const cleric=is('pope','priest','clerk'), plated=(knight&&!elder)||id==='lid';
   const special=mode==='pose', walk=mode==='walk', vigil=boy&&special;
+  // The lead foot lands before the sword comes level. Unload it before stepping back.
+  const onGuard=hero&&special;
+  const advance=onGuard?beat(.43,.52,.85,.95):0;
+  const brace=onGuard?beat(.46,.56,.76,.87):0;
+  const raiseSword=onGuard?beat(.49,.59,.75,.93):0;
+  const shift=onGuard?beat(.37,.43,.44,.5):0;
   
   const cloth=({xix:watchCloak,boy:blue,pope:bone,priest:plum,clerk:flax,farmer:moss,
     debtor:soot,hoe:blue,fork:flax,lid:wine,elder:moss,chain:blue,shell:bone})[id];
@@ -54,10 +61,11 @@ function paintActor(ctx,id,mode,progress) {
   const cut=paired&&special?(hollow?beat(.18,.3,.6,.83):beat(.34,.46,.6,.83)):0;
   const thrust=special&&id==='fork'?beat(.09,.2,.23,.38)+beat(.48,.59,.62,.86):0;
   const sweep=special&&id==='chain'?beat(.36,.54,.7,.91):0;
-  const lunge=round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hero||hollow?0:swing));
-  const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+(id==='lid'?move*2:0));
+  const lunge=hero?round(shift-4*brace+swing):round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hollow?0:swing));
+  const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+3*brace+(id==='lid'?move*2:0));
   const G=gold, A=metal, C=cloth, D=boots, F=flesh;
-  const blink=!hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
+  const blink=onGuard?time>.28&&time<.31:
+    !hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
   function sun(x,y,r=3) {
     O(G[0],x,y,r,r);O(G[3],x,y,r-1,r-1);
     L(G[4],x-r-1,y,x+r+1,y);L(G[4],x,y-r-1,x,y+r+1);
@@ -85,13 +93,19 @@ function paintActor(ctx,id,mode,progress) {
   }
   function watchCape(wind) {
     const c=watchCloak;
-    P(ink,-12,25,12,25,16,38,21+wind,63,24+wind,69,18+wind,68,19+wind,71,13,70,9,66,
-      0,68,-12,67,-16,70,-16,66,-23+wind,69,-19+wind,56,-15,36);
-    P(c[0],-11,26,11,26,16,45,21+wind,67,15,64,17,69,10,64,-12,65,-15,68,-14,63,-21+wind,67,-16,45);
-    P(c[2],-12,34,-8,50,-15,62,-19+wind,65,-16,53);
-    P(c[3],-13,39,-13,53,-19+wind,64,-17,56);
-    P(c[2],11,30,16,46,21+wind,67,15,63,16,68,11,63);
-    T(c[3],14,45,17+wind,55,19+wind,65);T(c[1],15,55,14,61,15,64);
+    // The torn corner trails the back shoulder, leaving the sword leg clear.
+    const drift=onGuard?beat(.48,.56,.59,.7)-beat(.81,.91,.92,1):0;
+    const x=round(26+wind+4*brace+3*drift),y=round(65-3*brace-2*drift);
+    P(ink,-10,25,11,23,18,37,x-4,51,x+3,y-5,x-2,y-7,x+1,y+2,x-6,y-1,
+      x-5,y+5,7,65,-5,64,-14,59,-10,44);
+    P(c[0],-9,26,11,25,17,38,x-5,52,x,y-7,x-5,y-9,x-1,y,x-8,y-3,
+      x-7,y+3,6,63,-5,63,-13,58);
+    P(c[1],-7,38,12,31,x-8,y+2,9,62,2,56,-6,61);
+    P(c[2],10,27,17,39,x-5,51,x,y-7,x-5,y-9,x-1,y,x-8,y-3,x-7,y+3,14,61);
+    P(c[3],14,34,18,42,x-2,y-8,x-7,y-13,x-5,y-6,17,54);
+    T(c[4],18,43,x-5,53,x-3,y-10);
+    T(c[1],15,44,17,55,x-9,y-5);
+    T(c[3],x-9,y-3,x-7,y+2,x-11,y);
   }
   function cape(c,wind) {
     P(ink,-13,25,13,24,22,38,26+wind,50,33+wind,58,24,57,28,63,22,61,20,67,13,65,10,70,4,65,-5,66,-12,69,-11,65,-23,66,-20,59,-26,62,-19,46);
@@ -102,7 +116,41 @@ function paintActor(ctx,id,mode,progress) {
     T(c[4],19,43,24+wind,51,30+wind,56);
     T(c[3],17,59,18,62,19,59);B(c[4],-19,60,1,2);
   }
+  function watchLeg(side){
+    const front=side<0;
+    const step=front?advance:0;
+    const airborne=walk?Math.max(0,side*Math.cos(tau*time)):sin(Math.PI*step);
+    const x=walk?side*8:front?-leftFoot-round(7*step):rightFoot;
+    const y=78+(walk?side*stride:front?0:-3)-round(kneeHeight*airborne);
+    const hip=lunge+side*7;
+    const kneeX=round((hip+x)/2-(front?2:0)-(front?5:1)*brace-2*airborne);
+    const kneeY=y-18+round(brace);
+    // The greave joins the knee to the planted ankle, independent of breathing.
+    L(ink,hip,46+body,kneeX,kneeY,11);
+    L(soot[1],hip,46+body,kneeX,kneeY,8);
+    L(soot[2],hip-2,47+body,kneeX-2,kneeY,3);
+    T(steel[2],hip-3,50+body,kneeX-3,kneeY-2);
+    P(ink,kneeX-5,kneeY,kneeX+5,kneeY,x+5,y-5,x-5,y-5);
+    P(A[1],kneeX-4,kneeY,kneeX+4,kneeY,x+4,y-6,x-4,y-6);
+    P(A[3],kneeX-4,kneeY+1,kneeX+1,kneeY+2,x,y-7,x-4,y-7);
+    L(A[4],kneeX-3,kneeY+3,x-3,y-9);
+    at(kneeX,kneeY,()=>{
+      P(ink,-6,-3,-1,-6,6,-3,5,3,0,6,-5,3);
+      P(A[2],-5,-2,-1,-5,5,-2,4,2,0,5,-4,2);
+      P(A[3],-5,-2,-1,-5,0,4,-4,2);
+      T(A[4],-4,-2,-1,-4,3,-3);B(A[5],-3,-3,2);B(A[4],-2,-1,1,3);
+    });
+    at(x,y,()=>{
+      const toe=front?-9:-7;
+      P(ink,-5,-9,5,-9,6,-4,6,0,toe,0,toe,-4,-5,-6);
+      B(D[2],-4,-8,8,3);B(D[3],-4,-8,5);
+      B(A[1],toe+1,-4,4-toe,3);B(A[2],-4,-5,8,3);
+      B(A[3],toe+2,-4,3-toe,2);B(A[4],toe+2,-4,5);
+      B(D[1],toe+1,-1,4-toe);
+    });
+  }
   function leg(side) {
+    if(hero)return watchLeg(side);
     const hip=side*(plated?8:6);
     const stance=side<0?-leftFoot:rightFoot;
     const x=(walk?round((stance+hip*2)/3):stance)+(side<0?-2*cut:4*cut);
@@ -115,18 +163,12 @@ function paintActor(ctx,id,mode,progress) {
         B(A[4],-4,-7,6);B(A[1],-4,-3,8);
         return;
       }
-      const m=plated?A:D, w=plated&&!hero?5:4;
-      if(!hero){
-        const offset=round(lunge+hip-x);
-        L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
-        L(soot[2],offset-2,h, -3,-17,3);
-        T(soot[3],offset-3,h+3,-3,-21,-1,-20);
-        B(ink,-w,-17,2*w+1,17);
-      }else{
-        B(ink,-w,h,2*w+1,-h);
-        B(soot[1],1-w,h,w*2-1,-h-12);
-        for(let j=h+2;j<-14;j+=4) L(soot[2],1-w,j,2,j+1,2);
-      }
+      const m=plated?A:D, w=plated?5:4;
+      const offset=round(lunge+hip-x);
+      L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
+      L(soot[2],offset-2,h, -3,-17,3);
+      T(soot[3],offset-3,h+3,-3,-21,-1,-20);
+      B(ink,-w,-17,2*w+1,17);
       P(ink,-w,-9,w-1,-8,w+1,-5,w+3,-4,w+3,0,-w-2,0,-w-2,-4);
       B(D[1],-w,-6,w*2,4);B(D[2],-w-1,-4,w*2+3,3);B(D[3],-w,-5,w,2);
       B(m[1],1-w,-17,2*w-1,11);B(m[3],1-w,-16,w,9);B(m[4],2-w,-14,1,6);
@@ -200,12 +242,13 @@ function paintActor(ctx,id,mode,progress) {
     P(ink,-16,26,-8,21,9,21,16,26,11,43,14,48,2,50,-13,48,-11,39);
     if(hero) {
       P(A[1],-13,27,12,27,10,42,-9,42);
-      P(A[2],-11,28,11,28,10,36,6,40,-5,40,-10,36);
-      P(A[3],-10,32,-6,29,-2,31,1,31,-1,35,0,38,-6,38,-9,36);
-      T(A[4],-9,34,-8,36,-5,38,-2,38);B(A[3],-1,39,6);
-      T(ink,-10,38,-5,41,5,41,10,37);
+      const turn=round(3*brace);
+      P(A[2],-11,28,11-turn,28,10-turn,36,6-turn,40,-5,40,-10,36);
+      P(A[3],-10,32,-6,29,-2-turn,31,1-turn,31,-1-turn,35,-turn,38,-6,38,-9,36);
+      T(A[4],-9,34,-8,36,-5,38,-2-turn,38);B(A[3],-1-turn,39,6);
+      T(ink,-10,38,-5,41,5-turn,41,10,37-turn);
       B(A[3],-9,41,3);B(A[2],6,41,3);
-      watchBadge(3,35,3);
+      watchBadge(2-turn,35,3);
     } else if(knight) {
       P(A[1],-15,26,14,26,10,40,3,44,-11,41);
       P(A[2],-14,29,0,26,13,29,11,34,3,41,-9,39);
@@ -286,7 +329,6 @@ function paintActor(ctx,id,mode,progress) {
     B(m[5],0,29,2);
   }
   function shoulder(sign,damaged) {
-    if(hero)return watchShoulder(sign*span,28);
     at(sign*span,sign*tilt*(1-ready),()=>{
       P(ink,-8,30,-6,24,-1,21,5,22,8,26,9,32,3,34,-7,33);
       P(A[1],-7,30,-5,25,-1,22,5,23,7,27,8,31,2,33,-6,32);
@@ -365,10 +407,11 @@ function paintActor(ctx,id,mode,progress) {
     B(shade,-2,19,6);B(shadow,3,19);
     B(rust,2,15,1,3);B(glint,0,15,1,3);B(shadow,0,18,3);
     // Low-contrast whites under a flat lid. No bright catchlights or eye bags.
+    const look=onGuard?round(beat(.355,.405,.89,.965)):0;
     for(const x of [-5,3]) {
       B(D[1],x,12,4);B(skin,x,13,4);B(ink,x,14,4);
       if(!eyesClosed){
-        B(bone[4],x,15,4);B(ink,x+1,15,2);B(rust,x+1,16,2);
+        B(bone[4-look],x,15,4);B(ink,x+1+look,15,2);B(rust,x+1,16,2);
       }
     }
     B(D[1],-8,10,2,7);B(D[1],7,10,2,6);
@@ -701,6 +744,16 @@ function paintActor(ctx,id,mode,progress) {
     }
     L(ink,...q(-7,0),...q(6,0),4);L(D[3],...q(-6,0),...q(6,0),2);
     O(fittings[3],...q(-7,0),2,2);B(fittings[5],...q(-7,0));
+    if(hero){
+      // Bevel and point turn together, even when the blade is nearly horizontal.
+      P(ink,...q(5,-3),...q(len-5,-3),...q(len+1,0),...q(len-5,3),...q(5,3));
+      P(A[3],...q(5,-2),...q(len-5,-2),...q(len-1,0),...q(len-5,2),...q(5,2));
+      P(A[5],...q(6,-2),...q(len-5,-2),...q(len-2,0),...q(6,-.5));
+      L(A[1],...q(8,0),...q(len-5,0));L(A[4],...q(7,1),...q(len-6,1));
+      L(ink,...q(5,-6),...q(5,6),3);L(A[3],...q(5,-5),...q(5,5),2);
+      L(A[4],...q(4,-5),...q(4,1));B(A[5],...q(4,-5));
+      return;
+    }
     const point=broken?[...q(len-1,-3),...q(len-4,0),...q(len-2,3)]:q(len+1,0);
     P(ink,...q(5,-3),...q(len-4,-3),...point,...q(len-4,3),...q(5,3));
     P(A[3],...q(6,-2),...q(len-4,-2),...(broken?q(len-4,0):[X,Y]),...q(len-4,2),...q(6,2));
@@ -712,18 +765,13 @@ function paintActor(ctx,id,mode,progress) {
   }
   function arm(sign,x,y,hand=true) {
     const m=knight?A:C, sx=sign*span, sy=27+sign*tilt*(1-ready);
-    const reach=is('lid','pope')?5:is('clerk','farmer','hoe','xix')?1:3;
+    const reach=is('lid','pope')?5:is('clerk','farmer','hoe')?1:3;
     const ex=round((x+sx)/2+sign*reach),ey=Math.max(34,(y+sy+3)/2+2);
-    const width=is('clerk','hoe','xix')?8:is('pope','lid','debtor')?12:10;
+    const width=is('clerk','hoe')?8:is('pope','lid','debtor')?12:10;
     for(const [a,b,i,j,w,t] of [[sx,sy,ex,ey,width,m],[ex,ey,x,y,width-2,plated?A:C]]){
       L(ink,a,b,i,j,w+2);L(t[1],a,b,i,j,w);
       L(t[2],a-1,b-1,i-1,j-1,w-3);L(t[3],a-2,b-2,i-2,j-2,3);
       L(t[4],a-3,b-2,i-3,j-2);
-    }
-    if(hero){
-      T(A[0],ex-4,ey-2,ex,ey-1,ex+3,ey-2);
-      T(A[3],ex-3,ey-1,ex,ey,ex+2,ey-1);
-      B(A[1],x-3,y-5,6,2);B(A[3],x-3,y-5,4);
     }
     if(id==='chain'){
       at(sign*15,0,()=>{
@@ -742,7 +790,7 @@ function paintActor(ctx,id,mode,progress) {
       B(G[4],sx-3,sy+3,3);
     }
     if(knight&&id!=='chain') shoulder(sign,paired&&sign<0);
-    if(hand) fist(x,y,knight&&(sign<0||!hero)?A:plated?D:F);
+    if(hand) fist(x,y,knight?A:plated?D:F);
   }
   function fist(x,y,m){
     at(x,y,()=>{
@@ -796,7 +844,60 @@ function paintActor(ctx,id,mode,progress) {
       });
     }
   }
+  function watchArms(){
+    // The sword follows the fist. Rotate two fixed lengths about the shoulder
+    // and elbow so the tip accelerates last, without extending the forearm.
+    const sx=-span, sy=28-tilt-brace;
+    const upper=-.12-.1*brace+.19*swing;
+    const fore=-.53-1.38*raiseSword+.14*swing;
+    const ex=sx+10*sin(upper),ey=sy+10*Math.cos(upper);
+    const x=ex+10*sin(fore),y=ey+10*Math.cos(fore);
+    const angle=-.6-.82*(onGuard?beat(.505,.6,.75,.925):0)-.08*swing;
+    armPlate(sx,sy,ex,ey,false);
+    watchShoulder(sx,sy);
+    armPlate(ex,ey,x,y,true);
+    blade(x,y,angle,32);
+    at(x,y,()=>{
+      O(ink,0,0,4,4);B(A[1],-3,-3,7,7);
+      const dx=sin(angle),dy=Math.cos(angle);
+      for(let j=-2;j<=2;j+=2){
+        L(A[2],j*dx-2*dy,j*dy+2*dx,j*dx+dy,j*dy-dx,2);
+        L(A[3],j*dx-2*dy,j*dy+2*dx,j*dx,j*dy);
+        B(A[4],j*dx-2*dy,j*dy+2*dx);
+      }
+      L(A[3],-dx+2*dy,-dy-2*dx,2*dx+2*dy,2*dy-2*dx,2);
+    });
+
+    // The free hand catches the strip, pulls it taut and tucks it away.
+    const reach=onGuard?beat(.045,.14,.29,.36):0;
+    const pull=onGuard?beat(.14,.21,.225,.29):0;
+    const handX=round(15-6*reach+6*pull-4*brace-2*swing);
+    const handY=round(45-3*reach+5*pull-4*brace-2*swing);
+    const elbowX=16+reach-brace,elbowY=36+pull-2*brace;
+    armPlate(span-2*brace,28+tilt,elbowX,elbowY,false);
+    watchShoulder(span-2*brace,28+tilt-2*brace);
+    armPlate(elbowX,elbowY,handX,handY,true);
+    const loose=onGuard?1-beat(.22,.29,.94,1):1;
+    const pinch=onGuard&&time>=.14&&time<=.29;
+    const endX=pinch?handX-2:7,endY=pinch?handY:42;
+    L(D[1],10,39,endX,endY,4);
+    L(flax[3],10,39,endX,endY,2);
+    at(handX,handY,()=>{
+      P(ink,-4,-2,1,-4,4,-2,4,3,1,5,-3,4,-4,2);
+      B(D[2],-3,-2,6,5);B(D[3],-2,-2,4,4);
+      B(D[1],0,1,1,3);B(D[1],2,0,1,3);B(D[4],-1,-2,3);
+    });
+    const tail=round((7-3*pull)*loose);
+    if(tail>0){
+      L(flax[2],endX,endY,endX-pull,endY+tail,2);
+      L(flax[4],endX-1,endY,endX-1-pull,endY+tail-1);
+      B(flax[3],endX-1-pull,endY+tail,2);
+    }
+    L(D[2],handX-3,handY-1,handX-1,handY+1,2);
+    L(D[4],handX-3,handY-2,handX-1,handY);
+  }
   function armed() {
+    if(hero)return watchArms();
     if(boy){
       // Both gauntlets share the hilt. Raise the point just clear of the
       // ground on the march, but leave the tip planted on watch.
@@ -842,16 +943,6 @@ function paintActor(ctx,id,mode,progress) {
       arm(1,18-5*ready,47-stride-7*ready);
       return;
     }
-    const x=-16,y=47+stride;
-    arm(-1,x,y,false);blade(x,y,-.47-.08*swing,32);fist(x,y,A);
-    const tuck=special?beat(.06,.26,.68,.9):0;
-    const pull=special?beat(.29,.41,.46,.6):0;
-    const handX=16-6*tuck+4*pull,handY=46-stride-6*tuck+7*pull;
-    arm(1,handX,handY,false);
-    // Keep the loose end on the inside of the wrist until the hand tucks it in.
-    const tail=round(7-6*(special?beat(.46,.6,.9,1):0));
-    T(flax[3],13,39,12,40,11,42,10+4*pull,42+tail);B(flax[4],10+4*pull,42+tail,2);
-    fist(handX,handY,D);
   }
   function civilian() {
     const m=move;
@@ -1197,10 +1288,14 @@ function paintActor(ctx,id,mode,progress) {
     if(!elder&&id!=='pope'&&id!=='clerk')scarf(hollow?A:C);
     if(id==='chain')armed();
     if(!knight)civilian();
-    const glance=round(hx+2*bow+(id==='farmer'?move*2:0));
-    const nod=round(hy+3*bow+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
+    const glance=round(hx+2*bow-2*brace+(id==='farmer'?move*2:0));
+    const nod=round(hy+3*bow+brace+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
     at(glance,nod,()=>{
-      if(hero)watchHead(blink);
+      if(hero){
+        // Face the sword side. The eyes turn just before the lead foot moves.
+        ctx.scale(-1,1);
+        watchHead(blink);
+      }
       else if(hollow||boy)helm();
       else face();
     });

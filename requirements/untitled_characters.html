@@ -183,7 +183,7 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
 </div>
 <script>
 'use strict';
-const people=[{"id":"xix","chapter":0,"name":"十九","role":"日冠教会 · 守夜人","gear":"蓝灰半盔　暗红旧披风　日冠铜徽","story":"第七次跪上圣所的石阶，他还没有自己的纹章。别人谈起受封时的盾徽，他只想知道，那块田离水有多远。","action":"收紧绑带","note":"一手戴着铁手套，另一手将散开的布头塞回绑带。暗红披风领口，留着母亲缝的一排浅色斜针。","colors":"2e3948 485a6a 9fb9bf 682733 8b3740 b97840"},{"id":"pope","chapter":0,"name":"教皇","role":"日冠教会 · 大圣所","gear":"白金日冠　深红披肩　新穗","story":"各地送来的麦穗里，他只挑出最饱满的一束。王城的人抬起头，等他宣告又一个丰收年。","action":"举穗宣告","note":"举高麦穗，另一只手掌向外赐福。手掌翻下，人群就安静了。","colors":"575058 afa69a fff1d5 521c29 a63732 ecc371"},{"id":"priest","chapter":0,"name":"乡间祭司","role":"日冠教会 · 乡间圣所","gear":"暗紫罩袍　金边领带　征粮名册","story":"钟声从王城传进乡间。祭司站在一户人家的门前，先叫了一声户主的小名，才照册念出欠额。","action":"逐户核粮","note":"用臂弯托住名册，翻开纸页，再用一根手指找到这一户的名字。","colors":"251c2a 5c354b 815061 98775a e3ca99 ecc371"},{"id":"boy","chapter":1,"name":"年轻骑士","role":"日冠教会 · 守夜人","gear":"蓝灰披风　凝霜肩甲　待核册","story":"报晓钟响，石阶上最后一顶盔里还有一张年轻的脸。他的手仍按着剑柄，胸口的薄册上盖了两枚「待核」。","action":"报晓合盔","note":"他披甲跪守，霜落在肩甲上。天亮时，十九俯身替他合上面甲。","colors":"20232f 485a6a 9fb9bf 223442 4f7480 e8f2e0"},{"id":"clerk","chapter":1,"name":"点名书记官","role":"日冠教会 · 圣所石阶","gear":"旧白窄袖　羽笔　清役短令","story":"石阶上只剩一声应答。书记官把卷好的清役短令交给十九，册封的事又要再等一年。","action":"悬笔点名","note":"念到「二十」，笔尖悬在半空。等了一会儿，他翻过这一页。","colors":"342a34 5c354b 695047 c9a678 e3ca99 fff1c1"},{"id":"farmer","chapter":1,"name":"老农","role":"荒村 · 村外田地","gear":"旧草帽　灰发　麦种袋","story":"他知道田里收了多少，却不知道春天留下的一把种子算不算欠债。眼前这个佩剑的人，能走到他去不了的地方。","action":"托付麦种","note":"捧起舍不得种下的好麦。平日颤抖的双手，递出麦种时端得很平。","colors":"363d32 565b3e 808358 895637 c9a678 ecc371"},{"id":"debtor","chapter":1,"name":"村口欠役者","role":"荒村 · 村口","gear":"旧短袄　断草叉　铜徽","story":"他拦在进村的路上。倒下后，十九在他身上找到一枚熟悉的铜徽，背面也刻着「第七年」。功绩簿上没有添字。","action":"顿叉拦路","note":"把断草叉提起，又重重顿在路面。垂下眼，停半拍，才抬眼迎人。","colors":"201b23 50404a 705455 895637 b7824f c78d44"},{"id":"hoe","chapter":1,"name":"断锄人","role":"荒村 · 第一笔待核","gear":"蓝布短衣　断锄　护膝布结","story":"一条彩旗缠上了剑。他肯在交手间松开锄柄，去把那条旗挂回原处。锄柄上缠着一截绑护膝用的布。","action":"挂回彩旗","note":"松手，把旗角抻平，双手托起彩旗。等旗挂好，再握住锄柄。","colors":"15202c 305164 4f7480 895637 a63732 ecc371"},{"id":"fork","chapter":1,"name":"守仓人","role":"荒村 · 第二笔待核","gear":"粗麻短衣　长柄草叉　破粮袋","story":"袋子已经破了，他还觉得里面的东西能抢救。每次向前递出草叉，他都给自己留了一只堵住袋口的脚。","action":"守袋连刺","note":"脚跟压住破口，长柄草叉接连刺出两次。细灰仍从脚边漏下。","colors":"412927 895637 98775a c9a678 e3ca99 acb8bc"},{"id":"lid","chapter":1,"name":"西祭台旧骑士","role":"荒村 · 第三笔待核","gear":"旧甲　锅盖　断剑","story":"他拿锅盖当盾，右手握着断剑。最后一次伸手入怀，取出来的却是一卷带有圣所印记的旧短令。","action":"守夜礼","note":"先拨开灯，再把断剑收回胸前，行过守夜礼才迎战。","colors":"353541 505568 798291 521c29 78232f c78d44"},{"id":"elder","chapter":2,"name":"磨剑老人","role":"枯圣林 · 昔日同袍","gear":"灰发　旧布披肩　钝剑","story":"每磨三下，他便停下来听一听脚步。与十九过招时，他先拿剑背敲了敲对方的靴子，等他站稳。老人始终没有开口。","action":"垂眼试剑","note":"他笑着递出剑柄，旧布披肩下露出右肩甲上的深凹。换了一把钝剑，他垂眼停了半拍，才出手。","colors":"4c3d38 917961 b09879 363d32 808358 d6cebb"},{"id":"chain","chapter":2,"name":"守链人","role":"旧渡口 · 北岸绞盘","gear":"深青旧斗篷　铁链　佩剑","story":"旧斗篷遮住了肩甲。听说十九也守过夜，他仍不肯让开。等人影退进树后，铁链上只留下一张纸条。","action":"横剑封路","note":"握紧铁链，提剑拦住去路。第一剑落空，随即压低剑锋横扫。","colors":"15202c 223442 305164 4f7480 798291 acb8bc"},{"id":"shell","chapter":2,"name":"石膏空甲","role":"旧渡口 · 雾中来客","gear":"空面甲　凹陷右肩甲　白石膏","story":"待核册里的半幅人像、岸边未干的石膏像，还有雾里走来的空甲，右肩都有同一道凹痕。甲片破开，底下露出白石膏。","action":"无息仿剑","note":"没有呼吸，也没有心跳。举剑角度与老人一样，剑却早了半拍。","colors":"20232f 2e3948 698798 9fb9bf d6cebb fff1d5"}];
+const people=[{"id":"xix","chapter":0,"name":"十九","role":"日冠教会 · 守夜人","gear":"蓝灰半盔　暗红旧披风　日冠铜徽","story":"第七次跪上圣所的石阶，他还没有自己的纹章。别人谈起受封时的盾徽，他只想知道，那块田离水有多远。","action":"收紧绑带，侧身迎战","note":"他把散开的布头塞回绑带。前脚一落稳，剑已提到身前。他的神色没有变。暗红披风领口还留着母亲缝的一排浅色斜针。","colors":"2e3948 485a6a 9fb9bf 682733 8b3740 b97840"},{"id":"pope","chapter":0,"name":"教皇","role":"日冠教会 · 大圣所","gear":"白金日冠　深红披肩　新穗","story":"各地送来的麦穗里，他只挑出最饱满的一束。王城的人抬起头，等他宣告又一个丰收年。","action":"举穗宣告","note":"举高麦穗，另一只手掌向外赐福。手掌翻下，人群就安静了。","colors":"575058 afa69a fff1d5 521c29 a63732 ecc371"},{"id":"priest","chapter":0,"name":"乡间祭司","role":"日冠教会 · 乡间圣所","gear":"暗紫罩袍　金边领带　征粮名册","story":"钟声从王城传进乡间。祭司站在一户人家的门前，先叫了一声户主的小名，才照册念出欠额。","action":"逐户核粮","note":"用臂弯托住名册，翻开纸页，再用一根手指找到这一户的名字。","colors":"251c2a 5c354b 815061 98775a e3ca99 ecc371"},{"id":"boy","chapter":1,"name":"年轻骑士","role":"日冠教会 · 守夜人","gear":"蓝灰披风　凝霜肩甲　待核册","story":"报晓钟响，石阶上最后一顶盔里还有一张年轻的脸。他的手仍按着剑柄，胸口的薄册上盖了两枚「待核」。","action":"报晓合盔","note":"他披甲跪守，霜落在肩甲上。天亮时，十九俯身替他合上面甲。","colors":"20232f 485a6a 9fb9bf 223442 4f7480 e8f2e0"},{"id":"clerk","chapter":1,"name":"点名书记官","role":"日冠教会 · 圣所石阶","gear":"旧白窄袖　羽笔　清役短令","story":"石阶上只剩一声应答。书记官把卷好的清役短令交给十九，册封的事又要再等一年。","action":"悬笔点名","note":"念到「二十」，笔尖悬在半空。等了一会儿，他翻过这一页。","colors":"342a34 5c354b 695047 c9a678 e3ca99 fff1c1"},{"id":"farmer","chapter":1,"name":"老农","role":"荒村 · 村外田地","gear":"旧草帽　灰发　麦种袋","story":"他知道田里收了多少，却不知道春天留下的一把种子算不算欠债。眼前这个佩剑的人，能走到他去不了的地方。","action":"托付麦种","note":"捧起舍不得种下的好麦。平日颤抖的双手，递出麦种时端得很平。","colors":"363d32 565b3e 808358 895637 c9a678 ecc371"},{"id":"debtor","chapter":1,"name":"村口欠役者","role":"荒村 · 村口","gear":"旧短袄　断草叉　铜徽","story":"他拦在进村的路上。倒下后，十九在他身上找到一枚熟悉的铜徽，背面也刻着「第七年」。功绩簿上没有添字。","action":"顿叉拦路","note":"把断草叉提起，又重重顿在路面。垂下眼，停半拍，才抬眼迎人。","colors":"201b23 50404a 705455 895637 b7824f c78d44"},{"id":"hoe","chapter":1,"name":"断锄人","role":"荒村 · 第一笔待核","gear":"蓝布短衣　断锄　护膝布结","story":"一条彩旗缠上了剑。他肯在交手间松开锄柄，去把那条旗挂回原处。锄柄上缠着一截绑护膝用的布。","action":"挂回彩旗","note":"松手，把旗角抻平，双手托起彩旗。等旗挂好，再握住锄柄。","colors":"15202c 305164 4f7480 895637 a63732 ecc371"},{"id":"fork","chapter":1,"name":"守仓人","role":"荒村 · 第二笔待核","gear":"粗麻短衣　长柄草叉　破粮袋","story":"袋子已经破了，他还觉得里面的东西能抢救。每次向前递出草叉，他都给自己留了一只堵住袋口的脚。","action":"守袋连刺","note":"脚跟压住破口，长柄草叉接连刺出两次。细灰仍从脚边漏下。","colors":"412927 895637 98775a c9a678 e3ca99 acb8bc"},{"id":"lid","chapter":1,"name":"西祭台旧骑士","role":"荒村 · 第三笔待核","gear":"旧甲　锅盖　断剑","story":"他拿锅盖当盾，右手握着断剑。最后一次伸手入怀，取出来的却是一卷带有圣所印记的旧短令。","action":"守夜礼","note":"先拨开灯，再把断剑收回胸前，行过守夜礼才迎战。","colors":"353541 505568 798291 521c29 78232f c78d44"},{"id":"elder","chapter":2,"name":"磨剑老人","role":"枯圣林 · 昔日同袍","gear":"灰发　旧布披肩　钝剑","story":"每磨三下，他便停下来听一听脚步。与十九过招时，他先拿剑背敲了敲对方的靴子，等他站稳。老人始终没有开口。","action":"垂眼试剑","note":"他笑着递出剑柄，旧布披肩下露出右肩甲上的深凹。换了一把钝剑，他垂眼停了半拍，才出手。","colors":"4c3d38 917961 b09879 363d32 808358 d6cebb"},{"id":"chain","chapter":2,"name":"守链人","role":"旧渡口 · 北岸绞盘","gear":"深青旧斗篷　铁链　佩剑","story":"旧斗篷遮住了肩甲。听说十九也守过夜，他仍不肯让开。等人影退进树后，铁链上只留下一张纸条。","action":"横剑封路","note":"握紧铁链，提剑拦住去路。第一剑落空，随即压低剑锋横扫。","colors":"15202c 223442 305164 4f7480 798291 acb8bc"},{"id":"shell","chapter":2,"name":"石膏空甲","role":"旧渡口 · 雾中来客","gear":"空面甲　凹陷右肩甲　白石膏","story":"待核册里的半幅人像、岸边未干的石膏像，还有雾里走来的空甲，右肩都有同一道凹痕。甲片破开，底下露出白石膏。","action":"无息仿剑","note":"没有呼吸，也没有心跳。举剑角度与老人一样，剑却早了半拍。","colors":"20232f 2e3948 698798 9fb9bf d6cebb fff1d5"}];
 // Integer spans keep silhouettes and equipment crisp at every animation frame.
 function pixels(ctx) {
   const round = Math.round;
@@ -244,7 +244,7 @@ const plum=ramp('251c2a 3b2a3b 5c354b 815061 a37372 d1a48a');
 // Ground poses in pixels. The feet stay fixed while the shoulders rise.
 //            feet   drop  lean  head xy   shoulder span/tilt   step   lift   breath
 const poses={
-  xix:    [ 7, 7,    0,   0,   0, 0,      11, 0,              3,    3,     1   ],
+  xix:    [11, 9,    0,   0,  -2, 0,      11,-1,              3,    3,     1   ],
   pope:   [ 8, 8,   -2,   0,   0,-1,      16, 0,              2,    2,      .8 ],
   priest: [ 6, 7,    1,  -1,  -1, 1,      13, 1,              2,    3,     1   ],
   clerk:  [ 5, 7,   -1,   2,   2, 0,      12,-1,              3,    4,      .9 ],
@@ -265,6 +265,7 @@ const homespun=ramp('302729 4c3d38 705b4d 917961 b09879 d1b995');
 const poseMs=3200, greetingMs=1600, lessonMs=greetingMs+poseMs;
 const offerEnd=.26, drillStart=greetingMs/lessonMs;
 const drillTime=t=>Math.max(0,(t*lessonMs-greetingMs)/poseMs);
+const watchPoseMs=4400;
 // Front-view performance rig. Coordinates are in pixels, the ground is y=78.
 function paintActor(ctx,id,mode,progress) {
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
@@ -281,6 +282,12 @@ function paintActor(ctx,id,mode,progress) {
   const paired=elder||hollow, knight=paired||hero||boy||id==='chain';
   const cleric=is('pope','priest','clerk'), plated=(knight&&!elder)||id==='lid';
   const special=mode==='pose', walk=mode==='walk', vigil=boy&&special;
+  // The lead foot lands before the sword comes level. Unload it before stepping back.
+  const onGuard=hero&&special;
+  const advance=onGuard?beat(.43,.52,.85,.95):0;
+  const brace=onGuard?beat(.46,.56,.76,.87):0;
+  const raiseSword=onGuard?beat(.49,.59,.75,.93):0;
+  const shift=onGuard?beat(.37,.43,.44,.5):0;
   
   const cloth=({xix:watchCloak,boy:blue,pope:bone,priest:plum,clerk:flax,farmer:moss,
     debtor:soot,hoe:blue,fork:flax,lid:wine,elder:moss,chain:blue,shell:bone})[id];
@@ -297,10 +304,11 @@ function paintActor(ctx,id,mode,progress) {
   const cut=paired&&special?(hollow?beat(.18,.3,.6,.83):beat(.34,.46,.6,.83)):0;
   const thrust=special&&id==='fork'?beat(.09,.2,.23,.38)+beat(.48,.59,.62,.86):0;
   const sweep=special&&id==='chain'?beat(.36,.54,.7,.91):0;
-  const lunge=round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hero||hollow?0:swing));
-  const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+(id==='lid'?move*2:0));
+  const lunge=hero?round(shift-4*brace+swing):round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hollow?0:swing));
+  const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+3*brace+(id==='lid'?move*2:0));
   const G=gold, A=metal, C=cloth, D=boots, F=flesh;
-  const blink=!hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
+  const blink=onGuard?time>.28&&time<.31:
+    !hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
   function sun(x,y,r=3) {
     O(G[0],x,y,r,r);O(G[3],x,y,r-1,r-1);
     L(G[4],x-r-1,y,x+r+1,y);L(G[4],x,y-r-1,x,y+r+1);
@@ -328,13 +336,19 @@ function paintActor(ctx,id,mode,progress) {
   }
   function watchCape(wind) {
     const c=watchCloak;
-    P(ink,-12,25,12,25,16,38,21+wind,63,24+wind,69,18+wind,68,19+wind,71,13,70,9,66,
-      0,68,-12,67,-16,70,-16,66,-23+wind,69,-19+wind,56,-15,36);
-    P(c[0],-11,26,11,26,16,45,21+wind,67,15,64,17,69,10,64,-12,65,-15,68,-14,63,-21+wind,67,-16,45);
-    P(c[2],-12,34,-8,50,-15,62,-19+wind,65,-16,53);
-    P(c[3],-13,39,-13,53,-19+wind,64,-17,56);
-    P(c[2],11,30,16,46,21+wind,67,15,63,16,68,11,63);
-    T(c[3],14,45,17+wind,55,19+wind,65);T(c[1],15,55,14,61,15,64);
+    // The torn corner trails the back shoulder, leaving the sword leg clear.
+    const drift=onGuard?beat(.48,.56,.59,.7)-beat(.81,.91,.92,1):0;
+    const x=round(26+wind+4*brace+3*drift),y=round(65-3*brace-2*drift);
+    P(ink,-10,25,11,23,18,37,x-4,51,x+3,y-5,x-2,y-7,x+1,y+2,x-6,y-1,
+      x-5,y+5,7,65,-5,64,-14,59,-10,44);
+    P(c[0],-9,26,11,25,17,38,x-5,52,x,y-7,x-5,y-9,x-1,y,x-8,y-3,
+      x-7,y+3,6,63,-5,63,-13,58);
+    P(c[1],-7,38,12,31,x-8,y+2,9,62,2,56,-6,61);
+    P(c[2],10,27,17,39,x-5,51,x,y-7,x-5,y-9,x-1,y,x-8,y-3,x-7,y+3,14,61);
+    P(c[3],14,34,18,42,x-2,y-8,x-7,y-13,x-5,y-6,17,54);
+    T(c[4],18,43,x-5,53,x-3,y-10);
+    T(c[1],15,44,17,55,x-9,y-5);
+    T(c[3],x-9,y-3,x-7,y+2,x-11,y);
   }
   function cape(c,wind) {
     P(ink,-13,25,13,24,22,38,26+wind,50,33+wind,58,24,57,28,63,22,61,20,67,13,65,10,70,4,65,-5,66,-12,69,-11,65,-23,66,-20,59,-26,62,-19,46);
@@ -345,7 +359,41 @@ function paintActor(ctx,id,mode,progress) {
     T(c[4],19,43,24+wind,51,30+wind,56);
     T(c[3],17,59,18,62,19,59);B(c[4],-19,60,1,2);
   }
+  function watchLeg(side){
+    const front=side<0;
+    const step=front?advance:0;
+    const airborne=walk?Math.max(0,side*Math.cos(tau*time)):sin(Math.PI*step);
+    const x=walk?side*8:front?-leftFoot-round(7*step):rightFoot;
+    const y=78+(walk?side*stride:front?0:-3)-round(kneeHeight*airborne);
+    const hip=lunge+side*7;
+    const kneeX=round((hip+x)/2-(front?2:0)-(front?5:1)*brace-2*airborne);
+    const kneeY=y-18+round(brace);
+    // The greave joins the knee to the planted ankle, independent of breathing.
+    L(ink,hip,46+body,kneeX,kneeY,11);
+    L(soot[1],hip,46+body,kneeX,kneeY,8);
+    L(soot[2],hip-2,47+body,kneeX-2,kneeY,3);
+    T(steel[2],hip-3,50+body,kneeX-3,kneeY-2);
+    P(ink,kneeX-5,kneeY,kneeX+5,kneeY,x+5,y-5,x-5,y-5);
+    P(A[1],kneeX-4,kneeY,kneeX+4,kneeY,x+4,y-6,x-4,y-6);
+    P(A[3],kneeX-4,kneeY+1,kneeX+1,kneeY+2,x,y-7,x-4,y-7);
+    L(A[4],kneeX-3,kneeY+3,x-3,y-9);
+    at(kneeX,kneeY,()=>{
+      P(ink,-6,-3,-1,-6,6,-3,5,3,0,6,-5,3);
+      P(A[2],-5,-2,-1,-5,5,-2,4,2,0,5,-4,2);
+      P(A[3],-5,-2,-1,-5,0,4,-4,2);
+      T(A[4],-4,-2,-1,-4,3,-3);B(A[5],-3,-3,2);B(A[4],-2,-1,1,3);
+    });
+    at(x,y,()=>{
+      const toe=front?-9:-7;
+      P(ink,-5,-9,5,-9,6,-4,6,0,toe,0,toe,-4,-5,-6);
+      B(D[2],-4,-8,8,3);B(D[3],-4,-8,5);
+      B(A[1],toe+1,-4,4-toe,3);B(A[2],-4,-5,8,3);
+      B(A[3],toe+2,-4,3-toe,2);B(A[4],toe+2,-4,5);
+      B(D[1],toe+1,-1,4-toe);
+    });
+  }
   function leg(side) {
+    if(hero)return watchLeg(side);
     const hip=side*(plated?8:6);
     const stance=side<0?-leftFoot:rightFoot;
     const x=(walk?round((stance+hip*2)/3):stance)+(side<0?-2*cut:4*cut);
@@ -358,18 +406,12 @@ function paintActor(ctx,id,mode,progress) {
         B(A[4],-4,-7,6);B(A[1],-4,-3,8);
         return;
       }
-      const m=plated?A:D, w=plated&&!hero?5:4;
-      if(!hero){
-        const offset=round(lunge+hip-x);
-        L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
-        L(soot[2],offset-2,h, -3,-17,3);
-        T(soot[3],offset-3,h+3,-3,-21,-1,-20);
-        B(ink,-w,-17,2*w+1,17);
-      }else{
-        B(ink,-w,h,2*w+1,-h);
-        B(soot[1],1-w,h,w*2-1,-h-12);
-        for(let j=h+2;j<-14;j+=4) L(soot[2],1-w,j,2,j+1,2);
-      }
+      const m=plated?A:D, w=plated?5:4;
+      const offset=round(lunge+hip-x);
+      L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
+      L(soot[2],offset-2,h, -3,-17,3);
+      T(soot[3],offset-3,h+3,-3,-21,-1,-20);
+      B(ink,-w,-17,2*w+1,17);
       P(ink,-w,-9,w-1,-8,w+1,-5,w+3,-4,w+3,0,-w-2,0,-w-2,-4);
       B(D[1],-w,-6,w*2,4);B(D[2],-w-1,-4,w*2+3,3);B(D[3],-w,-5,w,2);
       B(m[1],1-w,-17,2*w-1,11);B(m[3],1-w,-16,w,9);B(m[4],2-w,-14,1,6);
@@ -443,12 +485,13 @@ function paintActor(ctx,id,mode,progress) {
     P(ink,-16,26,-8,21,9,21,16,26,11,43,14,48,2,50,-13,48,-11,39);
     if(hero) {
       P(A[1],-13,27,12,27,10,42,-9,42);
-      P(A[2],-11,28,11,28,10,36,6,40,-5,40,-10,36);
-      P(A[3],-10,32,-6,29,-2,31,1,31,-1,35,0,38,-6,38,-9,36);
-      T(A[4],-9,34,-8,36,-5,38,-2,38);B(A[3],-1,39,6);
-      T(ink,-10,38,-5,41,5,41,10,37);
+      const turn=round(3*brace);
+      P(A[2],-11,28,11-turn,28,10-turn,36,6-turn,40,-5,40,-10,36);
+      P(A[3],-10,32,-6,29,-2-turn,31,1-turn,31,-1-turn,35,-turn,38,-6,38,-9,36);
+      T(A[4],-9,34,-8,36,-5,38,-2-turn,38);B(A[3],-1-turn,39,6);
+      T(ink,-10,38,-5,41,5-turn,41,10,37-turn);
       B(A[3],-9,41,3);B(A[2],6,41,3);
-      watchBadge(3,35,3);
+      watchBadge(2-turn,35,3);
     } else if(knight) {
       P(A[1],-15,26,14,26,10,40,3,44,-11,41);
       P(A[2],-14,29,0,26,13,29,11,34,3,41,-9,39);
@@ -529,7 +572,6 @@ function paintActor(ctx,id,mode,progress) {
     B(m[5],0,29,2);
   }
   function shoulder(sign,damaged) {
-    if(hero)return watchShoulder(sign*span,28);
     at(sign*span,sign*tilt*(1-ready),()=>{
       P(ink,-8,30,-6,24,-1,21,5,22,8,26,9,32,3,34,-7,33);
       P(A[1],-7,30,-5,25,-1,22,5,23,7,27,8,31,2,33,-6,32);
@@ -608,10 +650,11 @@ function paintActor(ctx,id,mode,progress) {
     B(shade,-2,19,6);B(shadow,3,19);
     B(rust,2,15,1,3);B(glint,0,15,1,3);B(shadow,0,18,3);
     // Low-contrast whites under a flat lid. No bright catchlights or eye bags.
+    const look=onGuard?round(beat(.355,.405,.89,.965)):0;
     for(const x of [-5,3]) {
       B(D[1],x,12,4);B(skin,x,13,4);B(ink,x,14,4);
       if(!eyesClosed){
-        B(bone[4],x,15,4);B(ink,x+1,15,2);B(rust,x+1,16,2);
+        B(bone[4-look],x,15,4);B(ink,x+1+look,15,2);B(rust,x+1,16,2);
       }
     }
     B(D[1],-8,10,2,7);B(D[1],7,10,2,6);
@@ -944,6 +987,16 @@ function paintActor(ctx,id,mode,progress) {
     }
     L(ink,...q(-7,0),...q(6,0),4);L(D[3],...q(-6,0),...q(6,0),2);
     O(fittings[3],...q(-7,0),2,2);B(fittings[5],...q(-7,0));
+    if(hero){
+      // Bevel and point turn together, even when the blade is nearly horizontal.
+      P(ink,...q(5,-3),...q(len-5,-3),...q(len+1,0),...q(len-5,3),...q(5,3));
+      P(A[3],...q(5,-2),...q(len-5,-2),...q(len-1,0),...q(len-5,2),...q(5,2));
+      P(A[5],...q(6,-2),...q(len-5,-2),...q(len-2,0),...q(6,-.5));
+      L(A[1],...q(8,0),...q(len-5,0));L(A[4],...q(7,1),...q(len-6,1));
+      L(ink,...q(5,-6),...q(5,6),3);L(A[3],...q(5,-5),...q(5,5),2);
+      L(A[4],...q(4,-5),...q(4,1));B(A[5],...q(4,-5));
+      return;
+    }
     const point=broken?[...q(len-1,-3),...q(len-4,0),...q(len-2,3)]:q(len+1,0);
     P(ink,...q(5,-3),...q(len-4,-3),...point,...q(len-4,3),...q(5,3));
     P(A[3],...q(6,-2),...q(len-4,-2),...(broken?q(len-4,0):[X,Y]),...q(len-4,2),...q(6,2));
@@ -955,18 +1008,13 @@ function paintActor(ctx,id,mode,progress) {
   }
   function arm(sign,x,y,hand=true) {
     const m=knight?A:C, sx=sign*span, sy=27+sign*tilt*(1-ready);
-    const reach=is('lid','pope')?5:is('clerk','farmer','hoe','xix')?1:3;
+    const reach=is('lid','pope')?5:is('clerk','farmer','hoe')?1:3;
     const ex=round((x+sx)/2+sign*reach),ey=Math.max(34,(y+sy+3)/2+2);
-    const width=is('clerk','hoe','xix')?8:is('pope','lid','debtor')?12:10;
+    const width=is('clerk','hoe')?8:is('pope','lid','debtor')?12:10;
     for(const [a,b,i,j,w,t] of [[sx,sy,ex,ey,width,m],[ex,ey,x,y,width-2,plated?A:C]]){
       L(ink,a,b,i,j,w+2);L(t[1],a,b,i,j,w);
       L(t[2],a-1,b-1,i-1,j-1,w-3);L(t[3],a-2,b-2,i-2,j-2,3);
       L(t[4],a-3,b-2,i-3,j-2);
-    }
-    if(hero){
-      T(A[0],ex-4,ey-2,ex,ey-1,ex+3,ey-2);
-      T(A[3],ex-3,ey-1,ex,ey,ex+2,ey-1);
-      B(A[1],x-3,y-5,6,2);B(A[3],x-3,y-5,4);
     }
     if(id==='chain'){
       at(sign*15,0,()=>{
@@ -985,7 +1033,7 @@ function paintActor(ctx,id,mode,progress) {
       B(G[4],sx-3,sy+3,3);
     }
     if(knight&&id!=='chain') shoulder(sign,paired&&sign<0);
-    if(hand) fist(x,y,knight&&(sign<0||!hero)?A:plated?D:F);
+    if(hand) fist(x,y,knight?A:plated?D:F);
   }
   function fist(x,y,m){
     at(x,y,()=>{
@@ -1039,7 +1087,60 @@ function paintActor(ctx,id,mode,progress) {
       });
     }
   }
+  function watchArms(){
+    // The sword follows the fist. Rotate two fixed lengths about the shoulder
+    // and elbow so the tip accelerates last, without extending the forearm.
+    const sx=-span, sy=28-tilt-brace;
+    const upper=-.12-.1*brace+.19*swing;
+    const fore=-.53-1.38*raiseSword+.14*swing;
+    const ex=sx+10*sin(upper),ey=sy+10*Math.cos(upper);
+    const x=ex+10*sin(fore),y=ey+10*Math.cos(fore);
+    const angle=-.6-.82*(onGuard?beat(.505,.6,.75,.925):0)-.08*swing;
+    armPlate(sx,sy,ex,ey,false);
+    watchShoulder(sx,sy);
+    armPlate(ex,ey,x,y,true);
+    blade(x,y,angle,32);
+    at(x,y,()=>{
+      O(ink,0,0,4,4);B(A[1],-3,-3,7,7);
+      const dx=sin(angle),dy=Math.cos(angle);
+      for(let j=-2;j<=2;j+=2){
+        L(A[2],j*dx-2*dy,j*dy+2*dx,j*dx+dy,j*dy-dx,2);
+        L(A[3],j*dx-2*dy,j*dy+2*dx,j*dx,j*dy);
+        B(A[4],j*dx-2*dy,j*dy+2*dx);
+      }
+      L(A[3],-dx+2*dy,-dy-2*dx,2*dx+2*dy,2*dy-2*dx,2);
+    });
+
+    // The free hand catches the strip, pulls it taut and tucks it away.
+    const reach=onGuard?beat(.045,.14,.29,.36):0;
+    const pull=onGuard?beat(.14,.21,.225,.29):0;
+    const handX=round(15-6*reach+6*pull-4*brace-2*swing);
+    const handY=round(45-3*reach+5*pull-4*brace-2*swing);
+    const elbowX=16+reach-brace,elbowY=36+pull-2*brace;
+    armPlate(span-2*brace,28+tilt,elbowX,elbowY,false);
+    watchShoulder(span-2*brace,28+tilt-2*brace);
+    armPlate(elbowX,elbowY,handX,handY,true);
+    const loose=onGuard?1-beat(.22,.29,.94,1):1;
+    const pinch=onGuard&&time>=.14&&time<=.29;
+    const endX=pinch?handX-2:7,endY=pinch?handY:42;
+    L(D[1],10,39,endX,endY,4);
+    L(flax[3],10,39,endX,endY,2);
+    at(handX,handY,()=>{
+      P(ink,-4,-2,1,-4,4,-2,4,3,1,5,-3,4,-4,2);
+      B(D[2],-3,-2,6,5);B(D[3],-2,-2,4,4);
+      B(D[1],0,1,1,3);B(D[1],2,0,1,3);B(D[4],-1,-2,3);
+    });
+    const tail=round((7-3*pull)*loose);
+    if(tail>0){
+      L(flax[2],endX,endY,endX-pull,endY+tail,2);
+      L(flax[4],endX-1,endY,endX-1-pull,endY+tail-1);
+      B(flax[3],endX-1-pull,endY+tail,2);
+    }
+    L(D[2],handX-3,handY-1,handX-1,handY+1,2);
+    L(D[4],handX-3,handY-2,handX-1,handY);
+  }
   function armed() {
+    if(hero)return watchArms();
     if(boy){
       // Both gauntlets share the hilt. Raise the point just clear of the
       // ground on the march, but leave the tip planted on watch.
@@ -1085,16 +1186,6 @@ function paintActor(ctx,id,mode,progress) {
       arm(1,18-5*ready,47-stride-7*ready);
       return;
     }
-    const x=-16,y=47+stride;
-    arm(-1,x,y,false);blade(x,y,-.47-.08*swing,32);fist(x,y,A);
-    const tuck=special?beat(.06,.26,.68,.9):0;
-    const pull=special?beat(.29,.41,.46,.6):0;
-    const handX=16-6*tuck+4*pull,handY=46-stride-6*tuck+7*pull;
-    arm(1,handX,handY,false);
-    // Keep the loose end on the inside of the wrist until the hand tucks it in.
-    const tail=round(7-6*(special?beat(.46,.6,.9,1):0));
-    T(flax[3],13,39,12,40,11,42,10+4*pull,42+tail);B(flax[4],10+4*pull,42+tail,2);
-    fist(handX,handY,D);
   }
   function civilian() {
     const m=move;
@@ -1440,10 +1531,14 @@ function paintActor(ctx,id,mode,progress) {
     if(!elder&&id!=='pope'&&id!=='clerk')scarf(hollow?A:C);
     if(id==='chain')armed();
     if(!knight)civilian();
-    const glance=round(hx+2*bow+(id==='farmer'?move*2:0));
-    const nod=round(hy+3*bow+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
+    const glance=round(hx+2*bow-2*brace+(id==='farmer'?move*2:0));
+    const nod=round(hy+3*bow+brace+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
     at(glance,nod,()=>{
-      if(hero)watchHead(blink);
+      if(hero){
+        // Face the sword side. The eyes turn just before the lead foot moves.
+        ctx.scale(-1,1);
+        watchHead(blink);
+      }
       else if(hollow||boy)helm();
       else face();
     });
@@ -1690,7 +1785,10 @@ function showingLesson(){
 function draw(){
   for(let k=0;k<(dual?2:1);k++){
     const {ctx,caption}=scenes[k], {id,action}=people[k?second:first];
-    if(id==='boy'&&mode==='pose'){
+    if(id==='xix'&&mode==='pose'){
+      const phase=progress<.42?'收紧绑带':progress<.76?'侧身迎战':'松肩垂剑';
+      if(caption.textContent!==phase)caption.textContent=phase;
+    }else if(id==='boy'&&mode==='pose'){
       const phase=progress<.32?'披甲跪守':progress<.54?'报晓 · 凝霜':progress<.94?'十九合盔':'守夜已尽';
       if(caption.textContent!==phase)caption.textContent=phase;
     }else if(id==='elder'&&mode==='pose'){
@@ -1716,7 +1814,9 @@ function tick(now){
   if(playing&&(last===null||now-last>=40)){
     const vigil=mode==='pose'&&(people[first].id==='boy'||dual&&people[second].id==='boy');
     const breathing=dual?3600:({elder:4400,farmer:2800,pope:4200,debtor:3000})[people[first].id]||3600;
-    const duration=mode==='walk'?920:mode==='pose'?(vigil?5100:showingLesson()?lessonMs:poseMs):breathing;
+    const soloWatch=!dual&&people[first].id==='xix';
+    const actionMs=vigil?5100:showingLesson()?lessonMs:soloWatch?watchPoseMs:poseMs;
+    const duration=mode==='walk'?920:mode==='pose'?actionMs:breathing;
     progress+=last===null?0:Math.min(120,now-last)/duration;
     last=now;
     if(progress>=1){

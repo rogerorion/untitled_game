@@ -106,7 +106,10 @@ function showingLesson(){
 function draw(){
   for(let k=0;k<(dual?2:1);k++){
     const {ctx,caption}=scenes[k], {id,action}=people[k?second:first];
-    if(id==='boy'&&mode==='pose'){
+    if(id==='xix'&&mode==='pose'){
+      const phase=progress<.42?'收紧绑带':progress<.76?'侧身迎战':'松肩垂剑';
+      if(caption.textContent!==phase)caption.textContent=phase;
+    }else if(id==='boy'&&mode==='pose'){
       const phase=progress<.32?'披甲跪守':progress<.54?'报晓 · 凝霜':progress<.94?'十九合盔':'守夜已尽';
       if(caption.textContent!==phase)caption.textContent=phase;
     }else if(id==='elder'&&mode==='pose'){
@@ -132,7 +135,9 @@ function tick(now){
   if(playing&&(last===null||now-last>=40)){
     const vigil=mode==='pose'&&(people[first].id==='boy'||dual&&people[second].id==='boy');
     const breathing=dual?3600:({elder:4400,farmer:2800,pope:4200,debtor:3000})[people[first].id]||3600;
-    const duration=mode==='walk'?920:mode==='pose'?(vigil?5100:showingLesson()?lessonMs:poseMs):breathing;
+    const soloWatch=!dual&&people[first].id==='xix';
+    const actionMs=vigil?5100:showingLesson()?lessonMs:soloWatch?watchPoseMs:poseMs;
+    const duration=mode==='walk'?920:mode==='pose'?actionMs:breathing;
     progress+=last===null?0:Math.min(120,now-last)/duration;
     last=now;
     if(progress>=1){
