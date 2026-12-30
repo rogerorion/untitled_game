@@ -1,38 +1,43 @@
-const $=sel=>document.querySelector(sel);
+const $=s=>document.querySelector(s);
 const chapters=['序章 · 丰收祭','第一章 · 十九','第二章 · 磨剑声'];
-const list=$('#roster'), track=$('#track'), compare=$('#compare'), toggle=$('#toggle');
-const modes=[...document.querySelectorAll('[data-mode]')];
-let first=0, second=3, dual=false, mode='idle', playing=true, progress=0, last=null;
-const scenes=[];
+const list=$('#roster'),seek=$('#track'),compare=$('#compare'),toggle=$('#toggle'),search=$('#search');
+const modes=[...document.querySelectorAll('[data-mode]')],tabs=[...document.querySelectorAll('.tabs button')];
+const heads=[],scenes=[],frames=12;
+let first=0,second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
+let closeup=false,playing=true,position=0,last=null,painted=-1,visible=[];
+const number=i=>String(i).padStart(2,'0');
 const entries=people.map((p,i)=>{
-  if(i===0||people[i-1].chapter!==p.chapter){
-    const heading=document.createElement('div');
-    heading.className='chapter';heading.textContent=chapters[p.chapter];list.append(heading);
+  if(!heads[p.chapter]){
+    const h=document.createElement('div');h.className='chapter';h.textContent=chapters[p.chapter];
+    list.append(h);heads[p.chapter]=h;
   }
   const b=document.createElement('button');
-  b.className='entry';
-  b.innerHTML='<canvas width="42" height="42" aria-hidden="true"></canvas><span></span><i class="mark"></i>';
-  b.querySelector('span').textContent=p.name;
-  const ctx=b.firstChild.getContext('2d');
-  ctx.translate(21,p.id==='pope'?13:5);
-  paintActor(ctx,p.id,'idle',0);
-  b.onclick=()=>select(i);list.append(b);
-  return b;
+  b.className='entry';b.innerHTML='<canvas width="42" height="42" aria-hidden="true"></canvas><span></span><i class="mark"></i>';
+  b.querySelector('span').textContent=p.name;b.title=p.name+' · '+p.role;
+  const portrait=b.firstChild.getContext('2d');
+  const img=p.sheet=new Image();
+  img.onload=()=>{
+    portrait.drawImage(img,...p.crop,42,42,0,0,42,42);
+    if(i===first||dual&&i===second)draw(true);
+  };
+  img.src=p.image;
+  b.onclick=()=>select(i); list.append(b);return b;
 });
-function makeScene(index) {
-  const fig=document.createElement('figure');
-  fig.className='scene';
+function makeScene(index){
+  const fig=document.createElement('figure');fig.className='scene';
   fig.innerHTML='<canvas class="world" width="320" height="240" aria-hidden="true"></canvas>'+
     '<div class="shadow"></div><canvas class="sprite" width="128" height="128"></canvas>'+
     '<div class="frame"><i></i><i></i><i></i><i></i></div><div class="place"></div>'+
     '<select class="pick"></select><figcaption class="caption"></figcaption>';
-  const pick=fig.querySelector('.pick');
+  const pick=fig.querySelector('select');
   pick.setAttribute('aria-label',index?'右侧角色':'左侧角色');
-  people.forEach(p=>pick.add(new Option(p.name)));
+  for(let ch=0;ch<3;ch++){
+    const g=document.createElement('optgroup');g.label=chapters[ch];
+    people.filter(p=>p.chapter===ch).forEach(p=>g.append(new Option(p.name)));pick.append(g);
+  }
   pick.onchange=()=>select(pick.selectedIndex,index);
   if(!index)for(const dir of [-1,1]){
-    const b=document.createElement('button');
-    b.id=dir===-1?'prev':'next';b.className='arrow';
+    const b=document.createElement('button');b.id=dir===-1?'prev':'next';b.className='arrow';
     b.setAttribute('aria-label',dir===-1?'上一位':'下一位');
     b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 4 7 12 15 20"/></svg>';
     if(dir===1)b.firstChild.style.transform='scaleX(-1)';
@@ -40,49 +45,75 @@ function makeScene(index) {
   }
   $('#scenes').append(fig);
   const sprite=fig.querySelector('.sprite');
-  const scene={fig,pick,sprite,ctx:sprite.getContext('2d'),chapter:-1};
-  scenes.push(scene);
+  scenes.push({fig,pick,sprite,ctx:sprite.getContext('2d'),chapter:-1});
   new ResizeObserver(()=>{
     const {clientWidth:w,clientHeight:h}=fig;
     if(!w||!h)return;
-    const scale=Math.min(w/122,h/135);
-    const zoom=scale>=3?Math.floor(scale):scale;
-    fig.style.setProperty('--size',128*zoom+'px');
+    const size=Math.min(w/112,h/133);
+    const zoom=Math.max(1,Math.floor(Math.min(w-32,h-128)/42));
+    fig.style.setProperty('--portrait',42*zoom+'px');
+    fig.style.setProperty('--size',128*(size>=3?Math.floor(size):size)+'px');
   }).observe(fig);
 }
 makeScene(0);makeScene(1);
-function info(p) {
-  $('#folio').textContent='Nº  '+String(first+1).padStart(2,'0')+'   /   13';
+function filter(){
+  const q=search.value.trim().toLowerCase();visible=[];
+  entries.forEach((b,i)=>{
+    const p=people[i];
+    b.hidden=chapter>=0&&chapter!==p.chapter||![p.name,p.role,p.gear,p.model,p.id,p.story,p.note,chapters[p.chapter]].join(' ').toLowerCase().includes(q);
+    if(!b.hidden)visible.push(i);
+  });
+  heads.forEach((h,ch)=>h.hidden=!visible.some(i=>people[i].chapter===ch));
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(chapter===i-1)));
+  $('#total').textContent=visible.length===people.length?people.length:visible.length+' / '+people.length;
+  $('#empty').hidden=visible.length>0;
+  list.scrollTop=0; list.scrollLeft=0;
+  if(visible.length)select(visible.includes(first)?first:visible[0]);
+}
+tabs.forEach((b,i)=>b.onclick=()=>{chapter=i-1;filter()});search.oninput=filter;
+function info(p){
+  $('#folio').textContent='Nº  '+number(first+1)+'   /   '+people.length+'　·　'+p.model;
   for(const key of ['name','story','role','note'])$('#'+key).textContent=p[key];
-  $('#cue').textContent='标志动作 · '+p.action;
-  $('#gear').replaceChildren(...p.gear.split('　').map(text=>{
-    const span=document.createElement('span');span.textContent=text;return span;
-  }));
-  $('#colors').replaceChildren(...p.colors.split(' ').map(c=>{
-    const span=document.createElement('span');span.title=span.style.background='#'+c;return span;
-  }));
+  $('#name').classList.toggle('long',p.name.length>5);
+  $('#cue').textContent='姿态与步幅';
+  $('#gear').replaceChildren(...p.gear.split('　').map(x=>{const n=document.createElement('span');n.textContent=x;return n}));
+  $('#colors').replaceChildren(...p.colors.map(c=>{const n=document.createElement('span');n.title=n.style.background=c;return n}));
+  const extra=$('#study');
+  extra.hidden=!p.study;extra.open=false;
+  if(p.study){
+    extra.querySelector('summary').textContent=p.study.title+' · 静态附图';
+    const img=extra.querySelector('img');img.alt=p.study.title;img.src=p.study.image;
+  }
+  $('#save').href=p.image;$('#save').download=p.file;
   $('.paper').scrollTop=0;
 }
 function select(i,slot=0){
   if(slot===0){
-    if(i===second) second=first;
+    if(i===second)second=first;
     first=i;
   }else{
-    if(i===first) first=second;
+    if(i===first)first=second;
     second=i;
   }
-  if(!dual)second=first===10?12:first===12?10:first===0?3:0;
+  if(!dual){
+    const pair={xix:'boy',boy:'xix',elder:'shell',shell:'elder',axe:'fork',fork:'axe',young:'xix',mother:'young',grain:'lamp',lamp:'grain',lid:'pull',pull:'lid',monk:'novice',novice:'monk',front:'rear',rear:'front',cadet:'partner',partner:'cadet',older:'younger',younger:'older',recruit:'xix',lookout:'fork',flute1:'flute2',flute2:'flute3',flute3:'flute1',sister:'boy',cobbler:'boy'};
+    const j=people.findIndex(p=>p.id===pair[people[first].id]);second=j<0?0:j;
+  }
   entries.forEach((b,j)=>{
     b.setAttribute('aria-current',String(j===first));b.classList.toggle('other',dual&&j===second);
   });
   const current=entries[slot?second:first],a=list.getBoundingClientRect(),b=current.getBoundingClientRect();
-  if(b.bottom>a.bottom||b.top<a.top||b.left<a.left||b.right>a.right)
-    current.scrollIntoView({block:'nearest',inline:'nearest'});
-  if(progress===1&&!playing)play(true);
-  info(people[first]);
-  refresh();
+  if(!current.hidden){
+    if(b.bottom>a.bottom)list.scrollTop+=b.bottom-a.bottom+7;
+    if(b.top<a.top)list.scrollTop+=b.top-a.top-7;
+    if(b.left<a.left||b.right>a.right)list.scrollLeft+=b.left-a.left-7;
+  }
+  info(people[first]);refresh();
 }
-function step(dir){select((first+dir+people.length)%people.length)}
+function step(dir){
+  if(!visible.length)return;
+  const i=visible.indexOf(first);select(visible[i<0?0:(i+dir+visible.length)%visible.length]);
+}
 function refresh(){
   scenes[1].fig.hidden=!dual;
   for(let k=0;k<(dual?2:1);k++){
@@ -90,81 +121,66 @@ function refresh(){
     s.pick.hidden=!dual;s.pick.selectedIndex=i;
     s.fig.querySelector('.place').textContent=chapters[p.chapter];
     if(s.chapter!==p.chapter){landscape(s.fig.querySelector('.world'),p.chapter);s.chapter=p.chapter;}
-    const label=mode==='pose'?p.action:mode==='walk'?'行走':p.id==='shell'?'静立 · 无息':'静立 · 呼吸';
-    const caption=(p.id==='boy'&&mode!=='pose'?'生前 · ':'')+label;
-    s.caption=s.fig.querySelector('.caption');
-    s.caption.textContent=caption;
-    s.sprite.setAttribute('aria-label',p.name+' · '+caption);
+    const label=mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立';
+    s.fig.querySelector('.caption').textContent=(dual?'':p.name+'　·　')+label;
+    s.sprite.setAttribute('aria-label',p.name+' · '+label);
   }
   modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
-  progress=0;last=null;
-  draw();
+  last=null;draw(true);
 }
-function showingLesson(){
-  return mode==='pose'&&(people[first].id==='elder'||dual&&people[second].id==='elder');
-}
-function draw(){
+function draw(force=false){
+  const frame=Math.min(frames-1,Math.floor(position*frames));
+  if(!force&&painted===frame)return;
+  painted=frame;
   for(let k=0;k<(dual?2:1);k++){
-    const {ctx,caption}=scenes[k], {id,action}=people[k?second:first];
-    if(id==='xix'&&mode==='pose'){
-      const phase=progress<.42?'收紧绑带':progress<.76?'侧身迎战':'松肩垂剑';
-      if(caption.textContent!==phase)caption.textContent=phase;
-    }else if(id==='boy'&&mode==='pose'){
-      const phase=progress<.32?'披甲跪守':progress<.54?'报晓 · 凝霜':progress<.94?'十九合盔':'守夜已尽';
-      if(caption.textContent!==phase)caption.textContent=phase;
-    }else if(id==='elder'&&mode==='pose'){
-      const phase=progress<offerEnd?'递出剑柄':action;
-      if(caption.textContent!==phase)caption.textContent=phase;
+    const {ctx}=scenes[k],p=people[k?second:first],x=frame*128,y=mode==='walk'?128:0;
+    const size=closeup?42:128;
+    if(ctx.canvas.width!==size)ctx.canvas.width=ctx.canvas.height=size;
+    const [sx,sy]=closeup?p.crop:[0,0];
+    ctx.clearRect(0,0,size,size);
+    if(p.sheet.naturalWidth)ctx.drawImage(p.sheet,x+sx,y+sy,size,size,0,0,size,size);
+    if(!k){
+      const mini=$('#actual').getContext('2d');mini.clearRect(0,0,104,104);
+      if(p.sheet.naturalWidth)mini.drawImage(p.sheet,x+12,y+10,104,104,0,0,104,104);
     }
-    ctx.clearRect(0,0,128,128);
-    ctx.save();ctx.translate(id==='boy'&&mode==='pose'?48:64,22);
-    // In the comparison, the cast copies the drill but never the greeting.
-    paintActor(ctx,id,mode,id==='shell'&&showingLesson()?drillTime(progress):progress);
-    ctx.restore();
   }
-  track.value=Math.round(1000*progress);track.style.setProperty('--t',progress*100+'%');
+  $('#counter').textContent=number(frame+1)+' / '+frames;
+  seek.value=frame;seek.style.setProperty('--t',100*frame/(frames-1)+'%');
 }
-function play(next) {
-  if(next&&progress>=1)progress=0;
+function play(next){
   playing=next;last=null;
-  toggle.title=playing?'暂停':'播放';
-  toggle.setAttribute('aria-label',toggle.title);
-  toggle.firstChild.firstChild.setAttribute('href',playing?'#pause':'#play');
+  toggle.title=playing?'暂停':'播放';toggle.setAttribute('aria-label',toggle.title);
+  toggle.querySelector('use').setAttribute('href',playing?'#pause':'#play');
 }
 function tick(now){
-  if(playing&&(last===null||now-last>=40)){
-    const vigil=mode==='pose'&&(people[first].id==='boy'||dual&&people[second].id==='boy');
-    const breathing=dual?3600:({elder:4400,farmer:2800,pope:4200,debtor:3000})[people[first].id]||3600;
-    const soloWatch=!dual&&people[first].id==='xix';
-    const actionMs=vigil?5100:showingLesson()?lessonMs:soloWatch?watchPoseMs:poseMs;
-    const duration=mode==='walk'?920:mode==='pose'?actionMs:breathing;
-    progress+=last===null?0:Math.min(120,now-last)/duration;
-    last=now;
-    if(progress>=1){
-      if(vigil){progress=1;play(false);}else progress%=1;
-    }
-    draw();
+  if(playing){
+    const duration=people[first][mode];
+    position=(position+(last===null?0:Math.min(120,now-last)/duration))%1;
+    last=now;draw();
   }
   requestAnimationFrame(tick);
 }
 compare.onclick=()=>{
   dual=!dual;document.body.classList.toggle('dual',dual);
   compare.setAttribute('aria-pressed',String(dual));
-  compare.lastChild.textContent=dual?'退出对照':'双人对照';
-  select(first);
+  compare.lastChild.textContent=dual?'退出对照':'双人对照';select(first);
+};
+$('#closeup').onclick=e=>{
+  closeup=document.body.classList.toggle('closeup');
+  e.currentTarget.setAttribute('aria-pressed',String(closeup));
+  draw(true);
 };
 $('#gray').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(document.body.classList.toggle('gray')));
-modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;play(true);refresh();});
+modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;position=0;play(true);refresh()});
 toggle.onclick=()=>play(!playing);
-$('#again').onclick=()=>{progress=0;play(true);draw();};
-track.oninput=()=>{play(false);progress=track.value/1000;draw();};
+$('#again').onclick=()=>{position=0;play(true);draw()};
+seek.oninput=()=>{play(false);position=Number(seek.value)/frames;draw()};
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select')||e.repeat)return;
-  if(e.code==='Space'){e.preventDefault();play(!playing);}
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,#search')||e.repeat)return;
+  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play(!playing)}
   else if(e.key==='Escape'&&dual)compare.click();
   else if(!e.target.matches('input')&&['ArrowRight','ArrowLeft'].includes(e.key)){
     e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
   }
 });
-select(0);
-requestAnimationFrame(tick);
+filter();play(true);requestAnimationFrame(tick);

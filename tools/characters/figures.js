@@ -46,7 +46,7 @@ function paintActor(ctx,id,mode,progress) {
   const raiseSword=onGuard?beat(.49,.59,.75,.93):0;
   const shift=onGuard?beat(.37,.43,.44,.5):0;
   
-  const cloth=({xix:watchCloak,boy:blue,pope:bone,priest:plum,clerk:flax,farmer:moss,
+  const cloth=({xix:watchCloak,boy:blue,pope:bone,priest:bone,clerk:bone,farmer:flax,
     debtor:soot,hoe:blue,fork:flax,lid:wine,elder:moss,chain:blue,shell:bone})[id];
   const metal=hollow||boy||hero?ice:steel;
   const [leftFoot,rightFoot,low,lean,hx,hy,span,tilt,stepSize,kneeHeight,air]=poses[id];
@@ -65,7 +65,7 @@ function paintActor(ctx,id,mode,progress) {
   const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+3*brace+(id==='lid'?move*2:0));
   const G=gold, A=metal, C=cloth, D=boots, F=flesh;
   const blink=onGuard?time>.28&&time<.31:
-    !hollow&&((!walk&&time>.79&&time<.835)||bow>.45||(vigil&&time>.33));
+    !hollow&&((!walk&&time>.74&&time<.8)||bow>.45);
   function sun(x,y,r=3) {
     O(G[0],x,y,r,r);O(G[3],x,y,r-1,r-1);
     L(G[4],x-r-1,y,x+r+1,y);L(G[4],x,y-r-1,x,y+r+1);
@@ -248,7 +248,7 @@ function paintActor(ctx,id,mode,progress) {
       T(A[4],-9,34,-8,36,-5,38,-2-turn,38);B(A[3],-1-turn,39,6);
       T(ink,-10,38,-5,41,5-turn,41,10,37-turn);
       B(A[3],-9,41,3);B(A[2],6,41,3);
-      watchBadge(2-turn,35,3);
+
     } else if(knight) {
       P(A[1],-15,26,14,26,10,40,3,44,-11,41);
       P(A[2],-14,29,0,26,13,29,11,34,3,41,-9,39);
@@ -262,10 +262,7 @@ function paintActor(ctx,id,mode,progress) {
         T(A[3],-10-i,y+1,1,y+4,10+i,y+1);
         B(A[4],-9,y+1,3);B(G[3],9,y+1);
       }
-      if(hollow) {
-        P(bone[4],-8,30,-3,33,-5,34,-1,38,-7,36);
-        T(ink,-8,29,-4,33,-6,34,-2,37,-3,39);B(bone[5],-6,32,2);
-      } else sun(3,34,3);
+      if(!hollow)sun(3,34,3);
     } else {
       P(C[2],-14,26,-4,22,13,26,9,43,12,47,-11,47,-9,40);
       P(C[3],-13,27,-3,24,4,28,0,38,-8,43,-10,34);
@@ -325,7 +322,7 @@ function paintActor(ctx,id,mode,progress) {
   // The cast has the very same hollow as the old man's right pauldron.
   function shoulderDent(m) {
     P(ink,-6,25,1,23,4,26,0,30,-3,28);
-    T(m[4],-6,26,-2,30,1,30,4,27);T(m[1],-4,26,-1,28,2,26);
+    T(m[4],-6,26,-2,30,1,30,4,27);T(m[1],-4,26,-1,28,2,26);T(ink,1,26,4,25,6,23);L(ink,4,25,7,26);
     B(m[5],0,29,2);
   }
   function shoulder(sign,damaged) {
@@ -344,7 +341,7 @@ function paintActor(ctx,id,mode,progress) {
   }
   function elderShawl(raised) {
     // Screen left. Paint the entire dent, then drape the wool over it.
-    const rise=round(10*raised),edge=31-rise;
+    const rise=round(10*raised),edge=30-rise;
     at(-span,1-round(raised),()=>{
       P(ink,-9,30,-7,25,-3,21,4,21,7,27,7,32,0,34,-8,33);
       P(steel[1],-8,30,-6,25,-3,22,3,22,6,27,6,31,0,33,-7,32);
@@ -464,7 +461,7 @@ function paintActor(ctx,id,mode,progress) {
     L(A[5],2,2,3,9);B(A[5],-9,14,2);
     B('#100f17',-6,14,16,6);
     if(boy){
-      if(vigil){
+      if(vigil&&closing>0){
         ctx.save();
         ctx.beginPath();ctx.rect(-14,Math.floor(visorPoint(0,5,11)[1]),29,26);ctx.clip();
       }
@@ -480,7 +477,7 @@ function paintActor(ctx,id,mode,progress) {
       B(F[5],1,16,2,2);B(F[1],1,18,3);B(F[0],0,20,4);B(F[4],1,21,2);
       P(flax[2],-7,17,-8,11,4,9,9,11,9,15,6,12,1,14,2,11,-4,14,-4,12);
       T(flax[4],-6,14,-4,11,2,10);
-      if(vigil){
+      if(vigil&&closing>0){
         ctx.restore();
         movingVisor();
       }else{
@@ -497,13 +494,10 @@ function paintActor(ctx,id,mode,progress) {
       T(A[4],-6,16,4,15,9,15);B(A[5],4,16,1,5);
       for(let i=-4;i<10;i+=3) B(ink,i,17,1,3);
       if(hollow){
-        // A lifeless, deep slit and fractured plaster under the cheek plate.
+        // A lifeless, deep slit with no visible face.
         P(ink,-9,11,0,9,10,11,9,15,1,17,-8,15);
         T(A[4],-9,11,1,9,10,11);T(A[2],-7,15,1,17,8,15);
-        T(ink,7,4,5,6,8,8,7,9,9,11);B(bone[4],6,6,2);
-        P(bone[3],-8,16,-4,18,-5,20,-1,23,-6,22);
-        T(bone[5],-8,16,-5,18,-6,20,-3,22);
-        T(ink,-3,17,-4,19,0,22,-1,24);B(bone[5],-6,18,2);
+
       }
     }
     B(ink,-11,13,5,5);B(A[3],-10,14,3,3);B(G[4],-9,15);
@@ -580,7 +574,7 @@ function paintActor(ctx,id,mode,progress) {
       for(const s of [-1,1]){
         B(bone[2],s*9-1,12,3,8);B(bone[4],s*9-1,12,1,6);
         const x=s*5;
-        B(shade,x-2,14,5,3);B(bone[3],x-2,14,5);
+        B(shade,x-2,14,5,3);B(s>0?bone[5]:ink,x-2,13,5,2);
         eye(x-1,15,3);B(light,x-2,17,4);B(shadow,x-1,18,3);
       }
       B(light,-1,15,2,4);B(glint,0,17,2);B(shade,-1,19,5);
@@ -782,14 +776,15 @@ function paintActor(ctx,id,mode,progress) {
       });
     }
     if(id==='pope'||id==='priest'){
-      const trim=id==='pope'?wine:plum;
+      const trim=id==='pope'?wine:flax;
       P(ink,sx-7,sy+3,sx-5,sy-5,sx+3,sy-6,sx+8,sy+3,sx+2,sy+7);
       P(trim[2],sx-6,sy+3,sx-4,sy-4,sx+3,sy-5,sx+7,sy+3,sx+2,sy+6);
       T(trim[4],sx-5,sy,sx-3,sy-3,sx+2,sy-4);
       T(G[3],sx-5,sy+3,sx+2,sy+5,sx+6,sy+3);
       B(G[4],sx-3,sy+3,3);
     }
-    if(knight&&id!=='chain') shoulder(sign,paired&&sign<0);
+    if(hero)watchShoulder(sign*span,28+tilt);
+    else if(knight&&id!=='chain') shoulder(sign,paired&&sign<0);
     if(hand) fist(x,y,knight?A:plated?D:F);
   }
   function fist(x,y,m){
@@ -844,6 +839,22 @@ function paintActor(ctx,id,mode,progress) {
       });
     }
   }
+  function sheathed(){
+    // Near hand crosses to the hilt at the wearer's left hip. The scabbard
+    // follows that anchor, rather than the swing of the legs.
+    const u=hero?7:9,v=41+round(swing),tip=u+17+round(2*swing);
+    L(ink,u,v,tip,69,6);L(boots[1],u,v,tip,69,4);L(boots[3],u+1,v,tip+1,68);
+    L(A[3],tip-2,70,tip+2,68,3);
+    arm(1,15,45-stride*.65,false);
+    fist(15,45-stride*.65,hero?boots:A);
+    L(ink,u-6,v-9,u+3,v+5,5);L(boots[3],u-6,v-9,u+3,v+5,3);
+    L(A[4],u-7,v-9,u-4,v-11,2);
+    L(ink,u-4,v+9,u+9,v+1,4);L(A[3],u-4,v+9,u+9,v+1,2);
+    armPlate(-span,27,-9,41,false);
+    if(hero)watchShoulder(-span,28);else shoulder(-1,true);
+    armPlate(-9,41,u-2,v-2,true);fist(u-1,v-1,A);
+    if(hero){L(flax[2],14,39,10,46,2);T(flax[4],15,39,12,44,11,51)}
+  }
   function watchArms(){
     // The sword follows the fist. Rotate two fixed lengths about the shoulder
     // and elbow so the tip accelerates last, without extending the forearm.
@@ -897,6 +908,7 @@ function paintActor(ctx,id,mode,progress) {
     L(D[4],handX-3,handY-2,handX-1,handY);
   }
   function armed() {
+    if(!special&&(hollow||hero))return sheathed();
     if(hero)return watchArms();
     if(boy){
       // Both gauntlets share the hilt. Raise the point just clear of the
@@ -906,8 +918,8 @@ function paintActor(ctx,id,mode,progress) {
       // Two seals on the register held in the breast strap.
       at(10,38,()=>{
         B(ink,-4,-4,10,14);B(D[2],-3,-3,8,12);B(flax[4],-2,-3,6,11);
-        B(flax[1],-1,-1,4);B(flax[2],-1,1,3);
-        B(wine[3],0,3,2,2);B(wine[3],0,6,2,2);
+        B(ash[2],-2,-3,7,11);B(ash[4],-1,-1,4);B(ash[1],-1,1,3);
+        B(ash[1],0,3,4);B(ash[3],0,6,3);
         B(D[3],-4,-3,2,12);B(G[4],-4,-1,2);B(G[4],-4,5,2);
         B(D[1],-4,-4,10,2);
       });
@@ -1261,6 +1273,11 @@ function paintActor(ctx,id,mode,progress) {
   }
   // Layering is deliberate: legs stay planted while the torso breathes.
   at(lunge,body,()=>{
+    if(elder&&!special){
+      L(ink,19,5,17,60,10);L(homespun[1],19,5,17,60,8);
+      L(homespun[3],17,5,15,60,4);B(boots[3],14,10,10,3);B(flax[3],14,11,10);
+      B(boots[3],13,55,10,3);B(flax[2],13,56,10);
+    }
     if(hero)watchCape(round(swing*2+breath));
     else if(knight&&!paired||id==='pope'||id==='lid') cape(id==='pope'?wine:C,round(swing*2+breath));
     if(vigil){O(ink,0,64,17,2);B(A[1],-15,58,29,6);}
@@ -1286,8 +1303,10 @@ function paintActor(ctx,id,mode,progress) {
       T(C[3],-19,33,-14,25,2,23,16,27);
     }
     if(!elder&&id!=='pope'&&id!=='clerk')scarf(hollow?A:C);
+    if(hero)watchBadge(-5,32,3);
     if(id==='chain')armed();
-    if(!knight)civilian();
+    if(id==='clerk'||id==='priest'){ctx.save();ctx.scale(-1,1);civilian();ctx.restore()}
+    else if(!knight)civilian();
     const glance=round(hx+2*bow-2*brace+(id==='farmer'?move*2:0));
     const nod=round(hy+3*bow+brace+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
     at(glance,nod,()=>{

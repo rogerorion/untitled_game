@@ -32,12 +32,12 @@ h1{font:700 31px var(--serif);letter-spacing:6px}
 .diamond{width:6px;height:6px;display:inline-block;background:var(--gold);transform:rotate(45deg);flex:none}
 .actions{gap:10px}
 #compare{color:var(--gold);border-color:#be975c91}
-main{display:grid;grid-template-columns:clamp(210px,17.5vw,284px) minmax(0,1fr);height:clamp(625px,calc(100dvh - clamp(78px,10.5vh,116px) - 60px),954px);gap:var(--gap)}
+main{display:grid;grid-template-columns:clamp(236px,19vw,300px) minmax(0,1fr);height:clamp(625px,calc(100dvh - clamp(78px,10.5vh,116px) - 60px),954px);gap:var(--gap)}
 nav,.paper,.stage{border:1px solid var(--line);background:linear-gradient(118deg,#20211f,#131619);position:relative;box-shadow:0 12px 38px #0004;min-height:0}
 nav{display:flex;flex-direction:column;min-width:0}
 .navtop{justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:700 17px var(--serif);letter-spacing:3px}
 .navtop b{color:var(--gold);font:italic 16px Georgia;letter-spacing:1px}
-#roster{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:.8fr repeat(3,1fr) .8fr repeat(7,1fr) .8fr repeat(3,1fr);overflow:auto;scrollbar-width:thin;scrollbar-color:#77604455 transparent;padding:0 7px 8px}
+#roster{flex:1;min-height:0;display:block;overflow:auto;scrollbar-width:thin;scrollbar-color:#77604455 transparent;padding:0 7px 8px}
 #roster .chapter,#roster .entry{height:auto;min-height:0}
 .chapter{gap:9px;color:#c1a56f;letter-spacing:1px;font:13px var(--sans);padding:0 10px;height:clamp(31px,4.35vh,50px)}
 .chapter:after,.label:after{background:linear-gradient(90deg,var(--line),transparent)}
@@ -94,7 +94,7 @@ h2{font:700 clamp(27px,2.42vw,43px)/1.3 var(--serif);letter-spacing:.07em}
 footer{color:#9e9b8f;font-size:12px;height:58px;gap:8px;letter-spacing:1px}
 footer span:last-child{margin-left:auto}
 kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:1px 6px;color:#dbbd86}
-.gray canvas{filter:grayscale(1)}
+.gray canvas,.gray #study img{filter:grayscale(1)}
 .dual #viewer{grid-template-columns:minmax(0,1fr)}
 .dual .paper,.dual .arrow,.dual .place,.dual .frame{display:none}
 .dual .scene+.scene{border-left:1px solid #b58b51}
@@ -130,6 +130,51 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
   .pick{min-width:0;max-width:96%;padding:6px;font-size:13px}.dual .caption{letter-spacing:0;font-size:12px}
   .dual .stage{height:clamp(330px,87vw,480px)}
 }
+#roster .entry{min-height:53px;padding:3px 9px 4px 4px}
+#roster .chapter{min-height:34px;padding-block:8px}
+.entry canvas{width:44px;flex:none;background:#12141485}
+.entry span{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.find{display:flex;flex-flow:column;gap:9px;padding:12px}
+#search{width:100%;font:14px var(--sans);padding:9px 11px;background:#101212;color:var(--ivory);border:1px solid var(--line);min-width:0}
+#search::placeholder{color:#a49f92}
+.tabs{display:flex;gap:3px}.tabs button{font-size:13px;padding:5px 1px;flex:1;white-space:nowrap}
+#empty{color:var(--muted);text-align:center;padding:14px}
+.sprite{transform:translate(-50%,-82.03125%)}
+.paper{display:flex;flex-direction:column}
+.paper>*{flex:none}
+.titleline h2{font-size:clamp(24px,2.2vw,38px)}
+.titleline:has(h2.long) .seal{display:none}
+h2.long{font-size:clamp(22px,1.8vw,32px)}
+#colors{height:15px}
+#story{line-height:1.8}
+.paper .label{margin-top:22px}
+#inspect{margin-top:auto;padding-top:21px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#inspect canvas{width:104px;height:104px;border:1px solid var(--line);background:#111314;box-sizing:content-box}
+#inspect a{display:block;margin-top:6px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+#inspect div{font-size:13px;color:var(--muted)}
+#counter{font:13px Georgia;color:var(--gold);min-width:40px;white-space:nowrap}
+.controls{flex-wrap:wrap}
+#track{bottom:calc(100% - 6px)}
+.controls{position:relative}
+.pick{max-width:86%}
+@media(max-width:940px){
+  .find{flex-flow:row;padding:7px 9px}#search{flex:1}
+  .tabs{flex:1.2}.tabs button{padding:4px}
+  #roster{min-height:66px;overflow-y:hidden;align-items:center}
+  #roster .entry{width:auto}#roster .chapter{display:none}
+}
+@media(max-width:710px){
+  .tabs button{font-size:12px}.find{gap:5px}
+  #counter{display:none}.transport{gap:0}
+  .controls{gap:0;flex-wrap:nowrap}.controls button{padding-inline:5px}
+  .dual .caption{font-size:12px}.entry canvas{width:38px}
+}
+details{margin:12px 0;color:var(--gold);font-size:14px}
+summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:auto;image-rendering:pixelated;background:#121417}
+.closeup .sprite{width:var(--portrait);height:var(--portrait);top:50%;transform:translate(-50%,-50%);box-sizing:content-box;border:1px solid #ceb27899;background:radial-gradient(ellipse,#454242,#242426);box-shadow:0 0 0 5px #181a1b99,0 14px 40px #0007}
+.closeup .shadow{display:none}
+.closeup .world{opacity:.35}
+@media(max-width:480px){.actions svg{display:none}.actions{gap:3px}.actions button{padding:6px}}
 </style>
 </head>
 <body>
@@ -143,29 +188,27 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
 <symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
 <symbol id="stand" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M8 21v-9l-2 5m12 0-2-5v9m-8-9q4-5 8 0M12 17v4"/></symbol>
 <symbol id="step" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M3 13l4-5 5-1 3 6 5 1m-8-7-2 8-5 6m6-8 5 4 1 5"/></symbol>
-<symbol id="sword" viewBox="0 0 24 24"><path d="M4 20 9 15M4 11l9 9M8 12 18 2h4v4L12 16Z"/></symbol>
 </defs>
 </svg>
 <div class="wrap">
 <header>
   <div class="brand"><svg class="seal" aria-hidden="true"><use href="#sun"/></svg><h1>无题</h1><span class="subtitle">人物图鉴</span></div>
   <div class="ruler"><i class="diamond"></i>第七个荒年<i class="diamond"></i></div>
-  <div class="actions"><button id="gray" aria-pressed="false"><svg><use href="#mono"/></svg>灰度</button>
+  <div class="actions"><button id="closeup" aria-pressed="false" title="切换头像与全身">头像</button><button id="gray" aria-pressed="false"><svg><use href="#mono"/></svg>灰度</button>
   <button id="compare" aria-pressed="false"><svg><use href="#duo"/></svg><span>双人对照</span></button></div>
 </header>
 <main>
-<nav aria-label="按章节选择角色"><div class="navtop">出场名录<b>13</b></div><div id="roster"></div></nav>
+<nav aria-label="按章节选择角色"><div class="navtop">出场名录<b id="total"></b></div><div class="find"><input type="search" id="search" aria-label="查找角色或物件" placeholder="搜索姓名、身份、物件"><div class="tabs" aria-label="筛选章节"><button>全部</button><button>序章</button><button>第一章</button><button>第二章</button></div></div><div id="roster"></div><div id="empty" hidden>未找到角色</div></nav>
 <div id="viewer">
 <section class="stage" aria-label="动作预览">
   <div id="scenes"></div>
   <div class="controls">
-    <input id="track" type="range" min="0" max="1000" value="0" aria-label="动作进度">
+    <input id="track" type="range" min="0" max="11" step="1" value="0" aria-label="动作进度">
     <div class="modes" role="group" aria-label="动作">
       <button data-mode="idle" aria-pressed="true"><svg><use href="#stand"/></svg>静立</button>
       <button data-mode="walk" aria-pressed="false"><svg><use href="#step"/></svg>行走</button>
-      <button data-mode="pose" aria-pressed="false"><svg><use href="#sword"/></svg>标志动作</button>
     </div>
-    <div class="transport"><button id="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button><button id="again" aria-label="重播" title="重播"><svg><use href="#replay"/></svg></button></div>
+    <span id="counter"></span><div class="transport"><button id="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button><button id="again" aria-label="重播" title="重播"><svg><use href="#replay"/></svg></button></div>
   </div>
 </section>
 <article class="paper">
@@ -176,6 +219,8 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
   <h3 class="label"><i class="diamond"></i>随身装束</h3><div id="gear"></div>
   <div id="colors" aria-label="角色色板"></div>
   <h3 class="label"><i class="diamond"></i><span id="cue"></span></h3><p id="note"></p>
+  <details id="study" hidden><summary></summary><img alt=""></details>
+  <div id="inspect"><canvas id="actual" width="104" height="104" aria-label="原始像素预览"></canvas><div>原寸预览 · 1×<br>128 × 128 像素<a id="save" download>下载透明帧表 ↓</a></div></div>
 </article>
 </div>
 </main>
@@ -183,11 +228,13 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
 </div>
 <script>
 'use strict';
+(()=>{
 const people=/* DATA */;
 /* PIXELS */
-/* FIGURES */
+
 /* LANDSCAPE */
 /* VIEWER */
+})();
 </script>
 </body>
 </html>

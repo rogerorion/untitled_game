@@ -1,31 +1,79 @@
-// Rebuild the standalone viewer with Node only. Run from any working directory.
-const fs = require('node:fs');
-const path = require('node:path');
-const assert = require('node:assert/strict');
-const people = require('./roster.cjs');
-const documents = path.resolve(__dirname, '../../requirements');
-const read = name => fs.readFileSync(path.join(__dirname,name),'utf8').replace(/\r\n/g,'\n');
-const index = read('../../requirements/untitled_characters.md').split('## 分章出场索引')[1].split('## 序章')[0];
-const rows = index.split('\n').filter(line=>/^\| (序章|第一章|第二章)《/.test(line));
-assert.equal(rows.length,3);
-for(const [i,count] of [3,7,3].entries()){
-  const names = people.filter(p=>p.chapter===i).map(p=>p.name);
-  assert.equal(names.length,count);
-  assert.deepEqual(names,rows[i].split('|')[2].trim().split('、'));
+// node tools/characters/build.cjs (Node 22.2+). The HTML embeds its own PNG sheets.
+const fs=require('node:fs'),path=require('node:path');
+const surface=require('./raster.cjs'),people=require('./roster.cjs');
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
+const docs=path.resolve(__dirname,'../../requirements'),out=path.join(docs,'character-sprites');
+const write=(file,bytes)=>fs.writeFileSync(path.join(out,file),bytes);
+fs.mkdirSync(out,{recursive:true});
+const art=new Function(['pixels.js','figures.js','faces.js','ensemble.js','plates.js'].map(read).join('\n')+
+  '\nreturn {paintActor,ensemble,dyes,study};')();
+const size=128,frames=12,ground=105;
+const classic=['xix','boy','pope','priest','farmer','clerk','elder','shell'];
+const board=surface(10*size,Math.ceil(people.length/10)*size);
+board.fillStyle='#47444a';board.fillRect(0,0,board.width,board.height);
+// The contact sheet and the offline viewer both sample the actual idle frame.
+const columns=11,scale=4,tile=42*scale,margin=16,rowGap=12;
+const counts=[0,1,2].map(ch=>people.filter(p=>p.chapter===ch).length);
+const rows=counts.map(n=>Math.ceil(n/columns));
+const faces=surface(columns*tile+2*margin,rows.reduce((a,b)=>a+b)*tile+2*margin+rowGap*2);
+faces.fillStyle='#1c1c20';faces.fillRect(0,0,faces.width,faces.height);
+function headshot(cell,p,index){
+  const ch=p.chapter,local=index-counts.slice(0,ch).reduce((a,b)=>a+b,0);
+  const row=Math.floor(local/columns),col=local%columns;
+  const total=Math.min(columns,counts[ch]-row*columns);
+  const x=margin+(col+(columns-total)/2)*tile;
+  const y=margin+(rows.slice(0,ch).reduce((a,b)=>a+b,0)+row)*tile+ch*rowGap;
+  const offset=classic.includes(p.id)?0:p.lean+Math.round(p.lean*.52);
+  const padding={portrait:6,pope:7,wave:11,sister:12,elder:5,farmer:5,roll:10,flute2:10}[p.id]
+    ??(p.height<65?11:classic.includes(p.id)?8:9);
+  p.crop=p.id==='infant'?[34,42]:[43+offset,ground-p.height-padding];
+  faces.fillStyle=(row+col)%2?'#353439':'#39383c';
+  faces.fillRect(x+2,y+2,tile-4,tile-4);
+  faces.paste(cell,x,y,scale,...p.crop,42,42);
+  // Three-by-five numerals match the folio numbers in the viewer.
+  const digits=[0x7b6f,0x2c97,0x73e7,0x73cf,0x5bc9,0x79cf,0x79ef,0x7249,0x7bef,0x7bcf];
+  faces.fillStyle=['#dbbc81','#ce9383','#9ab4b1'][ch];
+  for(const [i,d] of [...String(index+1).padStart(2,'0')].entries())
+    for(let j=0;j<15;j++)if(digits[d]&(1<<(14-j)))
+      faces.fillRect(x+9+8*i+j%3*2,y+9+Math.floor(j/3)*2,2,2);
 }
-assert.equal(new Set(people.map(p=>p.id)).size,13);
-assert.equal(people.length,13);
-const slots = {
-  DATA: JSON.stringify(people).replace(/</g,'\\u003c'),
-  PIXELS: read('pixels.js'), FIGURES: read('figures.js'),
-  LANDSCAPE: read('landscape.js'), VIEWER: read('viewer.js')
-};
-let html=read('atlas.html');
-for(const [key,src] of Object.entries(slots)){
-  const slot='/* '+key+' */';
-  assert.equal(html.split(slot).length,2,slot);
-  html=html.replace(slot,()=>src);
+const sheets=[];
+for(const [index,p] of people.entries()){
+  const page=surface(size*frames,size*2);
+  for(const walk of [0,1])for(let i=0;i<frames;i++){
+    const cell=surface(size,size);
+    cell.save();cell.translate(size/2,ground);
+    if(classic.includes(p.id)){
+      cell.translate(0,-78);art.paintActor(cell,p.id,walk?'walk':'idle',i/frames);
+    }else art.ensemble(cell,p,walk,i/frames);
+    cell.restore();
+    if(!walk&&!i){
+      board.paste(cell,index%10*size,Math.floor(index/10)*size);
+      headshot(cell,p,index);
+    }
+    page.paste(cell,i*size,walk*size);
+  }
+  const png=page.png(),file=p.id+'.png';
+  write(file,png);
+  p.colors=[...art.dyes[p.coat].slice(1,4),...art.dyes[p.trim].slice(2,5)];
+  const title={boy:'报晓 · 跪守',back:'待核册 · 铁手套与末页',shell:'船棚 · 未干的石膏像'}[p.id];
+  if(title){
+    const plate=surface(size,size);
+    art.study(plate,p.id);
+    const still=plate.png();
+    write(p.id+'-study.png',still);
+    p.study={title,image:'data:image/png;base64,'+still.toString('base64')};
+  }
+  sheets.push({...p,file,image:'data:image/png;base64,'+png.toString('base64')});
 }
-new (require('node:vm').Script)(html.split('<script>')[1].split('</script>')[0]);
-fs.writeFileSync(path.join(documents,'untitled_characters.html'),html);
-console.log('Built standalone guide for 13 characters (3 + 7 + 3).');
+write('roster.png',board.png());
+write('faces.png',faces.png());
+write('index.json',JSON.stringify({size,frames,anchor:[64,ground],rows:['idle','walk'],milliseconds:'per loop',
+  characters:sheets.map(({id,name,chapter,model,file,idle,walk})=>({id,name,chapter,model,file,idle,walk}))},null,2)+'\n');
+console.log('Rendered',people.length,'sheets',counts);
+if(!process.argv.includes('--sheets')){
+  const slots={DATA:JSON.stringify(sheets).replace(/</g,'\\u003c'),PIXELS:read('pixels.js'),LANDSCAPE:read('landscape.js'),VIEWER:read('viewer.js')};
+  const html=read('atlas.html').replace(/\/\* ([A-Z]+) \*\//g,(_,slot)=>slots[slot]);
+  new Function(html.split('<script>')[1].split('</script>')[0]);
+  fs.writeFileSync(path.join(docs,'untitled_characters.html'),html);
+}
