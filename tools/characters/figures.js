@@ -24,7 +24,7 @@ const offerEnd=.26, drillStart=greetingMs/lessonMs;
 const drillTime=t=>Math.max(0,(t*lessonMs-greetingMs)/poseMs);
 const watchPoseMs=4400;
 // Front-view performance rig. Coordinates are in pixels, the ground is y=78.
-function paintActor(ctx,id,mode,progress) {
+function paintActor(ctx,id,mode,progress,acting={}) {
   const shore=id==='shore', wounded=id==='wounded', towpath=id==='towpath';
   if(shore)id='elder';
   if(wounded||towpath)id='xix';
@@ -54,7 +54,7 @@ function paintActor(ctx,id,mode,progress) {
   const metal=hollow||boy||hero?ice:steel;
   const [leftFoot,rightFoot,low,lean,hx,hy,span,tilt,stepSize,kneeHeight,air]=poses[id];
   const swing=walk?sin(tau*time):0, stride=round((wounded?2:shore?1:stepSize)*swing);
-  const kneel=vigil?1:0;
+  const kneel=vigil?1:(acting.kneel||0);
   const breath=hollow?0:(vigil?1-cue(.14,.36):1)*sin(tau*time);
   const lift=walk?round(-(hero?1.7:kneeHeight*.55)*Math.abs(swing)):round(-breath*air);
   const bow=!special?0:elder?beat(.13,.24,.36,.47):
@@ -64,10 +64,10 @@ function paintActor(ctx,id,mode,progress) {
   const cut=paired&&special?(hollow?beat(.18,.3,.6,.83):beat(.34,.46,.6,.83)):0;
   const thrust=special&&id==='fork'?beat(.09,.2,.23,.38)+beat(.48,.59,.62,.86):0;
   const sweep=special&&id==='chain'?beat(.36,.54,.7,.91):0;
-  const lunge=hero?round(shift-4*brace+swing):round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hollow?0:swing));
+  const lunge=(acting.lean||0)+(hero?round(shift-4*brace+swing):round(lean*(1-ready)+4*cut-4*thrust-3*sweep-2*offer+(hollow?0:swing)));
   const body=low+lift+13*kneel+round(bow+2*cut+2*thrust+2*sweep+3*brace+(id==='lid'?move*2:0));
   const G=gold, A=metal, C=cloth, D=boots, F=flesh;
-  const blink=onGuard?time>.28&&time<.31:
+  const blink=vigil?false:onGuard?time>.28&&time<.31:
     !hollow&&((!walk&&time>.74&&time<.8)||bow>.45);
   function sun(x,y,r=3) {
     O(G[0],x,y,r,r);O(G[3],x,y,r-1,r-1);
@@ -154,6 +154,13 @@ function paintActor(ctx,id,mode,progress) {
     });
   }
   function leg(side) {
+    if(kneel && !vigil) {
+      const x=side*10,y=round(59+14*kneel);
+      L(ink,lunge+side*6,body+46,x,y,12); L(A[1],lunge+side*6,body+46,x,y,10);
+      L(ink,x,y,x+side*3,76,10);L(A[2],x,y,x+side*3,76,7);
+      O(ink,x,y,8,5);O(A[2],x,y,7,4);T(A[4],x-5,y,x-2,y-3,x+4,y-2);B(A[5],x-4,y-2,3);
+      return;
+    }
     if(hero)return watchLeg(side);
     const hip=side*(plated?8:6);
     const stance=side<0?-leftFoot:rightFoot;
@@ -437,7 +444,7 @@ function paintActor(ctx,id,mode,progress) {
     B(ink,-11,13,5,6);B(A[2],-10,13,3,5);B(A[3],-10,13,3,2);B(A[4],-9,15);
   }
   // Rotate the plate and the fingertips around the same pair of ear rivets.
-  const closing=vigil?cue(.7,.82):0;
+  const closing=acting.closed?1:vigil?cue(.7,.82):0;
   const pitch=(1-closing)*1.31;
   function visorPoint(x,down,depth) {
     const c=Math.cos(pitch), s=sin(pitch);
@@ -934,6 +941,14 @@ function paintActor(ctx,id,mode,progress) {
     L(D[4],handX-3,handY-2,handX-1,handY);
   }
   function armed() {
+    if(acting.hands) {
+      for(const [i,[x,y]] of acting.hands.entries()){
+        const q=i?1:-1;
+        arm(q,x,y,false);if(hero)watchShoulder(q*span,27);
+        fist(x,y,hero?boots:A);
+      }
+      return;
+    }
     if(!special&&(hollow||hero))return sheathed();
     if(hero)return watchArms();
     if(vigil){
@@ -1166,6 +1181,15 @@ function paintActor(ctx,id,mode,progress) {
   function visorGlove(wx,wy,angle,curl) {
     const c=Math.cos(angle), s=sin(angle);
     const q=(a,b)=>[wx-a*c+b*s,wy-a*s-b*c];
+    if(acting.probe){
+      O(ink,round(wx-2*c),round(wy-2*s),4,4);
+      O(F[2],round(wx-2*c),round(wy-2*s),3,3);
+      for(const d of [-2,0]){
+        L(ink,...q(3,d),...q(9,d+1),3);
+        L(F[4],...q(3,d),...q(9,d+1),1);
+      }
+      return;
+    }
     // The curled thumb and the fingertip separate as the grip opens.
     const thumb=4+2*curl;
     P(ink,...q(-1,3),...q(3,4),...q(7,3),...q(9,1),...q(9,-1.5),
@@ -1312,11 +1336,22 @@ function paintActor(ctx,id,mode,progress) {
     ctx.globalAlpha=cue(.36,.44);
     vigilTorso(sx,sy);
     vigilLegs();
-    bracedHand(sx,sy);
+    if(acting.second){
+      // On the second check the far hand searches the neck, the near one rests.
+      const x=headX+1,y=headY+27;
+      armPlate(sx+6,sy+4,24,34,false);armPlate(24,34,x+7,y+3,true);
+      L(F[2],x+8,y+2,x,y,4);L(F[4],x+7,y,x-1,y-2);L(F[4],x+7,y+2,x-1,y);
+    }else if(acting.support){
+      // His left hand remains under the jaw while the right follows the hinge.
+      const x=headX-2,y=headY+25;
+      armPlate(sx+8,sy+5,24,36,false);armPlate(24,36,x+5,y+4,true);
+      L(ink,x+7,y+3,x-2,y,6);L(F[2],x+7,y+3,x-2,y,4);
+      T(F[4],x-4,y-2,x-1,y,x+4,y+1,x+6,y-1);
+    }else bracedHand(sx,sy);
     at(sx+4,sy-28,()=>{ctx.scale(-1,1);scarf(watchCloak);});
     at(sx-1-lean,sy-29+1.5*bow,()=>vigilHead(bow));
-    const [gx,gy]=visorPoint(4,4.5,9);
-    visorArm(sx,sy,headX+gx,headY+gy,reach);
+    const [gx,gy]=acting.probe?[3,25]:visorPoint(4,4.5,9);
+    visorArm(sx,sy,headX+gx,headY+gy,acting.second?0:acting.probe||reach);
   }
   // Layering is deliberate: legs stay planted while the torso breathes.
   at(lunge,body,()=>{
@@ -1367,10 +1402,10 @@ function paintActor(ctx,id,mode,progress) {
     else if(!knight)civilian();
     const glance=round(hx+(wounded?-2:0)+2*bow-2*brace+(id==='farmer'?move*2:0));
     const nod=round(hy+3*bow+brace+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
-    at(glance,nod,()=>{
+    at(glance+(acting.turn||0),nod+(acting.dip||0),()=>{
       if(hero){
         // Face the sword side. The eyes turn just before the lead foot moves.
-        ctx.scale(-1,1);
+        if(acting.facing!=='left')ctx.scale(-1,1);
         watchHead(blink);
       }
       else if(hollow||boy)helm();

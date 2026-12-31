@@ -49,6 +49,8 @@ export class Chapter {
     settingsSelection=-1;
     get pageMode(){return this.settingsOpen ? 'settings' : this.mode}
     keys = new Set<string>();
+    startSanctuary?: () => void;
+    titleButtons: { key:string; x:number; y:number; w:number; h:number }[] = [];
     mode:Mode='title';
     stage=0; t=0; elapsed=0; activeTime=0;
     x=1160; y=164; face=0; moving=false; stride=0; hp=3; stamina=100;
@@ -290,7 +292,8 @@ export class Chapter {
         if(this.mode==='talk'&&key==='KeyR'){this.sound.speak(this.lines[this.line]);return}
         const confirm=['KeyE','Enter','Space','KeyJ'].includes(key);
         if(this.mode==='title'){
-            if(confirm)this.intro(0);
+            if(confirm&&this.startSanctuary)this.startSanctuary();
+            else if(confirm||key==='Digit1'||key==='Numpad1')this.intro(0);
             else if(this.forestUnlocked&&(key==='Digit2'||key==='Numpad2'))this.enterForest();
             return
         }
@@ -346,6 +349,12 @@ export class Chapter {
             return;
         }
         this.touch=mobile;
+        if(this.mode==='title'&&this.titleButtons.length){
+            const hit=this.titleButtons.find(b=>Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2);
+            if(hit)this.tap(hit.key);
+            else this.sound.unlock();
+            return;
+        }
         if((this.mode==='title'&&x>=290&&x<=372&&y>=8&&y<=32)||
            (this.mode==='pause'&&x>=129&&x<=255&&y>=107&&y<133)||
            (this.mode==='intro'&&x>=348&&y<35)||
@@ -353,9 +362,6 @@ export class Chapter {
             this.tap('KeyS');return
         }
         this.sound.unlock();
-        if(this.mode==='title'&&this.forestUnlocked&&y>=163&&y<=189&&x>=120&&x<=264){
-            this.tap('Digit2');return
-        }
         if(this.mode==='intro'){
             this.tap(x<108&&y>178?'KeyR':x>290&&y>178?'Escape':'Enter');return
         }

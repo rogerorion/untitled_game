@@ -3,6 +3,7 @@ import { axis, dist, goals, relics } from '../chapter/Chapter';
 import { JourneyAssets } from '../resource/JourneyAssets';
 import { box, Effects, jewel, ScenePool } from '../map/MapLayer';
 import { PrologueView } from './prologue/PrologueView';
+import { TitleView } from './title/TitleView';
 import { SettingsView } from './settings/SettingsView';
 import type { VigilView } from '../map/VigilView';
 const cream = '#fff0c2', gold = '#ffd072', dark = '#261722', border = '#68372a';
@@ -26,6 +27,7 @@ export class JourneyPage {
     private labels: Record<string, Label> = {};
     private pool: ScenePool;
     private intro?: PrologueView;
+    private title?: TitleView;
     private settings?: SettingsView;
     private layout = '';
 
@@ -38,6 +40,10 @@ export class JourneyPage {
         this.pool = new ScenePool(icons, sprite, effect);
         for (const n of root.getChildByName('Text')!.children)
             this.labels[n.name] = n.getComponent(Label)!;
+        if (root.name === 'Title') {
+            this.title = root.getComponent(TitleView)!;
+            if (!this.title) throw Error('Missing TitleView');
+        }
         if (root.name === 'Prologue')
             this.intro = new PrologueView(root);
         if (root.name === 'Settings') {
@@ -54,30 +60,17 @@ export class JourneyPage {
         this.settings?.showPage(a);
         const c = new Effects(this.panels);
         this.panels.clear();
-        if (a.pageMode === 'title') {
-            box(c, 0, 0, 384, 216, '#170f219e');
-            for (const y of [0, 211])
-                box(c, 0, y, 384, 5, dark);
-            for (const y of [5, 210])
-                box(c, 0, y, 384, 1, '#dea358');
-            for (const [y, w] of [[40, 86], [106, 43]]) {
-                box(c, 192 - w, y, w * 2, 1, gold);
-                for (const x of [192 - w, 192 + w])
-                    jewel(c, x, y, 2);
-            }
-            jewel(c, 192, 106, 3);
-        }
-        else if (!['intro', 'play', 'talk'].includes(a.pageMode))
+        if (!['intro', 'play', 'talk'].includes(a.pageMode))
             box(c, 0, 0, 384, 216, '#190e1db8');
         for (const n of this.panels.node.children) {
             if (this.settings && !n.active) continue;
             const id = n.name;
             if ((id === 'Keyboard' && a.touch) || (['Bag', 'Attack', 'Dodge'].includes(id) && !a.touch) ||
                 (id === 'Notice' && !notice) || (id === 'Action' && !a.verb) || (id === 'Forest' && a.forest?.step !== 0) ||
-                (id === 'Progress' && !a.forest && !a.street) || (id === 'Replay' && !a.forestUnlocked))
+                (id === 'Progress' && !a.forest && !a.street))
                 continue;
             const { width: w, height: h } = n.getComponent(UITransform)!;
-            const x = n.position.x + 192 - w / 2, y = 108 - n.position.y - h / 2 - (id === 'Start' && a.forestUnlocked ? 9 : 0);
+            const x = n.position.x + 192 - w / 2, y = 108 - n.position.y - h / 2;
             const primary = ['Start', 'Replay', 'Resume', 'Restart', 'Next', 'Back'].includes(id) ||
                 (a.pageMode === 'pause' && id === 'Settings');
             const fill = primary ? '#963525' : id === 'Paper' ? '#edc389' : id === 'Speaker' || id === 'Attack' ? '#853129' : '#321e23f5';
@@ -288,6 +281,10 @@ export class JourneyPage {
     }
 
     draw(a: VigilView, region: JourneyAssets) {
+        if (this.title) {
+            this.title.draw(a);
+            return;
+        }
         const l = this.labels, notice = a.pageMode === 'play' ? this.notice(a) : '';
         this.paintPanels(a, notice);
         this.details.clear();
@@ -297,15 +294,6 @@ export class JourneyPage {
                 this.settings!.draw(a, this.c);
                 if (a.volumeOpen) this.volume(a.sound.muted, 257, 34);
                 break;
-            case 'title': {
-                l.Settings.string = a.touch ? '设置' : 'S  设置';
-                l.Start.string = a.forestUnlocked ? (a.touch ? '从序幕开始' : 'Enter  从序幕开始') : '开 始 旅 程';
-                l.Start.node.setPosition(0, (108 - (a.forestUnlocked ? 148 : 157)) * scale);
-                l.Replay.node.active = a.forestUnlocked;
-                l.Replay.string = a.touch ? '重玩第二章' : '2  重玩第二章';
-                l.Hint.string = a.forestUnlocked ? '' : a.touch ? '轻触屏幕开始' : '按 Enter 或点击开始';
-                break;
-            }
             case 'intro':
                 this.intro!.draw(a, region, this.c, l);
                 break;

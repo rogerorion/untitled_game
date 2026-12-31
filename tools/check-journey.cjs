@@ -39,7 +39,7 @@ function checkScene() {
     assert.equal(app.spritePrefab.__uuid__,uuid('map/MapSprite'));
     assert.equal(app.effectPrefab.__uuid__,uuid('map/MapEffect'));
     assert.equal(app.mapPrefab.__uuid__,uuid('map/MapView'));
-    const pages = ['Title','Prologue','Dialogue','Hud','Inventory','Pause','Settings','Result','Bells','Seal','Gears'];
+    const pages = ['Title','Prologue','Dialogue','Hud','Inventory','Pause','Settings','Result','Bells','Seal','Gears','Vigil'];
     const {pagePaths} = moduleFrom('assets/script/ui/PagePaths.ts');
     const paths = [...new Set(Object.values(pagePaths))];
     assert.deepEqual(paths.map(p => p.split('/').pop()).sort(), pages.sort());

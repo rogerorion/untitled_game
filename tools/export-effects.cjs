@@ -24,3 +24,6 @@ for(const [f,d,end=f,type='sine'] of tones){
     }
     fs.writeFileSync(dir+'fx'+Math.round(f*100)+'_'+Math.round(d*1000)+'.wav',data);
 }
+
+// Short, deterministic sounds for the stone steps. Keep the previous bank intact.
+require('./art/sanctuary/foley.cjs')();

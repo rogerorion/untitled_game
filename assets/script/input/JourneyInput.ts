@@ -2,6 +2,7 @@ import { EventKeyboard, EventTouch, Game, game, input, Input, KeyCode, sys } fro
 import type { Chapter } from '../chapter/Chapter';
 import { VW, VH } from '../map/PilgrimMap';
 const codes = new Map<KeyCode, string>([
+    [KeyCode.DIGIT_1, 'Digit1'], [KeyCode.NUM_1, 'Numpad1'],
     [KeyCode.KEY_W, 'KeyW'], [KeyCode.KEY_A, 'KeyA'], [KeyCode.KEY_S, 'KeyS'], [KeyCode.KEY_D, 'KeyD'],
     [KeyCode.ARROW_LEFT, 'ArrowLeft'], [KeyCode.ARROW_RIGHT, 'ArrowRight'],
     [KeyCode.ARROW_UP, 'ArrowUp'], [KeyCode.ARROW_DOWN, 'ArrowDown'],

@@ -6,6 +6,7 @@ import { bindInput } from '../input/JourneyInput';
 import { JourneyPage } from '../ui/JourneyPage';
 import { pagePaths } from '../ui/PagePaths';
 import { Effects, ScenePool } from '../map/MapLayer';
+import { SanctuarySession } from '../chapter/sanctuary/SanctuarySession';
 const { ccclass, property } = _decorator;
 const sharedSheets = ['knight', 'walk', 'strike', 'fallen', 'icons', 'defeat', 'youth', 'scribe', 'peasant', 'man', 'villager', 'clerk'];
 const scale = 1280 / 384;
@@ -36,12 +37,15 @@ export class ChapterOne extends Component {
     private currentPath = '';
     private openingPage?: { path: string; assets: JourneyAssets };
     private get wantedPath() { return pagePaths[this.chapter.pageMode]; }
+    private sanctuary?: SanctuarySession;
+    private pendingSanctuary = false;
 
     onLoad() {
         if (sys.isBrowser && game.canvas?.ownerDocument)
             game.canvas.ownerDocument.title = '来年无我 · NEXT YEAR, WITHOUT ME';
         view.setDesignResolutionSize(1280, 720, ResolutionPolicy.SHOW_ALL);
         this.chapter = new VigilView(sys.localStorage);
+        this.chapter.startSanctuary = () => { this.pendingSanctuary = true; };
         if (!sys.isBrowser) this.chapter.sound.unlock();
         this.assets = new JourneyAssets();
         this.audio = new JourneyAudio(this, this.music, this.voice, this.effects);
@@ -50,6 +54,10 @@ export class ChapterOne extends Component {
     }
 
     onEnable() {
+        this.resumeJourney();
+    }
+
+    private resumeJourney() {
         this.chapter.sound.focus(true);
         this.unbind = bindInput(this.chapter, () => {
             if (this.failed) {
@@ -69,6 +77,8 @@ export class ChapterOne extends Component {
     }
 
     onDisable() {
+        this.pendingSanctuary = false;
+        this.closeSanctuary();
         this.unbind?.();
         this.unbind = undefined;
         this.incoming?.close();
@@ -77,8 +87,41 @@ export class ChapterOne extends Component {
         this.unscheduleAllCallbacks();
         this.chapter?.sound.focus(false);
     }
+
+    private closeSanctuary() {
+        if (!this.sanctuary) return;
+        this.sanctuary.close();
+        this.sanctuary = undefined;
+        this.worldRoot.setScale(scale, scale, 1);
+        this.chapter.reset();
+    }
+
+    private async enterSanctuary() {
+        this.pendingSanctuary = false;
+        this.unbind?.();
+        this.unbind = undefined;
+        this.clearRegion();
+        this.worldRoot.setScale(1, 1, 1);
+        this.status.string = '正在载入圣所…';
+        this.status.node.active = true;
+        const visit = this.sanctuary = new SanctuarySession(this.chapter.sound, this.audio, () => {
+            if (this.sanctuary !== visit) return;
+            this.closeSanctuary();
+            this.resumeJourney();
+        });
+        try {
+            await visit.open(this.worldRoot, this.interfaceRoot);
+            if (this.sanctuary === visit) this.status.node.active = false;
+        } catch (error) {
+            if (this.sanctuary !== visit) return;
+            console.error('map/sanctuary/Sanctuary or ui/sanctuary/Vigil', error);
+            this.closeSanctuary();
+            this.resumeJourney();
+        }
+    }
     private get destination() {
-        return this.chapter.mode === 'intro' ? 'intro' : this.chapter.map.name;
+        const mode = this.chapter.mode;
+        return mode === 'title' || mode === 'intro' ? mode : this.chapter.map.name;
     }
 
     private async loadRegion() {
@@ -89,10 +132,12 @@ export class ChapterOne extends Component {
         this.status.node.active = true;
         const next = this.incoming = new JourneyAssets();
         try {
-            const paths = name === 'intro' ? [0, 1, 2, 3].map(i => 'scenery/intro' + i) : ['scenery/' + name, 'scenery/' + name + 'Props'];
+            // The title prefab owns its illustration. Do not show the old road while it loads.
+            const paths = name === 'title' ? [] : name === 'intro' ?
+                [0, 1, 2, 3].map(i => 'scenery/intro' + i) : ['scenery/' + name, 'scenery/' + name + 'Props'];
             const [index] = await Promise.all([
                 this.assets.load('sound/cues', JsonAsset),
-                ...sharedSheets.map(id => this.assets.sheet('vigil/' + id)),
+                ...(name === 'title' ? [] : sharedSheets).map(id => this.assets.sheet('vigil/' + id)),
                 ...paths.map(path => next.sheet(path))
             ]);
             if (next.closed || !this.isValid || name !== this.destination) {
@@ -102,7 +147,7 @@ export class ChapterOne extends Component {
             this.chapter.sound.loadVoices({ cues: index.json! });
             this.clearRegion();
             this.region = next;
-            if (name !== 'intro') {
+            if (name !== 'intro' && name !== 'title') {
                 const field = this.field = instantiate(this.mapPrefab);
                 field.parent = this.worldRoot;
                 const terrain = field.getChildByName('Terrain')!;
@@ -200,6 +245,14 @@ export class ChapterOne extends Component {
     }
 
     update(dt: number) {
+        if (this.pendingSanctuary) {
+            this.enterSanctuary();
+            return;
+        }
+        if (this.sanctuary) {
+            this.sanctuary.tick(dt);
+            return;
+        }
         if (this.openingPage && (this.openingPage.path !== this.wantedPath || this.loaded !== this.destination))
             this.cancelPageLoad();
         if (this.failed || this.loading)
@@ -229,7 +282,7 @@ export class ChapterOne extends Component {
         const level = a.mode === 'pause' && !a.settingsOpen ? 0 : ['bells', 'gears', 'death'].includes(a.mode) ? .24 :
             a.fighting ? .52 : a.forest ? .72 : 1;
         a.sound.mix(section, level);
-        if (a.mode !== 'intro')
+        if (a.mode !== 'intro' && a.mode !== 'title')
             a.scene();
         if (!this.page || this.currentPath !== this.wantedPath) {
             this.loadPage(this.wantedPath);

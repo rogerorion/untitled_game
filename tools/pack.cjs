@@ -13,6 +13,8 @@ const out='assets/resources/scenery/';
 fs.mkdirSync(out,{recursive:true});
 function save(name,canvas){fs.writeFileSync(out+name+'.png',canvas.toBuffer('image/png'))}
 async function bake(){
+    await require('./art/sanctuary/pack.cjs')();
+    if(process.argv.includes('--sanctuary'))return;
     const art={},dir='assets/resources/vigil/';
     for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.png')))
         art[file.slice(0,-4)]=await loadImage(dir+file);

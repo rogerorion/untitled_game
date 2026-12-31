@@ -4,7 +4,7 @@ const rust=ramp('322028 5a3231 834032 af6240 cf8953 f1b86a');
 const umber=ramp('261d24 473036 664439 8c6550 ae8061 d7ab78');
 const ash=ramp('28252d 403945 625965 897f78 b7aa92 dcd2b2');
 const dyes={rust,umber,ash,red:watchCloak,blue,flax,boots,soot,moss,plum,bone,gold,ice,wine,steel};
-function ensemble(ctx,p,walk,t) {
+function ensemble(ctx,p,walk,t,acting={}) {
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
   const {id,item,model,height:h,span:w,lean}=p;
   const is=(...ids)=>ids.includes(id),hold=(...things)=>things.includes(item);
@@ -14,7 +14,7 @@ function ensemble(ctx,p,walk,t) {
   const skirt=priest||is('bride','king','neighbor','mother','grain','pray','loaf','market','wash','wave','nurse','infant','glean','sister','bowls','older','younger');
   const kid=h<65,back=item==='back', r=Math.round, phase=t*2*Math.PI, wave=Math.sin(phase);
   const sway=walk?r(wave*(1+Math.abs(lean)*.33)):0, rise=walk?r(Math.abs(wave)*p.step*.52):r(wave*(id==='lookout'?1.65:.84));
-  const x=sway+lean, top=-h-rise, s=kid?21:25, waist=r(h*.6), hip=waist+2;
+  const x=sway+lean+(acting.lean||0), top=-h-rise+(acting.drop||0), s=kid?21:25, waist=r(h*.6), hip=waist+2;
   const swing=walk?r(Math.cos(phase)*p.step):0, air=walk?0:r(Math.cos(phase)*.7);
   const fold=skirt?h-(priest?6:10):hip+(kid?4:7);
   const flip=lean<0?-1:1;
@@ -162,7 +162,7 @@ function ensemble(ctx,p,walk,t) {
       O(I,a,b,8,7);O(A[1],a,b,7,6);O(A[2],a,b-1,6,5);O(A[3],a-1,b-2,5,3);
       T(A[5],a-6,b-1,a-3,b-5,a+2,b-5);L(A[4],a-6,b+2,a+6,b+2);B(gold[3],a+3*q,b+1,2,2);
     }
-    at(r(lean*.52),kid?-3:0,()=>portraitFace(ctx,p,walk,t,sway));
+    at(r(lean*.52)+(acting.glance||0),(kid?-3:0)+(acting.nod||0),()=>portraitFace(ctx,p,walk,t,sway));
     if(hold('infant','baby','cradle'))baby();
     function bucket(a,b){
       at(a,b,()=>{P(I,-10,-2,10,-2,7,13,-7,13);P(boots[2],-9,0,9,0,6,12,-6,12);
@@ -256,6 +256,12 @@ function ensemble(ctx,p,walk,t) {
         case 'pole':pair(-21,mid-7,-12,mid+9);break;
         case 'flute':pair(-10,mid+5,10,mid+(id==='flute1'?-5:id==='flute2'?8:1));break;
         case 'chisel':case 'tongs':case 'hammer':case 'shear':case 'wrapblade':case 'rod':pair(-17,mid+5,14,mid+1);break;
+      }
+      if(acting.lift){a=acting.lift[0];b=acting.lift[1]}
+      if(acting.adjust){
+        // Keep the other wrist and the sword belt in place.
+        if(item==='hip'){c-=acting.adjust;d-=acting.adjust*2}
+        if(item==='belt'){a+=acting.adjust;b-=acting.adjust*2}
       }
       function limb(q,u,v){
         const width=kid?7:priest?13:plate?11:id==='axe'?10:9;

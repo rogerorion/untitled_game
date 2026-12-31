@@ -1,7 +1,8 @@
 import type { VigilView } from '../map/VigilView';
 
 // Bundle paths are case-sensitive and relative to assets/Prefabs.
-export const pagePaths: Record<VigilView['pageMode'], string> = {
+export const pagePaths: Record<VigilView['pageMode'] | 'sanctuary', string> = {
+    sanctuary: 'ui/sanctuary/Vigil',
     title: 'ui/title/Title',
     intro: 'ui/prologue/Prologue',
     play: 'ui/hud/Hud',
