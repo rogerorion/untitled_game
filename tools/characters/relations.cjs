@@ -87,9 +87,9 @@ function backdrop(title,keys,quote,source){
     diamond(11,11,7,gold);diamond(11,11,4,ink);diamond(26,26,4,gold);c.restore();
   }
   seal(106,100);
-  text('无题',173,96,59,paper,'Ming','left');
-  line([[321,73],[321,126]],'#977548',1.5);
-  text(title,352,99,45,gold,'Ming','left');
+  text('来年无我',173,96,59,paper,'Ming','left');
+  line([[439,73],[439,126]],'#977548',1.5);
+  text(title,470,99,45,gold,'Ming','left');
   text('人 物 关 系 图',W-78,76,29,paper,'Ming','right');
   keys.forEach(([col,str],i)=>{
     const x=W-68-(keys.length-i)*205;

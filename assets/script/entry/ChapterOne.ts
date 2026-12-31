@@ -1,4 +1,4 @@
-import { _decorator, AudioSource, Component, Graphics, instantiate, JsonAsset, Label, Node, Prefab, ResolutionPolicy, Sprite, sys, view } from 'cc';
+import { _decorator, AudioSource, Component, game, Graphics, instantiate, JsonAsset, Label, Node, Prefab, ResolutionPolicy, Sprite, sys, view } from 'cc';
 import { VigilView } from '../map/VigilView';
 import { JourneyAssets } from '../resource/JourneyAssets';
 import { JourneyAudio } from '../audio/JourneyAudio';
@@ -38,6 +38,8 @@ export class ChapterOne extends Component {
     private get wantedPath() { return pagePaths[this.chapter.pageMode]; }
 
     onLoad() {
+        if (sys.isBrowser && game.canvas?.ownerDocument)
+            game.canvas.ownerDocument.title = '来年无我 · NEXT YEAR, WITHOUT ME';
         view.setDesignResolutionSize(1280, 720, ResolutionPolicy.SHOW_ALL);
         this.chapter = new VigilView(sys.localStorage);
         if (!sys.isBrowser) this.chapter.sound.unlock();

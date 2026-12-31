@@ -1,4 +1,4 @@
-# 《无题》成长系统基础规范
+# 《来年无我》成长系统基础规范
 
 [角色成长流程图 · 高清 PNG](./untitled_GrowthSystem.png) · [可编辑 SVG 图源](./untitled_GrowthSystem.svg)
 

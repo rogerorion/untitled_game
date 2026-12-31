@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>无题 · untitled — 第一章《十九》 · 第二章《磨剑声》</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>来年无我 · NEXT YEAR, WITHOUT ME — 第一章《十九》 · 第二章《磨剑声》</title>
 <style>*{margin:0}body{background:#180f18;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);height:auto;touch-action:none;image-rendering:pixelated}</style>
 <body><script>
 const modules={},require=n=>modules[n];
@@ -3624,14 +3624,14 @@ class VigilView extends Chapter_1.Chapter {
             for (const x of [192 - w, 192 + w])
                 this.jewel(x, pos, 2);
         };
-        center(40, 66);
-        this.panel(155, 32, 74, 17);
-        this.text('untitled', 192, 40.5, 9, gold, 'center', true);
+        center(40, 86);
+        this.panel(127, 32, 130, 17);
+        this.text('NEXT YEAR, WITHOUT ME', 192, 40.5, 9, gold, 'center', true);
         c.save();
         c.font = 'bold 39px "STKaiti","KaiTi","SimSun",serif';
         c.textBaseline = 'middle';
         c.textAlign = 'center';
-        const title = '无   题';
+        const title = '来年无我';
         c.lineWidth = 2.5;
         c.strokeStyle = '#3c141d';
         c.strokeText(title, 192, 78);
@@ -3640,7 +3640,7 @@ class VigilView extends Chapter_1.Chapter {
         c.fillStyle = '#fff1c2';
         c.fillText(title, 192, 77);
         c.restore();
-        this.jewel(192, 74, 4);
+        this.jewel(192, 106, 3);
         center(106, 43);
         this.text('第一章  十九     /     第二章  磨剑声', 192, 119, 9, pale, 'center', true);
         if (this.forestUnlocked) {
@@ -3813,7 +3813,7 @@ exports.bindWebInput = void 0;
 const PilgrimMap_1 = require("./PilgrimMap");
 function bindWebInput(game, canvas) {
     const previousTitle = document.title;
-    document.title = '无题 · untitled — 第一章《十九》 · 第二章《磨剑声》';
+    document.title = '来年无我 · NEXT YEAR, WITHOUT ME — 第一章《十九》 · 第二章《磨剑声》';
     // The Cocos canvas stops propagation. Listen in capture, but leave preview
     // toolbar fields and other page controls alone.
     const movement = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];

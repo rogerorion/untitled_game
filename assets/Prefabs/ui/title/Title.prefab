@@ -289,7 +289,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 74,
+      "width": 130,
       "height": 17
     },
     "_anchorPoint": {
@@ -1106,7 +1106,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 99.73828125,
+      "width": 381.38,
       "height": 59.7
     },
     "_anchorPoint": {
@@ -1143,7 +1143,7 @@
       "a": 255
     },
     "_depth": 0,
-    "_string": "untitled",
+    "_string": "NEXT YEAR, WITHOUT ME",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 30,
@@ -1267,7 +1267,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 378.3544921875,
+      "width": 530,
       "height": 255.7
     },
     "_anchorPoint": {
@@ -1304,7 +1304,7 @@
       "a": 255
     },
     "_depth": 0,
-    "_string": "无   题",
+    "_string": "来年无我",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 130,

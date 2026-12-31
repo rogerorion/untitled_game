@@ -60,12 +60,12 @@ export class JourneyPage {
                 box(c, 0, y, 384, 5, dark);
             for (const y of [5, 210])
                 box(c, 0, y, 384, 1, '#dea358');
-            for (const [y, w] of [[40, 66], [106, 43]]) {
+            for (const [y, w] of [[40, 86], [106, 43]]) {
                 box(c, 192 - w, y, w * 2, 1, gold);
                 for (const x of [192 - w, 192 + w])
                     jewel(c, x, y, 2);
             }
-            jewel(c, 192, 74, 4);
+            jewel(c, 192, 106, 3);
         }
         else if (!['intro', 'play', 'talk'].includes(a.pageMode))
             box(c, 0, 0, 384, 216, '#190e1db8');
