@@ -2,8 +2,9 @@ const $=s=>document.querySelector(s);
 const chapters=['序章 · 丰收祭','第一章 · 十九','第二章 · 磨剑声'];
 const list=$('#roster'),seek=$('#track'),compare=$('#compare'),toggle=$('#toggle'),search=$('#search');
 const modes=[...document.querySelectorAll('[data-mode]')],tabs=[...document.querySelectorAll('.tabs button')];
+const kind=$('#kind');
 const heads=[],scenes=[],frames=12;
-let first=0,second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
+let first=people.findIndex(p=>p.id==='xix'),second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
 let closeup=false,playing=true,position=0,last=null,painted=-1,visible=[];
 const number=i=>String(i).padStart(2,'0');
 const entries=people.map((p,i)=>{
@@ -13,7 +14,12 @@ const entries=people.map((p,i)=>{
   }
   const b=document.createElement('button');
   b.className='entry';b.innerHTML='<canvas width="42" height="42" aria-hidden="true"></canvas><span></span><i class="mark"></i>';
-  b.querySelector('span').textContent=p.name;b.title=p.name+' · '+p.role;
+  const title=b.querySelector('span');
+  title.className='entryname';title.textContent=p.name;
+  if(p.kind!=='正篇'){
+    const label=document.createElement('small');label.textContent=p.kind;title.append(label);
+  }
+  b.title=[p.name,p.kind,p.role].join(' · ');
   const portrait=b.firstChild.getContext('2d');
   const img=p.sheet=new Image();
   img.onload=()=>{
@@ -33,7 +39,7 @@ function makeScene(index){
   pick.setAttribute('aria-label',index?'右侧角色':'左侧角色');
   for(let ch=0;ch<3;ch++){
     const g=document.createElement('optgroup');g.label=chapters[ch];
-    people.filter(p=>p.chapter===ch).forEach(p=>g.append(new Option(p.name)));pick.append(g);
+    people.filter(p=>p.chapter===ch).forEach(p=>g.append(new Option(p.kind==='正篇'?p.name:p.name+' · '+p.kind)));pick.append(g);
   }
   pick.onchange=()=>select(pick.selectedIndex,index);
   if(!index)for(const dir of [-1,1]){
@@ -60,7 +66,8 @@ function filter(){
   const q=search.value.trim().toLowerCase();visible=[];
   entries.forEach((b,i)=>{
     const p=people[i];
-    b.hidden=chapter>=0&&chapter!==p.chapter||![p.name,p.role,p.gear,p.model,p.id,p.story,p.note,chapters[p.chapter]].join(' ').toLowerCase().includes(q);
+    b.hidden=(chapter>=0&&chapter!==p.chapter)||(kind.value!==''&&kind.value!==p.kind)||
+      ![p.kind,p.name,p.role,p.gear,p.model,p.id,p.story,p.note,chapters[p.chapter]].join(' ').toLowerCase().includes(q);
     if(!b.hidden)visible.push(i);
   });
   heads.forEach((h,ch)=>h.hidden=!visible.some(i=>people[i].chapter===ch));
@@ -70,7 +77,7 @@ function filter(){
   list.scrollTop=0; list.scrollLeft=0;
   if(visible.length)select(visible.includes(first)?first:visible[0]);
 }
-tabs.forEach((b,i)=>b.onclick=()=>{chapter=i-1;filter()});search.oninput=filter;
+tabs.forEach((b,i)=>b.onclick=()=>{chapter=i-1;filter()});search.oninput=filter;kind.onchange=filter;
 function info(p){
   $('#folio').textContent='Nº  '+number(first+1)+'   /   '+people.length+'　·　'+p.model;
   for(const key of ['name','story','role','note'])$('#'+key).textContent=p[key];
@@ -78,11 +85,17 @@ function info(p){
   $('#cue').textContent='姿态与步幅';
   $('#gear').replaceChildren(...p.gear.split('　').map(x=>{const n=document.createElement('span');n.textContent=x;return n}));
   $('#colors').replaceChildren(...p.colors.map(c=>{const n=document.createElement('span');n.title=n.style.background=c;return n}));
+  $('#kindLabel').textContent=p.kind;
+  const later=$('#later');
+  later.open=false;later.hidden=!p.later;
+  later.querySelector('summary').textContent=p.later?.[0]||'';
+  later.querySelector('p').textContent=p.later?.[1]||'';
   const extra=$('#study');
   extra.hidden=!p.study;extra.open=false;
   if(p.study){
-    extra.querySelector('summary').textContent=p.study.title+' · 静态附图';
+    extra.querySelector('summary').textContent=(p.id==='shore'?'右肩细节对照':p.study.title)+' · 静态附图';
     const img=extra.querySelector('img');img.alt=p.study.title;img.src=p.study.image;
+    extra.querySelector('figcaption').textContent=p.id==='shore'?'从左至右　旧铁、湿石膏、新铁':'';
   }
   $('#save').href=p.image;$('#save').download=p.file;
   $('.paper').scrollTop=0;
@@ -96,8 +109,8 @@ function select(i,slot=0){
     second=i;
   }
   if(!dual){
-    const pair={xix:'boy',boy:'xix',elder:'shell',shell:'elder',axe:'fork',fork:'axe',young:'xix',mother:'young',grain:'lamp',lamp:'grain',lid:'pull',pull:'lid',monk:'novice',novice:'monk',front:'rear',rear:'front',cadet:'partner',partner:'cadet',older:'younger',younger:'older',recruit:'xix',lookout:'fork',flute1:'flute2',flute2:'flute3',flute3:'flute1',sister:'boy',cobbler:'boy'};
-    const j=people.findIndex(p=>p.id===pair[people[first].id]);second=j<0?0:j;
+    const pair={towpath:'wounded',king:'envoy',envoy:'king',cooper:'mender',mender:'cooper',groom:'parent',parent:'groom',bride:'groom',caller:'runner',runner:'caller',weigher:'grain',porter:'weigher',debtor:'hauler',hauler:'debtor',baker:'market',market:'baker',sower:'farmer',neighbor:'parent',slicer:'loaf',wounded:'xix',shore:'shell',boatman:'ferry',ferry:'boatman',xix:'boy',boy:'xix',elder:'shell',shell:'elder',axe:'fork',fork:'axe',young:'xix',mother:'young',grain:'lamp',lamp:'grain',lid:'pull',pull:'lid',monk:'novice',novice:'monk',front:'rear',rear:'front',cadet:'partner',partner:'cadet',older:'younger',younger:'older',recruit:'xix',lookout:'fork',flute1:'flute2',flute2:'flute3',flute3:'flute1',sister:'boy',cobbler:'boy'};
+    const j=people.findIndex(p=>p.id===pair[people[first].id]);second=j<0?people.findIndex(p=>p.id==='xix'):j;
   }
   entries.forEach((b,j)=>{
     b.setAttribute('aria-current',String(j===first));b.classList.toggle('other',dual&&j===second);
@@ -121,7 +134,7 @@ function refresh(){
     s.pick.hidden=!dual;s.pick.selectedIndex=i;
     s.fig.querySelector('.place').textContent=chapters[p.chapter];
     if(s.chapter!==p.chapter){landscape(s.fig.querySelector('.world'),p.chapter);s.chapter=p.chapter;}
-    const label=mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立';
+    const label=(p.kind==='册页'||p.kind==='备选'?'造型参考 · ':'')+(mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立');
     s.fig.querySelector('.caption').textContent=(dual?'':p.name+'　·　')+label;
     s.sprite.setAttribute('aria-label',p.name+' · '+label);
   }
@@ -174,9 +187,9 @@ $('#gray').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(documen
 modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;position=0;play(true);refresh()});
 toggle.onclick=()=>play(!playing);
 $('#again').onclick=()=>{position=0;play(true);draw()};
-seek.oninput=()=>{play(false);position=Number(seek.value)/frames;draw()};
+seek.oninput=()=>{play(false);position=(Number(seek.value))/frames;draw()};
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,#search')||e.repeat)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,#search,summary')||e.repeat)return;
   if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play(!playing)}
   else if(e.key==='Escape'&&dual)compare.click();
   else if(!e.target.matches('input')&&['ArrowRight','ArrowLeft'].includes(e.key)){

@@ -135,6 +135,14 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
 .entry canvas{width:44px;flex:none;background:#12141485}
 .entry span{font-size:14px;overflow:hidden;text-overflow:ellipsis}
 .find{display:flex;flex-flow:column;gap:9px;padding:12px}
+#kind{width:100%;min-width:0;background:#191a19;color:#d7c39d;padding:6px 9px;font-size:13px}
+.entry small{display:block;font:11px/1.45 var(--sans);color:#b4a58e;letter-spacing:1px;text-align:left}
+.entry[aria-current=true] small{color:#e3bf85}
+.entry .entryname{min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+#later{border-top:1px solid var(--line);padding-top:11px;margin-bottom:0}
+#later p{padding:8px 0 3px;color:#d6cbb6;line-height:1.85}
+#study figcaption{font-size:13px;color:var(--muted);text-align:center}
+#kindLabel{display:inline-block;border:1px solid #c7aa684d;color:var(--gold);font:12px/1.65 var(--sans);letter-spacing:2px;padding:0 6px;margin-right:8px}
 #search{width:100%;font:14px var(--sans);padding:9px 11px;background:#101212;color:var(--ivory);border:1px solid var(--line);min-width:0}
 #search::placeholder{color:#a49f92}
 .tabs{display:flex;gap:3px}.tabs button{font-size:13px;padding:5px 1px;flex:1;white-space:nowrap}
@@ -158,13 +166,13 @@ h2.long{font-size:clamp(22px,1.8vw,32px)}
 .controls{position:relative}
 .pick{max-width:86%}
 @media(max-width:940px){
-  .find{flex-flow:row;padding:7px 9px}#search{flex:1}
+  .find{flex-flow:row wrap;padding:7px 9px}#kind{flex:0 0 95px}#search{flex:1}
   .tabs{flex:1.2}.tabs button{padding:4px}
   #roster{min-height:66px;overflow-y:hidden;align-items:center}
   #roster .entry{width:auto}#roster .chapter{display:none}
 }
 @media(max-width:710px){
-  .tabs button{font-size:12px}.find{gap:5px}
+  .tabs button{font-size:12px}.find{gap:5px}.find .tabs{order:1;flex-basis:100%}
   #counter{display:none}.transport{gap:0}
   .controls{gap:0;flex-wrap:nowrap}.controls button{padding-inline:5px}
   .dual .caption{font-size:12px}.entry canvas{width:38px}
@@ -198,7 +206,7 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
   <button id="compare" aria-pressed="false"><svg><use href="#duo"/></svg><span>双人对照</span></button></div>
 </header>
 <main>
-<nav aria-label="按章节选择角色"><div class="navtop">出场名录<b id="total"></b></div><div class="find"><input type="search" id="search" aria-label="查找角色或物件" placeholder="搜索姓名、身份、物件"><div class="tabs" aria-label="筛选章节"><button>全部</button><button>序章</button><button>第一章</button><button>第二章</button></div></div><div id="roster"></div><div id="empty" hidden>未找到角色</div></nav>
+<nav aria-label="按章节选择角色"><div class="navtop">造型名录<b id="total"></b></div><div class="find"><input type="search" id="search" aria-label="查找角色或物件" placeholder="搜索姓名、身份、物件"><div class="tabs" aria-label="筛选章节"><button>全部</button><button>序章</button><button>第一章</button><button>第二章</button></div><select id="kind" aria-label="筛选造型来源"><option value="">全部来源</option><option>正篇</option><option>回忆</option><option>转述</option><option>册页</option><option>备选</option></select></div><div id="roster"></div><div id="empty" hidden>未找到角色</div></nav>
 <div id="viewer">
 <section class="stage" aria-label="动作预览">
   <div id="scenes"></div>
@@ -214,12 +222,13 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
 <article class="paper">
   <div class="folio" id="folio"></div>
   <div class="titleline"><h2 id="name" aria-live="polite"></h2><svg class="seal" aria-hidden="true"><use href="#sun"/></svg></div>
-  <div id="role"></div>
+  <div><span id="kindLabel"></span><span id="role"></span></div>
   <p id="story"></p>
   <h3 class="label"><i class="diamond"></i>随身装束</h3><div id="gear"></div>
   <div id="colors" aria-label="角色色板"></div>
   <h3 class="label"><i class="diamond"></i><span id="cue"></span></h3><p id="note"></p>
-  <details id="study" hidden><summary></summary><img alt=""></details>
+  <details id="later" hidden><summary></summary><p></p></details>
+  <details id="study" hidden><summary></summary><figure><img alt=""><figcaption></figcaption></figure></details>
   <div id="inspect"><canvas id="actual" width="104" height="104" aria-label="原始像素预览"></canvas><div>原寸预览 · 1×<br>128 × 128 像素<a id="save" download>下载透明帧表 ↓</a></div></div>
 </article>
 </div>

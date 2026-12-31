@@ -701,3 +701,10 @@
 【场景描写】纤道拐过芦苇荡，笑声听不见了。西山脚下，打铁声一阵紧过一阵。
 
 【人物描写】十九扶了扶背上那片一走一晃的肩甲，循着炉火往上游走去。
+
+<details>
+<summary>本章人物关系图</summary>
+
+[![第二章《磨剑声》人物关系图](./untitled_Chapter02_Relations.png)](./untitled_Chapter02_Relations.png)
+
+</details>

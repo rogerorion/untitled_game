@@ -25,6 +25,9 @@ const drillTime=t=>Math.max(0,(t*lessonMs-greetingMs)/poseMs);
 const watchPoseMs=4400;
 // Front-view performance rig. Coordinates are in pixels, the ground is y=78.
 function paintActor(ctx,id,mode,progress) {
+  const shore=id==='shore', wounded=id==='wounded', towpath=id==='towpath';
+  if(shore)id='elder';
+  if(wounded||towpath)id='xix';
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
   const round=Math.round, sin=Math.sin, tau=2*Math.PI;
   const wave=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(t,1)));
@@ -50,7 +53,7 @@ function paintActor(ctx,id,mode,progress) {
     debtor:soot,hoe:blue,fork:flax,lid:wine,elder:moss,chain:blue,shell:bone})[id];
   const metal=hollow||boy||hero?ice:steel;
   const [leftFoot,rightFoot,low,lean,hx,hy,span,tilt,stepSize,kneeHeight,air]=poses[id];
-  const swing=walk?sin(tau*time):0, stride=round(stepSize*swing);
+  const swing=walk?sin(tau*time):0, stride=round((wounded?2:shore?1:stepSize)*swing);
   const kneel=vigil?1:0;
   const breath=hollow?0:(vigil?1-cue(.14,.36):1)*sin(tau*time);
   const lift=walk?round(-(hero?1.7:kneeHeight*.55)*Math.abs(swing)):round(-breath*air);
@@ -147,6 +150,7 @@ function paintActor(ctx,id,mode,progress) {
       B(A[1],toe+1,-4,4-toe,3);B(A[2],-4,-5,8,3);
       B(A[3],toe+2,-4,3-toe,2);B(A[4],toe+2,-4,5);
       B(D[1],toe+1,-1,4-toe);
+      if(wounded&&front){B(umber[2],-7,-4,4,3);B(umber[4],-6,-4,2)}
     });
   }
   function leg(side) {
@@ -168,6 +172,13 @@ function paintActor(ctx,id,mode,progress) {
       L(ink,offset,h,0,-17,2*w+2);L(soot[1],offset,h,0,-17,2*w);
       L(soot[2],offset-2,h, -3,-17,3);
       T(soot[3],offset-3,h+3,-3,-21,-1,-20);
+      if(shore){
+        B(ink,-5,-19,11,7);B(homespun[2],-4,-18,9,5);B(homespun[4],-4,-17,8);
+        L(ink,0,-12,side,-4,8);L(F[2],0,-12,side,-4,6);L(F[3],-1,-12,side-1,-4,3);
+        O(ink,side,-3,6,3);O(F[3],side,-3,5,2);
+        for(let i=-4;i<=4;i+=2){B(F[1],side+i,-3,1,3);B(F[4],side+i,-3,1,2)}
+        return;
+      }
       B(ink,-w,-17,2*w+1,17);
       P(ink,-w,-9,w-1,-8,w+1,-5,w+3,-4,w+3,0,-w-2,0,-w-2,-4);
       B(D[1],-w,-6,w*2,4);B(D[2],-w-1,-4,w*2+3,3);B(D[3],-w,-5,w,2);
@@ -845,14 +856,29 @@ function paintActor(ctx,id,mode,progress) {
     const u=hero?7:9,v=41+round(swing),tip=u+17+round(2*swing);
     L(ink,u,v,tip,69,6);L(boots[1],u,v,tip,69,4);L(boots[3],u+1,v,tip+1,68);
     L(A[3],tip-2,70,tip+2,68,3);
-    arm(1,15,45-stride*.65,false);
-    fist(15,45-stride*.65,hero?boots:A);
+    if(wounded){
+      armPlate(span,31,16,40,false);armPlate(16,40,12,49,true);
+      watchShoulder(span+1,31);fist(12,49,boots);
+      T(ink,9,27,13,30,12,32,17,36);T(ice[5],10,27,14,30,13,32,18,35);
+      L(ink,9,34,17,38,2);L(ice[3],9,33,17,37);
+    }else{
+      arm(1,15,45-stride*.65,false);
+      fist(15,45-stride*.65,hero?boots:A);
+    }
     L(ink,u-6,v-9,u+3,v+5,5);L(boots[3],u-6,v-9,u+3,v+5,3);
     L(A[4],u-7,v-9,u-4,v-11,2);
     L(ink,u-4,v+9,u+9,v+1,4);L(A[3],u-4,v+9,u+9,v+1,2);
     armPlate(-span,27,-9,41,false);
     if(hero)watchShoulder(-span,28);else shoulder(-1,true);
-    armPlate(-9,41,u-2,v-2,true);fist(u-1,v-1,A);
+    if(towpath){
+      L(boots[1],-13,28,8,44,4);L(boots[4],-13,27,8,43);
+      T(boots[3],-12,30,-16,34,-10,32,-12,36);
+    }
+    armPlate(-9,41,u-2,v-2,true);fist(u-1,v-1,towpath?F:A);
+    if(towpath)at(u-1,v-1,()=>{
+      L(bone[2],-3,-2,2,2,3);L(bone[5],-3,-3,2,1,2);
+      B(F[4],1,-3,3,2);B(F[5],2,-3);
+    });
     if(hero){L(flax[2],14,39,10,46,2);T(flax[4],15,39,12,44,11,51)}
   }
   function watchArms(){
@@ -910,6 +936,15 @@ function paintActor(ctx,id,mode,progress) {
   function armed() {
     if(!special&&(hollow||hero))return sheathed();
     if(hero)return watchArms();
+    if(vigil){
+      // Lifeless arms follow the supported torso. The sword has slipped away.
+      arm(-1,-14,47,false);arm(1,14,46,false);
+      for(const q of [-1,1]){
+        fist(q*14,47,A);
+        for(let i=-2;i<=2;i+=2)L(A[2],q*14+i,49,q*14+i+1,53-Math.abs(i),1);
+      }
+      return;
+    }
     if(boy){
       // Both gauntlets share the hilt. Raise the point just clear of the
       // ground on the march, but leave the tip planted on watch.
@@ -941,6 +976,18 @@ function paintActor(ctx,id,mode,progress) {
       fist(u,v,A);arm(-1,x,y,false);
       blade(x,y,angle,33);fist(x,y,A);
       return;
+    }
+    if(shore){
+      const x=-23+stride,y=34+round(breath);
+      elderSleeve(-1,x,y,-17,39);elderSleeve(1,17,47-stride,18,38);
+      elderShawl(1);
+      const hem=66+round(2*swing);
+      P(ink,x-3,y-3,x+5,y+4,x+6,hem-2,x-11,hem+1,x-16,hem-4);
+      P(ash[1],x-2,y-2,x+4,y+5,x+4,hem-3,x-11,hem,x-14,hem-4);
+      P(ash[3],x-3,y+1,x-5,hem-4,x-13,hem-5);
+      T(ash[4],x-3,y+4,x-10,hem-8,x-12,hem-5);
+      T(ash[2],x,y+5,x+1,hem-6,x-8,hem-3);
+      fist(x,y,F);fist(17,49-stride,F);return;
     }
     if(paired){
       // Only their approach differs. Both reach exactly the same guard
@@ -1273,13 +1320,24 @@ function paintActor(ctx,id,mode,progress) {
   }
   // Layering is deliberate: legs stay planted while the torso breathes.
   at(lunge,body,()=>{
-    if(elder&&!special){
+    if(elder&&!special&&!shore){
       L(ink,19,5,17,60,10);L(homespun[1],19,5,17,60,8);
       L(homespun[3],17,5,15,60,4);B(boots[3],14,10,10,3);B(flax[3],14,11,10);
       B(boots[3],13,55,10,3);B(flax[2],13,56,10);
     }
     if(hero)watchCape(round(swing*2+breath));
     else if(knight&&!paired||id==='pope'||id==='lid') cape(id==='pope'?wine:C,round(swing*2+breath));
+    if(towpath){
+      // The new plate rides behind his right shoulder, opposite the axe wound.
+      at(-19+round(swing),-5+round(2*swing),()=>{
+        P(ink,-11,34,-10,24,-4,18,5,18,13,26,10,38,-7,39);
+        P(ice[1],-10,33,-9,24,-3,19,4,19,11,26,9,36,-6,37);
+        P(ice[3],-9,31,-8,24,-3,20,4,20,9,25,7,31);
+        T(ice[5],-8,27,-5,22,-1,20,4,21);
+        shoulderDent(ice);T(ice[4],-9,33,-3,35,8,33);
+        L(boots[1],-9,31,5,36,3);L(boots[4],-8,30,5,35);
+      });
+    }
     if(vigil){O(ink,0,64,17,2);B(A[1],-15,58,29,6);}
   });
   if(!walk&&id==='fork'){
@@ -1307,7 +1365,7 @@ function paintActor(ctx,id,mode,progress) {
     if(id==='chain')armed();
     if(id==='clerk'||id==='priest'){ctx.save();ctx.scale(-1,1);civilian();ctx.restore()}
     else if(!knight)civilian();
-    const glance=round(hx+2*bow-2*brace+(id==='farmer'?move*2:0));
+    const glance=round(hx+(wounded?-2:0)+2*bow-2*brace+(id==='farmer'?move*2:0));
     const nod=round(hy+3*bow+brace+(vigil?4*cue(.16,.38):0)+(id==='priest'?2*move:0));
     at(glance,nod,()=>{
       if(hero){

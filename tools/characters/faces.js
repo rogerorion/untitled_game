@@ -4,6 +4,23 @@
 // temple, jaw, chin, length, turn, eye line, eye spacing (half), lids, nose,
 // lips, complexion, facial hair. Negative turn looks to screen left.
 const portraits={
+  caller:  [ 8, 6,3,21, 2,11,4,'wide','button','open','honey'],
+  runner:  [ 9, 8,4,22,-2,12,5,'bright','stub','grin','rose'],
+  groom:   [ 9, 8,4,25, 2,13,5,'wide','block','part','honey','trim'],
+  bride:   [ 8, 7,3,24,-3,12,4,'soft','straight','smile','rose'],
+  cooper:  [10,10,6,24,-1,12,5,'almond','round','grin','sun','walrus'],
+  mender:  [10,10,6,24,-1,12,5,'down','round','press','worn','walrus'],
+  neighbor:[ 9, 7,3,25, 3,14,4,'soft','hook','part','worn'],
+  slicer:  [ 7, 6,3,26, 3,13,4,'up','blade','thin','pale'],
+  sower:   [10, 8,4,24,-3,13,5,'down','flat','press','sun','patch'],
+  hauler:  [10, 9,4,24,-3,13,5,'deep','block','clamp','sun','short'],
+  envoy:   [ 8, 6,3,26, 2,14,4,'down','blade','press','pale'],
+  king:    [ 9, 8,4,26,-2,13,5,'heavy','hook','thin','cold','point'],
+  baker:   [11,10,5,24, 1,13,5,'soft','round','smile','rose','white'],
+  porter:  [ 9, 9,5,25, 3,13,4,'slit','block','clamp','ochre'],
+  weigher: [ 8, 6,2,24, 1,12,4,'sharp','hook','press','ochre','trim'],
+  debtor:  [ 9, 7,4,26,-1,14,4,'heavy','straight','thin','sun'],
+  boatman: [ 8, 7,4,26,-3,13,4,'deep','blade','part','worn','salt'],
   loaf:    [ 9, 9,5,24, 1,13,5,'almond','round','press','rose'],
   share:   [ 7, 7,3,24,-2,13,4,'side','stub','part','ochre'],
   last:    [ 8, 6,3,26, 3,14,4,'heavy','hook','thin','worn','horseshoe'],
@@ -83,8 +100,8 @@ const skinTones={
 
 function portraitFace(ctx,p,walk,t,sway){
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
-  const id=p.id==='infant'?'nurse':p.id, is=(...ids)=>ids.includes(id);
-  const helmet=is('front','rear','pull','partner','cadet','back');
+  const id=p.id==='infant'?'nurse':p.id==='parent'?'groom':p.id, is=(...ids)=>ids.includes(id);
+  const helmet=is('porter','front','rear','pull','partner','cadet','back');
   if(id==='back')return helm(true);
   const [temple,jaw,chin,h,turn,y,gap,lid,nose,lips,skin,beard]=portraits[id];
   const w=p.jaw, H=dyes[p.hair], D=dyes[p.trim], F=skinTones[skin];
@@ -145,7 +162,7 @@ function portraitFace(ctx,p,walk,t,sway){
   if(skin==='rose'||is('lookout','river','market','young','bowls','flute3')){
     B(flush,2-w,y+3,4);B(flush,w-4,y+3,3);
   }
-  if(is('sister','wheel','share','spar','older','flute3','wash')){
+  if(is('runner','bride','sister','wheel','share','spar','older','flute3','wash')){
     for(const [x,b] of [[3-w,2],[5-w,3],[4-w,4],[w-3,3],[w-2,2]])B(F[2],x,y+b);
   }
   if(older||is('monk','sort','broad')){
@@ -165,6 +182,33 @@ function portraitFace(ctx,p,walk,t,sway){
   mouth();
   bridge();
   hair();
+  if(id==='king'){
+    // Low, open circlet with alternating sapphires and studs.
+    P(I,-11,6,-12,-5,-6,0,0,-9,6,0,12,-5,11,6,0,8);
+    P(gold[2],-10,5,-11,-3,-6,2,0,-7,6,2,11,-3,10,5,0,7);
+    T(gold[5],-10,-2,-6,2,0,-6,6,2,10,-2);
+    T(gold[4],-10,4,0,6,10,4);L(gold[3],0,-5,0,5,3);
+    for(const k of [-10,-6,0,6,10]){
+      const v=k===0?-6:Math.abs(k)===6?3:-3;
+      O(gold[1],k,v,2,2);O(gold[4],k,v,1,1);B(gold[5],k-1,v-1);
+    }
+    O(gold[1],0,3,3,3);O(blue[1],0,3,2,2);B(blue[4],-1,2,2,2);B(ice[5],-1,2);
+    for(const q of [-1,1])lock(q*9,6,q*10,15,2,ash);
+  }
+  if(id==='bride'){
+    braid(-w-1,12,6,-1);
+    T(moss[2],-11,4,-6,0,3,-1,10,3);
+    for(let i=-10;i<=10;i+=4){
+      const v=r(i*i/22)-1;
+      O(i%3?bone[4]:plum[3],i,v,2,2);B(gold[3],i,v);B(bone[5],i-1,v-1);
+      B(moss[4],i+1,v-3,2);
+    }
+  }
+  if(id==='mender')for(const q of [-1,1]){
+    lock(q*8,5,q*10,12,3,bone);B(ash[4],q*8,19,2);B(bone[4],q*9,10);
+  }
+  if(id==='envoy'){B(gold[1],-8,1,6,5);B(gold[4],-7,2,4,2);B(gold[5],-7,2)}
+  if(id==='baker'){B(bone[4],-6,16,2);B(flax[5],-4,17)}
   ctx.restore();
   if(helmet)helm(false);
 
@@ -323,26 +367,26 @@ function portraitFace(ctx,p,walk,t,sway){
     }
   }
 
+  function lock(x,b,u,v,n=3,M=H){
+    L(M[0],x,b,u,v,n);L(M[2],x,b,u,v-1,n-1);
+    L(M[3],x-1,b,u-1,v-2);B(M[4],x-1,b);
+  }
+  function curl(x,b,n,M=H){
+    O(M[0],x,b,n,n);O(M[2],x-1,b-1,n-1,n-1);
+    T(M[3],x-n,b-1,x-2,b-n,x+1,b-n,x+2,b-1);
+    B(M[4],x-2,b-n,2);B(M[1],x,b,2);
+  }
+  function braid(x,start,n,dir=1){
+    for(let i=0;i<n;i++){
+      const v=start+i*3,u=x+dir*(i%2)+r(sway*i/n);
+      O(H[0],u,v,3,3);O(H[2],u,v,2,2);
+      L(H[4],u-1,v-1,u+1,v);B(H[1],u+1,v+1);
+    }
+    B(boots[1],x-2+sway,start+n*3-1,5,2);
+    B(flax[3],x-2+sway,start+n*3-1,3);
+  }
   function hair(){
     const style=p.style;
-    function lock(x,b,u,v,n=3,M=H){
-      L(M[0],x,b,u,v,n);L(M[2],x,b,u,v-1,n-1);
-      L(M[3],x-1,b,u-1,v-2);B(M[4],x-1,b);
-    }
-    function curl(x,b,n,M=H){
-      O(M[0],x,b,n,n);O(M[2],x-1,b-1,n-1,n-1);
-      T(M[3],x-n,b-1,x-2,b-n,x+1,b-n,x+2,b-1);
-      B(M[4],x-2,b-n,2);B(M[1],x,b,2);
-    }
-    function braid(x,start,n,dir=1){
-      for(let i=0;i<n;i++){
-        const v=start+i*3,u=x+dir*(i%2)+r(sway*i/n);
-        O(H[0],u,v,3,3);O(H[2],u,v,2,2);
-        L(H[4],u-1,v-1,u+1,v);B(H[1],u+1,v+1);
-      }
-      B(boots[1],x-2+sway,start+n*3-1,5,2);
-      B(flax[3],x-2+sway,start+n*3-1,3);
-    }
     if(helmet){
       for(const q of [-1,1])lock(q*(w-1),8,q*w,id==='rear'?18:12,3);
       if(id==='cadet')for(let i=-6;i<=6;i+=3)lock(i,8,i+1,10+(i%2?1:0),3);
@@ -478,6 +522,7 @@ function portraitFace(ctx,p,walk,t,sway){
       }
     }else if(style==='wet'){
       const strands={
+        debtor:[[-8,4,-10,13,3],[-5,0,2,8,4],[-1,1,6,10,3],[4,1,9,6,4],[7,5,8,11,2]],
         lookout:[[-6,1,-8,15,3],[-4,0,-4,9,3],[-2,2,1,8,2],[2,1,5,9,3],[6,2,8,10,2]],
         ferry:[[5,0,-5,4,5],[4,2,-9,10,4],[6,3,-3,9,3],[-3,1,-11,5,3],[5,3,8,10,3]],
         borrow:[[-6,2,-7,14,4],[-4,2,0,14,3],[0,1,3,11,4],[4,2,6,11,3],[6,4,9,12,3]],

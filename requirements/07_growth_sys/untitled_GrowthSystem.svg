@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1740" viewBox="0 0 1440 1740" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">《无题》十九的成长流程图</title>
+<desc id="desc">主线和战斗提供成长点，属性与技艺共用。第六章和第十章分别累计十五点和二十五点，可免费洗点。两阵营均可护送同乡，保留原被动。三条路线均在最终战前累计三十点。</desc>
+  <rect x="0" y="0" width="1440" height="1740" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g id="heading">
+<g transform="translate(117 96)">
+  <path d="M0 -58 L50 -37 L46 13 Q42 38 0 62 Q-42 38 -46 13 L-50 -37 Z" stroke="#142F40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#142F40"/>
+  <path d="M0 -49 L41 -32 L37 12 Q33 33 0 52 Q-33 33 -37 12 L-41 -32 Z" stroke="#D8B464" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M0 -39 L5 -26 L4 15 L-4 15 L-5 -26 Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF"/>
+  <path d="M0 -22V12" stroke="#142F40" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-15 13Q0 19 15 13 M0 16V31" stroke="#ECC677" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="0" cy="32" r="4" fill="#ECC677"/>
+<g transform="scale(-1 1)">
+  <path d="M9 29Q29 14 27 -20" stroke="#ECC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M23 9q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+  <path d="M26 -2q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+  <path d="M27 -14q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+</g>
+<g transform="scale(1 1)">
+  <path d="M9 29Q29 14 27 -20" stroke="#ECC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M23 9q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+  <path d="M26 -2q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+  <path d="M27 -14q-10 -3 -10 -12 q9 3 10 12 q9 -3 10 -12 q-9 3 -10 12" stroke="#ECC677" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#ECC677"/>
+</g>
+</g>
+  <text x="202" y="70" font-family="Microsoft YaHei" font-size="23" font-weight="700" text-anchor="start" fill="#96611A">《无题》   /   守夜人 · 十九</text>
+  <text x="206" y="138" font-family="Microsoft YaHei" font-size="53" font-weight="700" text-anchor="start" fill="#142F40">角色成长流程图</text>
+  <text x="882" y="98" font-family="Microsoft YaHei" font-size="52" font-weight="700" text-anchor="middle" fill="#086658">30</text>
+  <text x="882" y="138" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">每条路线总点数</text>
+  <text x="1086" y="98" font-family="Microsoft YaHei" font-size="52" font-weight="700" text-anchor="middle" fill="#086658">4</text>
+  <text x="1086" y="138" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">基础属性</text>
+  <text x="1286" y="98" font-family="Microsoft YaHei" font-size="52" font-weight="700" text-anchor="middle" fill="#086658">15</text>
+  <text x="1286" y="138" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">通用技艺</text>
+  <path d="M990 61V141 M1187 61V141" stroke="#D3E1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M60 182H704 M736 182H1380" stroke="#C8D6DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M714 182l6 -6 6 6 -6 6 Z" stroke="#AC761D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#AC761D"/>
+</g>
+<g id="earn-and-spend">
+  <rect x="60" y="213" width="51" height="40" rx="6" fill="#142F40" stroke="none" stroke-width="2"/>
+  <text x="85.5" y="243" font-family="Microsoft YaHei" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">01</text>
+  <text x="129" y="243" font-family="Microsoft YaHei" font-size="31" font-weight="700" text-anchor="start" fill="#142F40">获得与分配</text>
+  <text x="1380" y="242" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="end" fill="#455F70">首次得点即开放整棵技能树，属性与技艺可以混合培养</text>
+  <rect x="60" y="284" width="300" height="111" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="210" y="329" font-family="Microsoft YaHei" font-size="25" font-weight="700" text-anchor="middle" fill="#142F40">推进主线</text>
+  <text x="210" y="367" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">关键节点奖励一次</text>
+  <rect x="60" y="424" width="300" height="111" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="210" y="469" font-family="Microsoft YaHei" font-size="25" font-weight="700" text-anchor="middle" fill="#142F40">首次完成战斗目标</text>
+  <text x="210" y="507" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">普通 1 点  ·  高难度 2 点</text>
+  <path d="M360 339H381Q395 339 395 353V466Q395 480 381 480H360 M395 410H421" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="395" cy="410" r="5" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(433 410) rotate(-90)" fill="#526F7F"/>
+  <rect x="434" y="332" width="258" height="156" rx="15" fill="#142F40" stroke="none" stroke-width="2"/>
+  <text x="563" y="382" font-family="Microsoft YaHei" font-size="29" font-weight="700" text-anchor="middle" fill="#FFFFFF">可用成长点</text>
+  <text x="563" y="423" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#D6E6EA">可分次投入</text>
+  <text x="563" y="456" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#D6E6EA">余点留到以后</text>
+  <path d="M692 410H727 M749 339H741Q727 339 727 353V466Q727 480 741 480H749" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="727" cy="410" r="5" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(761 339) rotate(-90)" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(761 480) rotate(-90)" fill="#526F7F"/>
+  <rect x="762" y="284" width="374" height="111" rx="12" fill="#EBF6F2" stroke="#6FA89A" stroke-width="2"/>
+  <text x="949" y="319" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="middle" fill="#086658">强化属性</text>
+  <text x="949" y="352" font-family="Microsoft YaHei" font-size="20" font-weight="400" text-anchor="middle" fill="#203948">体魄、耐力、力量、敏捷</text>
+  <text x="949" y="379" font-family="Microsoft YaHei" font-size="18" font-weight="400" text-anchor="middle" fill="#455F70">每项升满 9 点（1、1、2、2、3）</text>
+  <rect x="762" y="424" width="374" height="111" rx="12" fill="#EBF6F2" stroke="#6FA89A" stroke-width="2"/>
+  <text x="949" y="459" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="middle" fill="#086658">学习技艺</text>
+  <text x="949" y="492" font-family="Microsoft YaHei" font-size="20" font-weight="400" text-anchor="middle" fill="#203948">入门 2 点 → 进阶 3 点 → 被动 2 点</text>
+  <text x="949" y="519" font-family="Microsoft YaHei" font-size="18" font-weight="400" text-anchor="middle" fill="#455F70">进攻、防御、步法可兼修</text>
+  <path d="M1136 339H1157Q1171 339 1171 353V466Q1171 480 1157 480H1136 M1171 410H1197" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="1171" cy="410" r="5" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(1209 410) rotate(-90)" fill="#526F7F"/>
+  <rect x="1210" y="350" width="170" height="120" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="1295" y="401" font-family="Microsoft YaHei" font-size="25" font-weight="700" text-anchor="middle" fill="#142F40">确认分配</text>
+  <text x="1295" y="441" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#455F70">保存进度</text>
+  <text x="60" y="578" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="start" fill="#455F70">同一战斗目标只结算一次。失败后可重试，已领取的奖励不重复发放。</text>
+  <path d="M60 610H1380" stroke="#D2DEE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g id="common-chapters">
+  <rect x="60" y="640" width="51" height="40" rx="6" fill="#142F40" stroke="none" stroke-width="2"/>
+  <text x="85.5" y="670" font-family="Microsoft YaHei" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">02</text>
+  <text x="129" y="670" font-family="Microsoft YaHei" font-size="31" font-weight="700" text-anchor="start" fill="#142F40">章节进度与路线选择</text>
+  <text x="1380" y="669" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="end" fill="#455F70">大号数字为累计所得，包含已花掉的成长点</text>
+  <rect x="60" y="710" width="300" height="124" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="84" y="762" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">第一章</text>
+  <text x="336" y="764" font-family="Microsoft YaHei" font-size="32" font-weight="700" text-anchor="end" fill="#225A80">3 点</text>
+  <text x="210" y="807" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#455F70">主线 2 ＋ 战斗 1</text>
+  <path d="M360 772h24" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(396 772) rotate(-90)" fill="#526F7F"/>
+  <rect x="400" y="710" width="300" height="124" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="424" y="762" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">第二章</text>
+  <text x="676" y="764" font-family="Microsoft YaHei" font-size="32" font-weight="700" text-anchor="end" fill="#225A80">6 点</text>
+  <text x="550" y="807" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#455F70">主线 0 ＋ 战斗 3</text>
+  <path d="M700 772h24" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(736 772) rotate(-90)" fill="#526F7F"/>
+  <rect x="740" y="710" width="300" height="124" rx="12" fill="#F3F7FA" stroke="#A2B9C7" stroke-width="2"/>
+  <text x="764" y="762" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">第三至五章</text>
+  <text x="1016" y="764" font-family="Microsoft YaHei" font-size="32" font-weight="700" text-anchor="end" fill="#225A80">12 点</text>
+  <text x="890" y="807" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#455F70">主线 6 ＋ 战斗 0</text>
+  <path d="M1040 772h24" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(1076 772) rotate(-90)" fill="#526F7F"/>
+  <rect x="1080" y="710" width="300" height="124" rx="12" fill="#FFF4D9" stroke="#C49338" stroke-width="2"/>
+  <text x="1104" y="762" font-family="Microsoft YaHei" font-size="24" font-weight="700" text-anchor="start" fill="#96611A">第六章</text>
+  <text x="1356" y="764" font-family="Microsoft YaHei" font-size="32" font-weight="700" text-anchor="end" fill="#96611A">15 点</text>
+  <text x="1230" y="807" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#455F70">主线 1 ＋ 战斗 2</text>
+  <path d="M1230 834V858Q1230 872 1216 872H393Q380 872 380 885V952 M1060 872V952" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="1060" cy="872" r="5" fill="#526F7F"/>
+  <rect x="67" y="852" width="277" height="42" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+  <text x="60" y="878" font-family="Microsoft YaHei" font-size="25" font-weight="700" text-anchor="start" fill="#142F40">粮船送往哪里？</text>
+  <path d="M258 871H354" stroke="#96AAB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(364 871) rotate(-90)" fill="#96AAB4"/>
+  <rect x="286.5" y="897" width="187" height="40" rx="20" fill="#FFFFFF" stroke="#96611A" stroke-width="1.7"/>
+  <text x="380" y="925" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="middle" fill="#96611A">护粮入王城</text>
+  <rect x="966.5" y="897" width="187" height="40" rx="20" fill="#FFFFFF" stroke="#993F35" stroke-width="1.7"/>
+  <text x="1060" y="925" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="middle" fill="#993F35">押粮入南渠</text>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(380 965) rotate(0)" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(1060 965) rotate(0)" fill="#526F7F"/>
+  <rect x="533" y="888" width="374" height="60" rx="8" fill="#FFFAEC" stroke="none" stroke-width="2"/>
+  <text x="720" y="926" font-family="Microsoft YaHei" font-size="23" font-weight="700" text-anchor="middle" fill="#96611A">选定阵营后，首次免费洗点</text>
+</g>
+<g id="factions">
+  <rect x="60" y="966" width="640" height="180" rx="12" fill="#FFF8E9" stroke="#C5994F" stroke-width="2"/>
+  <text x="88" y="1007" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="start" fill="#96611A">第七至九章   ·   主线 3 ＋ 战斗 4</text>
+  <text x="671" y="1009" font-family="Microsoft YaHei" font-size="30" font-weight="700" text-anchor="end" fill="#96611A">22 点</text>
+  <path d="M88 1026h584" stroke="#C5994F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="380" y="1065" font-family="Microsoft YaHei" font-size="26" font-weight="700" text-anchor="middle" fill="#96611A">教会  ·  稳住阵脚</text>
+  <text x="380" y="1100" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">连续挡住同一敌人连招的前两击</text>
+  <text x="380" y="1130" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">第二次普通格挡少耗 4 点体力</text>
+  <rect x="740" y="966" width="640" height="180" rx="12" fill="#FFF2ED" stroke="#CF8D80" stroke-width="2"/>
+  <text x="768" y="1007" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="start" fill="#993F35">第七至九章   ·   主线 3 ＋ 战斗 4</text>
+  <text x="1351" y="1009" font-family="Microsoft YaHei" font-size="30" font-weight="700" text-anchor="end" fill="#993F35">22 点</text>
+  <path d="M768 1026h584" stroke="#CF8D80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="1060" y="1065" font-family="Microsoft YaHei" font-size="26" font-weight="700" text-anchor="middle" fill="#993F35">护田义军  ·  趁隙还手</text>
+  <text x="1060" y="1100" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">使敌人挥空，趁其收招反击</text>
+  <text x="1060" y="1130" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">反击首剑命中返还 4 点体力</text>
+  <path d="M380 1146V1260 M1060 1146V1260" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="60" y="1175" width="1320" height="74" rx="11" fill="#FFF4D9" stroke="#C49338" stroke-width="2"/>
+  <text x="91" y="1222" font-family="Microsoft YaHei" font-size="26" font-weight="700" text-anchor="start" fill="#96611A">第十章</text>
+  <text x="235" y="1221" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="start" fill="#203948">主线 2 ＋ 战斗 1</text>
+  <text x="721" y="1223" font-family="Microsoft YaHei" font-size="32" font-weight="700" text-anchor="middle" fill="#96611A">25 点</text>
+  <text x="1345" y="1221" font-family="Microsoft YaHei" font-size="23" font-weight="700" text-anchor="end" fill="#96611A">选定路线后，第二次免费洗点</text>
+  <path d="M380 1249V1278H280Q270 1278 270 1288V1357 M380 1278H710Q720 1278 720 1288V1357 M1060 1249V1278H1160Q1170 1278 1170 1288V1357 M1060 1278H730Q720 1278 720 1288" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="380" cy="1278" r="5" fill="#526F7F"/>
+  <circle cx="1060" cy="1278" r="5" fill="#526F7F"/>
+  <rect x="188" y="1298" width="164" height="40" rx="20" fill="#FFFFFF" stroke="#96611A" stroke-width="1.7"/>
+  <text x="270" y="1326" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="middle" fill="#96611A">接过捕令</text>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(270 1369) rotate(0)" fill="#526F7F"/>
+  <rect x="596" y="1298" width="248" height="40" rx="20" fill="#FFFFFF" stroke="#695087" stroke-width="1.7"/>
+  <text x="720" y="1326" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="middle" fill="#695087">两线均可护送同乡</text>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(720 1369) rotate(0)" fill="#526F7F"/>
+  <rect x="1088" y="1298" width="164" height="40" rx="20" fill="#FFFFFF" stroke="#993F35" stroke-width="1.7"/>
+  <text x="1170" y="1326" font-family="Microsoft YaHei" font-size="21" font-weight="700" text-anchor="middle" fill="#993F35">接过军旗</text>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(1170 1369) rotate(0)" fill="#526F7F"/>
+</g>
+<g id="final-routes">
+  <rect x="60" y="1370" width="420" height="137" rx="12" fill="#FFF8E9" stroke="#C5994F" stroke-width="2"/>
+  <text x="270" y="1413" font-family="Microsoft YaHei" font-size="28" font-weight="700" text-anchor="middle" fill="#96611A">圣骑士</text>
+  <text x="270" y="1452" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">第十一章起  ·  主线 2 ＋ 战斗 3</text>
+  <text x="270" y="1486" font-family="Microsoft YaHei" font-size="20" font-weight="400" text-anchor="middle" fill="#455F70">最终战  /  第十三章 · 护送麦种</text>
+  <rect x="510" y="1370" width="420" height="137" rx="12" fill="#F6F1FB" stroke="#AC91C9" stroke-width="2"/>
+  <text x="720" y="1413" font-family="Microsoft YaHei" font-size="28" font-weight="700" text-anchor="middle" fill="#695087">失乡骑士</text>
+  <text x="720" y="1452" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">第十一章起  ·  主线 2 ＋ 战斗 3</text>
+  <text x="720" y="1486" font-family="Microsoft YaHei" font-size="20" font-weight="400" text-anchor="middle" fill="#455F70">最终战  /  第十二章 · 窄桥断后</text>
+  <rect x="960" y="1370" width="420" height="137" rx="12" fill="#FFF2ED" stroke="#CF8D80" stroke-width="2"/>
+  <text x="1170" y="1413" font-family="Microsoft YaHei" font-size="28" font-weight="700" text-anchor="middle" fill="#993F35">抵抗军</text>
+  <text x="1170" y="1452" font-family="Microsoft YaHei" font-size="21" font-weight="400" text-anchor="middle" fill="#203948">第十一章起  ·  主线 3 ＋ 战斗 2</text>
+  <text x="1170" y="1486" font-family="Microsoft YaHei" font-size="20" font-weight="400" text-anchor="middle" fill="#455F70">最终战  /  第十二章 · 迎战马丁</text>
+  <path d="M270 1507V1525Q270 1538 283 1538H1157Q1170 1538 1170 1525V1507 M720 1507V1557" stroke="#526F7F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="720" cy="1538" r="5" fill="#526F7F"/>
+  <path d="M-8 -13 L0 0 L8 -13 Z" transform="translate(720 1570) rotate(0)" fill="#526F7F"/>
+  <rect x="60" y="1571" width="1320" height="91" rx="12" fill="#0D564E" stroke="none" stroke-width="2"/>
+  <text x="720" y="1629" font-family="Microsoft YaHei" font-size="31" font-weight="700" text-anchor="middle" fill="#FFFFFF">最终战前累计 30 点     ·     可分配余点，战后不再发点</text>
+  <text x="720" y="1710" font-family="Microsoft YaHei" font-size="22" font-weight="400" text-anchor="middle" fill="#455F70">洗点全额返还属性和技艺投入。剧情本领与阵营被动不消耗成长点，洗点或离队后仍然保留。</text>
+</g>
+</svg>

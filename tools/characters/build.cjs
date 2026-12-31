@@ -8,7 +8,7 @@ fs.mkdirSync(out,{recursive:true});
 const art=new Function(['pixels.js','figures.js','faces.js','ensemble.js','plates.js'].map(read).join('\n')+
   '\nreturn {paintActor,ensemble,dyes,study};')();
 const size=128,frames=12,ground=105;
-const classic=['xix','boy','pope','priest','farmer','clerk','elder','shell'];
+const classic=['xix','boy','pope','priest','farmer','clerk','elder','shell','shore','wounded','towpath'];
 const board=surface(10*size,Math.ceil(people.length/10)*size);
 board.fillStyle='#47444a';board.fillRect(0,0,board.width,board.height);
 // The contact sheet and the offline viewer both sample the actual idle frame.
@@ -24,7 +24,7 @@ function headshot(cell,p,index){
   const x=margin+(col+(columns-total)/2)*tile;
   const y=margin+(rows.slice(0,ch).reduce((a,b)=>a+b,0)+row)*tile+ch*rowGap;
   const offset=classic.includes(p.id)?0:p.lean+Math.round(p.lean*.52);
-  const padding={portrait:6,pope:7,wave:11,sister:12,elder:5,farmer:5,roll:10,flute2:10}[p.id]
+  const padding={portrait:6,king:13,bride:10,pope:7,wave:11,sister:12,elder:5,farmer:5,roll:10,flute2:10}[p.id]
     ??(p.height<65?11:classic.includes(p.id)?8:9);
   p.crop=p.id==='infant'?[34,42]:[43+offset,ground-p.height-padding];
   faces.fillStyle=(row+col)%2?'#353439':'#39383c';
@@ -56,7 +56,7 @@ for(const [index,p] of people.entries()){
   const png=page.png(),file=p.id+'.png';
   write(file,png);
   p.colors=[...art.dyes[p.coat].slice(1,4),...art.dyes[p.trim].slice(2,5)];
-  const title={boy:'报晓 · 跪守',back:'待核册 · 铁手套与末页',shell:'船棚 · 未干的石膏像'}[p.id];
+  const title={boy:'报晓 · 合盔前',back:'待核册 · 铁手套与末页',shell:'船棚 · 未干的石膏像',shore:'右肩 · 旧铁、湿像、新铁'}[p.id];
   if(title){
     const plate=surface(size,size);
     art.study(plate,p.id);
@@ -69,7 +69,7 @@ for(const [index,p] of people.entries()){
 write('roster.png',board.png());
 write('faces.png',faces.png());
 write('index.json',JSON.stringify({size,frames,anchor:[64,ground],rows:['idle','walk'],milliseconds:'per loop',
-  characters:sheets.map(({id,name,chapter,model,file,idle,walk})=>({id,name,chapter,model,file,idle,walk}))},null,2)+'\n');
+  characters:sheets.map(({id,name,chapter,kind,model,file,idle,walk})=>({id,name,chapter,kind,model,file,idle,walk}))},null,2)+'\n');
 console.log('Rendered',people.length,'sheets',counts);
 if(!process.argv.includes('--sheets')){
   const slots={DATA:JSON.stringify(sheets).replace(/</g,'\\u003c'),PIXELS:read('pixels.js'),LANDSCAPE:read('landscape.js'),VIEWER:read('viewer.js')};

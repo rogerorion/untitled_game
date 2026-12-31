@@ -623,3 +623,10 @@
 【人物描写】他右手仍提着剑，左手从腰间取出今早领的追捕令，把两卷纸并排摊在灯下。
 
 【场景描写】两卷追捕令的落款相隔数年。两枚日冠的右下角都缺了一小块。缺口里各有一丝麦芒粗细的红线，一样长，朝同一边弯。
+
+<details>
+<summary>本章人物关系图</summary>
+
+[![第一章《十九》人物关系图](./untitled_Chapter01_Relations.png)](./untitled_Chapter01_Relations.png)
+
+</details>

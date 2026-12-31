@@ -2,7 +2,32 @@
 function study(ctx,id){
   const {box:B,poly:P,line:L,path:T,oval:O,at}=pixels(ctx);
   if(id==='boy'){
-    ctx.translate(64,39);paintActor(ctx,'boy','pose',.36);return;
+    ctx.translate(64,21);
+    // The monk supports the weight from behind. The lowered hands hold nothing.
+    for(const q of [-1,1]){
+      L(ink,20*q,41,24*q,55,11);L(ash[2],20*q,41,24*q,55,9);
+      L(ash[3],18*q,41,22*q,55,4);L(flax[3],18*q,47,25*q,45,2);
+      L(ash[1],24*q,55,14*q,49,8);
+    }
+    paintActor(ctx,'boy','pose',.36);return;
+  }
+  if(id==='shore'){
+    // Detail plate, left to right: worn iron, collapsed plaster, new iron.
+    for(const [i,m] of [steel,bone,ice].entries())at(22+42*i,46,()=>{
+      P(ink,-19,19,-16,0,-6,-10,6,-11,17,0,19,18,7,24,-12,23);
+      P(m[1],-18,18,-15,1,-6,-9,6,-10,16,1,18,17,7,23,-12,22);
+      P(m[3],-16,15,-13,0,-6,-8,5,-9,14,0,16,14,1,18,-11,17);
+      P(m[4],-14,9,-12,0,-5,-7,3,-8,10,-2,-3,1);
+      T(m[5],-14,5,-10,-2,-5,-6,3,-7);T(m[4],-14,19,2,21,15,17);
+      for(const q of [-11,11]){O(m[0],q,16,2,2);O(m[4],q,16,1,1)}
+      P(m[0],-14,9,-10,4,-2,5,7,1,4,6,-5,12,-11,12);
+      P(m[2],-13,9,-9,6,-4,6,2,5,-5,10,-10,11);
+      T(m[5],-13,11,-10,13,-4,12,6,6);
+      T(m[0],2,5,7,2,10,-3);L(m[0],6,3,13,5,2);
+      if(i===0){T(m[5],-11,10,-6,8,-3,7);for(let k=0;k<4;k++)L(m[4],-9+k*4,4-k,-5+k*4,-1-k)}
+      if(i===1){O(m[3],9,0,6,5);O(m[2],9,0,5,4);T(m[4],6,1,9,3,13,1);B(m[5],12,5,2)}
+    });
+    return;
   }
   const m=bone;
   if(id==='back'){

@@ -197,3 +197,10 @@
 【角色|十九】到。
 
 【人物描写】十九迈出队列，裹紧旧披风，第七次跪上圣所的石阶。
+
+<details>
+<summary>本章人物关系图</summary>
+
+[![序章《丰收祭》人物关系图](./untitled_Chapter00_Prologue_Relations.png)](./untitled_Chapter00_Prologue_Relations.png)
+
+</details>
