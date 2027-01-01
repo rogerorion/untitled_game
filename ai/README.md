@@ -15,11 +15,13 @@
 3. 选取下表涉及的专题，按档案中的出处回读原文和指定图片。多专题任务合并核对。核实章次、路线、角色当时所知、规则的适用条件与例外。引用只说明两处有关，改动范围取决于实际变化的字段和后果。
 4. 回答时给出结论、出处与必要的限制。分析改动时分清直接影响、条件性复查和无须调整的提及。只有推断时标明推断。原文有分歧时并列依据，先做不受影响的部分。
 
+每次查询会自动检查[源素材文档](../tools/knowledge/README.md#源素材文档)。清单与制作记录的增删改会提醒美术专题和直接引用它们的条目。
+
 ## 任务与专题
 
 | 任务 | 读哪些说明 | 最容易遗漏 |
 | --- | --- | --- |
-| 画图、返修、实装 | [全项目美术](knowledge/topics/00_art.md)及对象所属专题 | 定稿与旧稿、实显尺寸、图层与导出 |
+| 画图、返修、实装 | [全项目美术](knowledge/topics/00_art.md) · [设计参考索引](../source-assets/nywm_ArtManifest.md#设计参考)及对象所属专题 | 按素材编号对照清单和制作记录，区分预览、定稿与实际导出输入 |
 | 故事、剧本、分支、演出 | [故事](knowledge/topics/01_story.md) · [序章](knowledge/topics/01_story/chapter00.md) · [第一章](knowledge/topics/01_story/chapter01.md) · [第二章](knowledge/topics/01_story/chapter02.md) · [第三章](knowledge/topics/01_story/chapter03.md) | 大纲与规范必读、后续后果、图文同步 |
 | 路线、搭建、回访 | [地图](knowledge/topics/02_maps.md) · [场景](knowledge/topics/03_scenes.md) | 现用图与旧图局部例外、碰撞、遮挡、保留状态 |
 | 称呼、选项、配音、回放 | [对话](knowledge/topics/04_dialogue.md) · [音频](knowledge/topics/09_audio.md) | 揭露时点、静音、输入、目标体验与实装的差别 |

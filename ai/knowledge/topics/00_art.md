@@ -1,6 +1,6 @@
 # 美术生成、返修与实装
 
-**检索词** 全项目美术、像素、插画、光照、材质、装备图鉴、透明图标、采样、UI、对话头像、场景底图、提梁油灯
+**检索词** 全项目美术、像素、插画、光照、材质、装备图鉴、透明图标、采样、UI、对话头像、场景底图、提梁油灯、素材清单、源素材、制作记录、候选稿、定稿版本、设计参考索引、实装素材、导出输入、圣所帧表对照、CHR_SANCTUARY_CAST、SC_CH01_SANCTUARY_COURT
 
 所有美术任务按[项目总规范](../../../nywm_prj.md)完成相应必读，再按[全项目美术生成规范](../../../requirements/00_art/nywm_ArtGeneration.md)第一至三节确定画法。具体尺寸和验收条件取各专项最新规定。样图说明用途，旧素材只说明当时的制作方式。
 
@@ -19,7 +19,19 @@
 - 查[大纲](../../../requirements/01_story/overview/nywm_Story.md)、[章节规范](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)和该章正文，按角色当时所知决定标记、姓名与秘密。按[交接表](../../../requirements/06_items/nywm_CharacterItems.md#nineteen)核实眼前的持有人，常规配装无法代替实物交接。
 - 例见[荒村夜景](../../../requirements/02_maps/chapter02/current/01-荒村夜景.png)和[第二章](../../../requirements/01_story/chapter02/nywm_Chapter02.md)前两场。两处暖光表示同一盏 [T01](../../../requirements/06_items/nywm_ItemCatalog.md#t01) 在不同时刻的位置。人拿走灯后，原处的光和投影也要撤去。灯熄灭时灯身仍在。
 
+## 设计参考与实装素材
+
+从[设计参考索引](../../../source-assets/nywm_ArtManifest.md#设计参考)按用途回查。按[归档规则](../../../requirements/00_art/nywm_ArtGeneration.md#记录设计资料与交付物的关系)区分参考版本、实际导出输入和已接入文件。
+
+本专题自动跟踪素材清单、归档说明、模板和 `source-assets/art/` 下各素材组的 `README.md`。看到变动提醒时，按编号对照清单行与制作记录。例如，查圣所庭院底图可运行 `node tools/knowledge/kb.cjs find SC_CH01_SANCTUARY_COURT`。归档时补齐清单链接。同路径替换源图需同步记录版本，图像内容与实际接入情况另行核实。
+
+- **布局与源图**　[地图预览与场景](../../../source-assets/nywm_ArtManifest.md#地图预览与场景)区分现用图和历史局部。圣所详图只定布局，`SC_CH01_SANCTUARY_COURT` 的实际输入见[庭院制作记录](../../../source-assets/art/sanctuary/README.md)。其余地点按[地图交付要求](../../../requirements/02_maps/nywm_MapDesign.md#地图实装素材交付)查底图、物件及数据，不能用旧地图文件名推定新版接入。
+- **帧表与图集**　按[帧表索引](../../../requirements/08_characters/sprites/index.json)查造型，再按[圣所导出工具](../../../tools/art/sanctuary/pack.cjs)的 `cast` 顺序核对[对应行号](../../../source-assets/nywm_ArtManifest.md#圣所帧表对照)。`CHR_SANCTUARY_CAST` 对应 `cast.png`，第 0–17 行取自 9 张基础帧表，第 18–30 行另绘。改行序时复查[舞台取帧](../../../assets/script/map/sanctuary/SanctuaryStage.ts)和[面板头像](../../../assets/script/ui/sanctuary/VigilPanel.ts)。
+- **离线资料**　[剧情与成长图](../../../source-assets/nywm_ArtManifest.md#剧情与成长)用于设计对照。[关系图工具](../../../tools/characters/relations.cjs)读取离线 HTML 中的图像，不能据此判定角色已经接入。[装备图鉴](../../../source-assets/nywm_ArtManifest.md#装备图鉴)用于对照风格，单件需按物品编号另查交付记录。
+
 ## 交付与复查
+
+按[美术规范第六节](../../../requirements/00_art/nywm_ArtGeneration.md#六素材归档与接入)先查[素材清单](../../../source-assets/nywm_ArtManifest.md)，在[源素材库](../../../source-assets/README.md)归档。按[模板](../../../source-assets/templates/asset/README.md)保存实际提示词或绘制步骤、参考图、迭代取舍和版本。归档时分开登记制作和接入进度，工程仍在使用旧图时保留旧版号。静态引用不代表运行验收通过。
 
 1. 按全项目规范第四节记录章节、路线、时段、参考图各取什么、允许改动部位、源尺寸、实显比例、脚点或握点、状态和应当留空的位置。先合看一件或一帧，候选稿另存。
 2. 区分规则帧表与散件图集。前者按固定格连续读取，后者用打包器给出的矩形。像素和需线性缩放的插画分纹理。庭院源图在 `source-assets/art/sanctuary/court.png`，圣所导出会覆盖运行副本。

@@ -18,6 +18,7 @@ function diagnostics(data, state) {
     if (state.index.outdated.length) warnings.push('索引缺失或过期，本次使用实时资料。需重建 ' + state.index.outdated.join('、'));
     for (const file of data.uncovered) warnings.push('未分配专题 ' + file);
     for (const file of data.unlisted) warnings.push('未在策划索引直接登记 ' + file);
+    for (const file of data.unregistered) warnings.push('美术素材清单尚未链接制作记录 ' + file);
     for (const id of state.removed) warnings.push('已移除知识条目，保留原复核记录 ' + id);
     return warnings;
 }
@@ -34,8 +35,8 @@ function main([command, ...args]) {
     const data = scan();
     if (command === 'build') {
         const updated = build(data);
-        console.log('设计资料 %d 份，知识条目 %d 个。%s。复核记录保持不变。',
-            data.materials.length, Object.keys(data.entries).length,
+        console.log('设计资料 %d 份，源素材文档 %d 份，知识条目 %d 个。%s。复核记录保持不变。',
+            data.materials.length, data.artDocs.length, Object.keys(data.entries).length,
             updated.length ? '更新 ' + updated.join('、') : '索引已是最新');
         for (const issue of data.problems) console.warn('请核对 ' + issue);
         return;
@@ -48,9 +49,10 @@ function main([command, ...args]) {
     const issues = diagnostics(data, state);
     const entries = Object.entries(state.report);
     const pending = entries.filter(([,record]) => record.reason !== '已复核');
-    const summary = {materials:data.materials.length, entries:entries.length, pending:pending.length};
+    const summary = {materials:data.materials.length, artDocs:data.artDocs.length, entries:entries.length, pending:pending.length};
     if (!json) {
-        console.log('设计资料 %d 份，知识条目 %d 个，待处理 %d 个。',summary.materials,summary.entries,summary.pending);
+        console.log('设计资料 %d 份，源素材文档 %d 份，知识条目 %d 个，待处理 %d 个。',
+            summary.materials, summary.artDocs, summary.entries, summary.pending);
         for (const issue of issues) console.log('! ' + issue);
     }
     if (command === 'find') {

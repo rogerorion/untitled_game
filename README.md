@@ -19,7 +19,11 @@ untitled_game/
 ├── requirements/               策划文档、设计图和制作规范
 ├── ai/                         AI 阅读导航和项目知识库
 │   └── knowledge/              专题、重点档案、来源索引和复核记录
-├── source-assets/              离线制作源文件，如圣所庭院底图
+├── source-assets/              美术源素材与制作记录
+│   ├── README.md               归档、命名、版本与接入流程
+│   ├── nywm_ArtManifest.md     设计参考索引、素材编号与工程去向
+│   ├── art/                    角色、场景、道具、装备、界面等源稿
+│   └── templates/asset/        新建素材组时复制的目录与记录模板
 ├── tools/                      离线工具及其依赖配置
 │   ├── art/                    地图、圣所和标题画面的制作工具
 │   ├── audio/                  配音、配乐和音效导出工具
@@ -52,7 +56,10 @@ untitled_game/
 | 修改游戏逻辑 | [脚本](./assets/script/) · [入口组件](./assets/script/entry/ChapterOne.ts) |
 | 调整界面 | [预制体](./assets/Prefabs/ui/) · [页面路径表](./assets/script/ui/PagePaths.ts) |
 | 查找游戏内素材 | [运行资源](./assets/resources/) · [资源加载与释放](./assets/script/resource/JourneyAssets.ts) |
-| 查找制作源文件 | [源素材](./source-assets/) · [圣所庭院源图](./source-assets/art/sanctuary/court.png) · [配音母版](./assets/VigilVoices.json) |
+| 从设计图查游戏素材 | [设计参考索引](./source-assets/nywm_ArtManifest.md#设计参考) · [地图预览与场景](./source-assets/nywm_ArtManifest.md#地图预览与场景) · [圣所角色帧表对照](./source-assets/nywm_ArtManifest.md#圣所帧表对照) |
+| 从工程文件查制作来源 | [素材清单](./source-assets/nywm_ArtManifest.md) · [圣所庭院建档实例](./source-assets/art/sanctuary/README.md) |
+| 新建或返修美术素材 | [美术生成规范](./requirements/00_art/nywm_ArtGeneration.md) · [源素材管理](./source-assets/README.md) · [制作记录模板](./source-assets/templates/asset/README.md) |
+| 查找配音母版 | [VigilVoices.json](./assets/VigilVoices.json) |
 | 导出或检查资源 | [离线工具](./tools/) · [命令定义](./tools/package.json) |
 | 查找工程配置 | [Creator 设置](./settings/) · [构建模板](./build-templates/) · [编辑器扩展](./extensions/) |
 | 回看早期版本 | [HTML 原型](./archive/html-prototype/Vigil.html)，仅供历史参考 |
@@ -61,9 +68,13 @@ untitled_game/
 
 在根目录用 `node tools/knowledge/kb.cjs status` 查看资料变化，用 `node tools/knowledge/kb.cjs find W05` 查编号、名称或关键词。两条命令均只读，直接使用 Node.js，无须安装额外依赖。也可使用 `npm --prefix tools run kb:status` 和 `npm --prefix tools run kb:find -- W05`。
 
+查询时会自动检查[美术素材清单和制作记录](./tools/knowledge/README.md#源素材文档)的变化。用 `node tools/knowledge/kb.cjs find SC_CH01_SANCTUARY_COURT` 可按编号查到清单行和圣所庭院制作记录。
+
 设计以 `requirements/` 中相应原文为准。按[维护步骤](./tools/knowledge/README.md)更新受影响的知识条目。`kb:build` 仅刷新生成索引，`kb:review` 只记录已回读核对的指定版本。
 
 ## 离线制作
+
+制作新图时，先在[素材清单](./source-assets/nywm_ArtManifest.md)查重并登记用途，再将[素材组模板](./source-assets/templates/asset/)复制到 [art/](./source-assets/art/) 的对应分类。候选稿放 `drafts/`，可编辑源稿放 `source/`，采用的交付文件放 `final/`。归档到这里即可完成美术交付。需要同步到游戏时，另行核对接入版本和引用。
 
 调整圣所庭院底图时，请修改[制作源图](./source-assets/art/sanctuary/court.png)。运行[圣所导出工具](./tools/art/sanctuary/pack.cjs)时，它会用源图覆盖[游戏中的副本](./assets/resources/sanctuary/court.png)。
 

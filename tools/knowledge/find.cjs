@@ -1,6 +1,6 @@
 'use strict';
 
-const {kb} = require('./scan.cjs');
+const {kb, topicFor} = require('./scan.cjs');
 
 const lower = s => s.toLowerCase();
 const strip = s => s.replace(/<a\b[^>]*><\/a>/gi, '').replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
@@ -43,6 +43,19 @@ function find(data, report, query) {
     }
     for (const [file, loc] of Object.entries(data.locations)) {
         if (fragment && base && !lower(file).endsWith(base)) continue;
+        for (const asset of loc.assets || []) {
+            if (lower(asset.id) !== q) continue;
+            const doc = data.docs.get(file);
+            hit(file, asset.line, 0, '美术素材', strip(doc.lines[asset.line-1]));
+            for (const {line, target} of doc.links) {
+                if (line !== asset.line || doc.broken.includes(target)) continue;
+                const record = target.split('#')[0];
+                if (data.sources[record]?.kind === '制作记录') {
+                    const heading = data.docs.get(record).headings[0];
+                    hit(record, heading?.[0] || 1, 1, '制作记录', heading?.[2] || asset.id);
+                }
+            }
+        }
         for (const item of loc.items || []) {
             if (lower(item.id) !== q && !lower(item.name).includes(q)) continue;
             const exact = lower(item.id) === q || lower(item.name) === q;
@@ -91,6 +104,7 @@ function find(data, report, query) {
     };
     for (const [file,doc] of data.docs) {
         const knowledge = byFile.has(file);
+        const kind = file.startsWith('source-assets/') ? data.sources[file].kind : '提及';
         for (const [i,line] of doc.lines.entries()) {
             if (knowledge && (i === 0 || line.startsWith('**检索词**'))) continue;
             const n = i+1;
@@ -100,18 +114,18 @@ function find(data, report, query) {
             if (!linked && at < 0) continue;
             const heading = line.startsWith('#');
             hit(file, n, linked ? (knowledge ? 4 : 1) : heading ? 3 : knowledge ? 5 : 6,
-                linked ? '引用' : heading ? '标题' : knowledge ? '知识' : '提及', snippet(text, at));
+                linked ? '引用' : heading ? '标题' : knowledge ? '知识' : kind, snippet(text, at));
         }
     }
     // Surface topic and object guidance even when the raw document uses only a numeric ID.
     const matched = new Set([...hits.values()].filter(h => h.rank <= 3 || h.rank === 6).map(h => h.file));
     for (const file of matched) {
-        const topic = file.match(/^requirements\/([^/]+)\//)?.[1];
+        const topic = topicFor(file);
         const owner = data.entries['topics/' + topic];
         if (owner) hit(owner.file, 1, 2, '专题', owner.title);
         if (!primary.has(file) || !file.startsWith(kb + '/')) continue;
         for (const {target, line} of data.docs.get(file).links) {
-            if (!target.startsWith('requirements/') || data.docs.get(file).broken.includes(target)) continue;
+            if (!/^(requirements|source-assets)\//.test(target) || data.docs.get(file).broken.includes(target)) continue;
             const [dest, anchor] = target.split('#');
             const doc = data.docs.get(dest);
             const n = anchor ? doc?.anchors[anchor] : 0;

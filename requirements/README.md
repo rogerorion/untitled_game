@@ -17,6 +17,7 @@
 
 | 专题 | 规范与参考 |
 | --- | --- |
+| 00 美术 | [生成与交稿规范](./00_art/nywm_ArtGeneration.md) · [设计参考索引](../source-assets/nywm_ArtManifest.md#设计参考) · [源素材管理](../source-assets/README.md) · [素材清单](../source-assets/nywm_ArtManifest.md) · [制作记录模板](../source-assets/templates/asset/README.md) |
 | 02 地图 | [地图设计](./02_maps/nywm_MapDesign.md) · [王国全境图](./02_maps/world/current/alden-year7-v3.png) · [第一章详图](./02_maps/chapter01/current/) · [第二章详图](./02_maps/chapter02/current/) |
 | 03 场景 | [场景搭建设计](./03_scenes/nywm_SceneDesign.md) |
 | 04 对话 | [对话系统](./04_dialogue/nywm_DialogueSystem.md) |
@@ -34,7 +35,7 @@
 
 ```text
 requirements/
-├── 00_art/                 全项目美术生成规范
+├── 00_art/                 美术生成、返修、归档与交付规范
 ├── 01_story/               故事与剧本
 │   ├── overview/           故事大纲、完整剧情流程图和章节设计规范
 │   ├── chapter00/          序章剧本与人物关系图
@@ -63,3 +64,5 @@ requirements/
 - **同一章的剧本和地图使用相同编号**。例如，第一章的[剧本与关系图](./01_story/chapter01/)和[地图](./02_maps/chapter01/)都在对应主题的 `chapter01/` 下。
 - **查找现用地图时打开 `current/`**。旧稿按版本保存在 `history/vNN/` 下。[地图设计](./02_maps/nywm_MapDesign.md)文末列有新旧版本的对照链接。
 - **新增资料时同步更新索引**。将文档放入对应主题目录，并在本页上方的章节表或专题表中补充相对链接。
+- **查设计资料的去向**。设计图、图鉴和帧表留在原位。按[设计参考索引](../source-assets/nywm_ArtManifest.md#设计参考)区分设计预览、定稿基准、历史稿和实际导出输入。例如，[圣所详图](../source-assets/nywm_ArtManifest.md#地图预览与场景)用于核对布局，[九张基础帧表](../source-assets/nywm_ArtManifest.md#圣所帧表对照)则直接参与拼图。
+- **登记新交付物**。新制的游戏美术放在 [source-assets/art/](../source-assets/art/)，在[素材清单](../source-assets/nywm_ArtManifest.md)登记制作及接入状态。新增或换版的配套图同步更新设计参考分组，单个角色仍由[帧表索引](./08_characters/sprites/index.json)维护。

@@ -7,7 +7,13 @@ const {createHash} = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const kb = 'ai/knowledge';
 const projectRules = ['AGENTS.md', 'nywm_prj.md', 'nywm_Engineering.md'];
-const standaloneDocs = new Set([...projectRules, 'ai/README.md'].map(file => file.toLowerCase()));
+const artManifest = 'source-assets/nywm_ArtManifest.md';
+const artGuides = new Map([
+    [artManifest, '美术素材清单'],
+    ['source-assets/README.md', '源素材管理'],
+    ['source-assets/templates/asset/README.md', '制作记录模板']
+]);
+const artStorage = new Set(['drafts', 'temp', 'source', 'final', 'history']);
 const abs = file => path.join(root, file);
 const hash = data => createHash('sha256').update(data).digest('hex');
 const sorted = object => Object.fromEntries(Object.keys(object).sort().map(key => [key, object[key]]));
@@ -15,19 +21,35 @@ const normalize = text => text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
 const read = file => normalize(fs.readFileSync(abs(file), 'utf8'));
 const textFile = /\.(?:md|json|html?|svg|txt|csv|ts|js|cjs)$/i;
 
-function files(dir) {
+function files(dir, include) {
     const list = [];
     for (const entry of fs.readdirSync(abs(dir), {withFileTypes:true})) {
-        if (entry.name === '.git') continue;
         const file = dir + '/' + entry.name;
-        if (entry.isDirectory()) list.push(...files(file));
+        if (entry.name === '.git' || (include && !include(file, entry))) continue;
+        if (entry.isDirectory()) list.push(...files(file, include));
         else if (entry.isFile()) list.push(file);
         else throw Error('请核实非普通文件 ' + file);
     }
     return list.sort();
 }
 
+// Discover new groups independently of links in the manifest. Skip the artwork itself.
+function includeArtDoc(file, entry) {
+    if (file.startsWith('source-assets/art/')) {
+        return entry.isDirectory() ? !artStorage.has(entry.name.toLowerCase()) : entry.name === 'README.md';
+    }
+    if (!entry.isDirectory()) return artGuides.has(file);
+    return file === 'source-assets/art' || [...artGuides.keys()].some(doc => doc.startsWith(file + '/'));
+}
+
+function topicFor(file) {
+    if (file.startsWith('source-assets/')) return '00_art';
+    return file.match(/^requirements\/([^/]+)\//)?.[1];
+}
+
 function role(file) {
+    if (artGuides.has(file)) return artGuides.get(file);
+    if (file.startsWith('source-assets/art/')) return '制作记录';
     if (file.includes('/history/') || file.endsWith('/nywm_EquipmentAtlas.png')) return '历史参考';
     if (file.includes('/current/') || file.endsWith('/nywm_EquipmentAtlas_Pixel.png')) return '现用图';
     if (file.includes('/99_records/')) return '开发记录';
@@ -51,7 +73,7 @@ function linkTarget(file, raw) {
 
 function parseMarkdown(file, text) {
     const lines = text.split('\n');
-    const headings = [], anchors = {}, items = [], links = [];
+    const headings = [], anchors = {}, items = [], assets = [], links = [];
     const aliases = new Set();
     let fence;
     for (const [index, line] of lines.entries()) {
@@ -71,6 +93,10 @@ function parseMarkdown(file, text) {
                 if (alias) aliases.add(alias);
             }
         }
+        if (file === artManifest) {
+            const asset = line.match(/^\|\s*`?([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)`?\s*\|/);
+            if (asset) assets.push({id:asset[1], line:n});
+        }
         const plain = line.replace(/`[^`]*`/g, '');
         for (const match of plain.matchAll(/<a\s+id=["']([^"']+)["']/gi)) anchors[match[1]] = n;
         const item = plain.match(/^\|\s*<a id="([^"]+)"><\/a>\s*([a-z]+\d+)\s*\|\s*([^|]+)/i);
@@ -82,7 +108,7 @@ function parseMarkdown(file, text) {
             if (target) links.push({target, line:n});
         }
     }
-    return {file, lines, headings, anchors, items, links, aliases:[...aliases]};
+    return {file, lines, headings, anchors, items, assets, links, aliases:[...aliases]};
 }
 
 function hasAnchor(doc, anchor) {
@@ -100,6 +126,9 @@ function scan() {
         badSources.add(file);
     }
     const materials = files('requirements');
+    const artDocs = fs.existsSync(abs('source-assets')) ? files('source-assets', includeArtDoc) : [];
+    const topicSources = [...materials, ...artDocs];
+    const standaloneDocs = new Set([...projectRules, 'ai/README.md', ...artDocs].map(file => file.toLowerCase()));
     const articles = [kb + '/topics', kb + '/entities'].flatMap(dir =>
         fs.existsSync(abs(dir)) ? files(dir).filter(f => f.endsWith('.md')) : []);
     if (fs.existsSync(abs('ai/README.md'))) articles.push('ai/README.md');
@@ -107,7 +136,7 @@ function scan() {
     // Scan both raw and authored content. Never walk generated files or review records.
     const sprites = 'requirements/08_characters/sprites/index.json';
     let spriteText;
-    for (const file of [...projectRules, ...materials, ...articles]) {
+    for (const file of [...projectRules, ...topicSources, ...articles]) {
         for (let dir = path.posix.dirname(file); dir !== '.'; dir = path.posix.dirname(dir)) {
             directories.add(dir);
         }
@@ -121,9 +150,10 @@ function scan() {
         if (file.endsWith('.md')) {
             const doc = parseMarkdown(file, data);
             docs.set(file, doc);
-            const {headings, anchors, aliases, items} = doc;
+            const {headings, anchors, aliases, items, assets} = doc;
             locations[file] = {headings, anchors};
             if (items.length) locations[file].items = items;
+            if (assets.length) locations[file].assets = assets;
             if (file.startsWith('ai/')) {
                 const id = file === 'ai/README.md' ? 'navigation' : file.slice(kb.length + 1, -3);
                 entries[id] = {file, title:headings[0]?.[2] || id, aliases, hash:digest};
@@ -185,14 +215,14 @@ function scan() {
         const inputs = {};
         const topic = id.match(/^topics\/([^/]+)$/)?.[1];
         if (topic) {
-            for (const file of materials) if (file.startsWith('requirements/' + topic + '/')) inputs[file] = digests[file];
+            for (const file of topicSources) if (topicFor(file) === topic) inputs[file] = digests[file];
         }
         for (const {target} of doc.links) {
             const file = target.split('#')[0];
             if (file === entry.file) continue;
             if (Object.hasOwn(digests, file)) inputs[file] = digests[file];
-            else if (file.startsWith('requirements/')) {
-                for (const source of materials) if (source.startsWith(file + '/')) inputs[source] = digests[source];
+            else if (directories.has(file)) {
+                for (const source of topicSources) if (source.startsWith(file + '/')) inputs[source] = digests[source];
             } else if (/^(tools|assets)\//.test(file) && textFile.test(file) && fs.existsSync(abs(file))
                 && fs.lstatSync(abs(file)).isFile() && fs.realpathSync(abs(file)).startsWith(root + path.sep)) {
                 // Only explicitly cited project files, e.g. the voice exporter.
@@ -201,11 +231,13 @@ function scan() {
         }
         dependencies[id] = sorted(inputs);
     }
-    const uncovered = materials.filter(f => f !== 'requirements/README.md' && !entries['topics/' + f.split('/')[1]]);
+    const uncovered = topicSources.filter(f => f !== 'requirements/README.md' && !entries['topics/' + topicFor(f)]);
     const listed = new Set(docs.get('requirements/README.md')?.links.map(l => l.target.split('#')[0]));
     const unlisted = materials.filter(f => f.endsWith('.md') && f !== 'requirements/README.md' && !listed.has(f));
+    const registered = new Set(docs.get(artManifest)?.links.map(l => l.target.split('#')[0]));
+    const unregistered = artDocs.filter(f => !artGuides.has(f) && !registered.has(f));
     return {sources:sorted(sources), entries:sorted(entries), locations:sorted(locations), refs:sorted(refs),
-        frames, materials, docs, dependencies, problems, badSources, uncovered, unlisted};
+        frames, materials, artDocs, docs, dependencies, problems, badSources, uncovered, unlisted, unregistered};
 }
 
-module.exports = {scan, kb, abs, hash, read, sorted};
+module.exports = {scan, kb, abs, hash, read, sorted, topicFor};

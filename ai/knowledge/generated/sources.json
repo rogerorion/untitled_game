@@ -2,7 +2,7 @@
   "AGENTS.md": {"kind":"项目规则","hash":"eb073291f79be05a88f830664e8efe347a1c87c753aab8784e6207e19c315a7b"},
   "nywm_Engineering.md": {"kind":"项目规则","hash":"465d76bc47ab3ba440fdf15e25aaacd768e90db27258387ae92ebe73e7ff5d70"},
   "nywm_prj.md": {"kind":"项目规则","hash":"efffd33b237d57dbdd66668d6fb0910c8f97b1ea8b7f5ced503a19bca9f1d492"},
-  "requirements/00_art/nywm_ArtGeneration.md": {"kind":"设计资料","hash":"a8757f73ef9cae393935eefc0f22519cdc6a4e7ae34ecd90954d2856c5ded26d"},
+  "requirements/00_art/nywm_ArtGeneration.md": {"kind":"设计资料","hash":"1f29c9a48c8608b6c7fc48cf799e51f0fe35d3f5a936274c8257571a5ea3a832"},
   "requirements/01_story/chapter00/nywm_Chapter00_Prologue.md": {"kind":"设计资料","hash":"e814bf15f1082511d6eff3ee2c3575c3fc9f6dffe3bea0ff7cca23849f5cc6fe"},
   "requirements/01_story/chapter00/nywm_Chapter00_Prologue_Relations.png": {"kind":"配套资料","hash":"73ed75243258acbe98d04bbe9dc1394c2f8f71e47957122bd3d65bad32662f3b"},
   "requirements/01_story/chapter01/nywm_Chapter01.md": {"kind":"设计资料","hash":"5b486b41d9d6d8a8804b1b834dceb4033a1b8cac8663aae3cfa911c8ce856f91"},
@@ -27,7 +27,7 @@
   "requirements/02_maps/chapter02/current/04-旧渡口与上游纤道.png": {"kind":"现用图","hash":"07bb5cefa267be79187d15eea3a2f99353b1617da91355d9fa5653f71272d08d"},
   "requirements/02_maps/chapter02/history/v01/old-ferry-v1.png": {"kind":"历史参考","hash":"efdffbab2e602903d8c0f0bd91e4ba89957cda4e886767de1cc8cf4d2343cb0f"},
   "requirements/02_maps/chapter02/history/v01/region-overview-v1.png": {"kind":"历史参考","hash":"68851b159b63ecea07fc33592ddbaa2191bb2c4ea8c86fd698a84f3eec0b36d0"},
-  "requirements/02_maps/nywm_MapDesign.md": {"kind":"设计资料","hash":"464fab1d2c9a62685e4ff8fa24f3573176b0e1f6c45c06a765eeef0db17173b5"},
+  "requirements/02_maps/nywm_MapDesign.md": {"kind":"设计资料","hash":"c272f2ab0a982f74b6490ac841a8b7a5759e48ef0591533776e24bf897b1f7e6"},
   "requirements/02_maps/world/current/alden-year7-v3.png": {"kind":"现用图","hash":"8c644f24e03b75cb359c59ebf8a49a491fb06282f7ed3b3ecbf13d7810c7040d"},
   "requirements/02_maps/world/history/v02/alden-year7-v2.png": {"kind":"历史参考","hash":"bfbcfc855505f1453f1ff86168fea90bfd32795043963544b654be59fdd61285"},
   "requirements/03_scenes/nywm_SceneDesign.md": {"kind":"设计资料","hash":"45178289e6b76db5448a3261cc0a891d3f928e2ec3db87ee0e6ec0881b49d88b"},
@@ -149,5 +149,9 @@
   "requirements/08_characters/sprites/younger.png": {"kind":"帧表","hash":"0373a9987619f9e7a31b1f131689864f98cf17097757b2a39970ca28f516bdad"},
   "requirements/09_audio/nywm_Audio.md": {"kind":"待补充","hash":"3924d4dbd9edd740edff84431ee2e54be1a83a00b13932ea7b92545fcb16cfee"},
   "requirements/99_records/nywm_record.md": {"kind":"开发记录","hash":"c1ca956d8473dbfc323ffb26a15f117f38580561bd5ecd9dba4bbc0bd6b83431"},
-  "requirements/README.md": {"kind":"目录","hash":"ff8e313ff439acd88392de880d09c276575c48bee96ec4eda0a280c472797d3d"}
+  "requirements/README.md": {"kind":"目录","hash":"c0dbb49bdd41f2226d1e90b381adcb04fae9cc9803b84b82bd06e71fad057d81"},
+  "source-assets/README.md": {"kind":"源素材管理","hash":"30bc3a2dba02568bb223265d363185e70a8748b547569a0f28aab5db261cf30d"},
+  "source-assets/art/sanctuary/README.md": {"kind":"制作记录","hash":"a5a3b0266f983eb341ba36f07bdfc188a70267e43f6d4271dc4d278e6d9ed516"},
+  "source-assets/nywm_ArtManifest.md": {"kind":"美术素材清单","hash":"5bd7a559f2618cf04ac02ec92c0f70344d3a2c8cc3a7d6d71828fb97dcdbb861"},
+  "source-assets/templates/asset/README.md": {"kind":"制作记录模板","hash":"5bd4ec9b8c88de64b3783984568e4d5dce3f5114701eebd4aaa19ea50564b290"}
 }

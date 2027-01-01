@@ -19,6 +19,15 @@
 4. **生成并核对。** 执行 `build`，随后运行 `status`，取得每个待处理条目的完整 `条目ID@版本`。对照该版本再确认正文、图源、例外和关联。若刚才更改了说明或来源，重新取版本并核对。目录、已删除条目的历史记录等提示需逐项解释。
 5. **逐项确认。** 给 `review` 传入已核对的完整参数，例如 `"entities/items/W05@…"`，把省略号换成实际的 64 位版本。可用空格分隔多项。不要把当前扫描的全部结果直接转给复核命令。工具在写前重新比对，缺少来源、版本变化或保存失败时不会确认这批内容。再次运行 `status`，如实报告仍然存疑的条目。
 
+## 源素材文档
+
+每次运行命令时，工具会重新扫描[素材清单](../../source-assets/nywm_ArtManifest.md)、[归档说明](../../source-assets/README.md)、[记录模板](../../source-assets/templates/asset/README.md)和 `source-assets/art/` 下各级素材组的 `README.md`。这组文件单独计数，在 JSON 摘要中对应 `artDocs`。制作记录无需登记到策划索引。
+
+- **新增或换版。** 新组即使还没有清单链接，也会被发现。`status` 和 `find` 会提示未登记的制作记录。请从清单对应行直接链接组内 `README.md`，同组多个编号可以共用记录。
+- **查询。** 用 `node tools/knowledge/kb.cjs find SC_CH01_SANCTUARY_COURT` 查完整编号，结果会优先显示清单表格中首列匹配的行和该行链接的[制作记录](../../source-assets/art/sanctuary/README.md)。用 `node tools/knowledge/kb.cjs find nywm_ArtManifest.md --all` 反查清单及其各节的引用。
+- **复核。** 文档增删、改名或正文变化会提醒[美术专题](../../ai/knowledge/topics/00_art.md)和直接引用对应文件或目录的条目。失效的相对链接或已收录文档的失效锚点会列出出处与行号。刷新索引后仍须回读变化并逐项复核。
+- **范围。** 扫描跳过素材组的 `drafts/`、`temp/`、`source/`、`final/` 和 `history/`。源素材图片和分层文件只在被链接时检查路径，原路径替换图片需同步记录版号和用途。工具不会后台监听、自动改写清单或确认接入状态。
+
 ## 内容约定
 
 - 专题放在 `ai/knowledge/topics/<主题目录名>.md`，例如 `06_items.md`。分章页放在对应子目录。覆盖主题、必读材料、规则、条件、例外和修改影响。新专题同步登记 [AI 导航](../../ai/README.md)。
@@ -32,6 +41,6 @@
 
 扫描器将根目录的 `AGENTS.md`、[项目总规范](../../nywm_prj.md)和[工程开发规范](../../nywm_Engineering.md)登记为项目规则。扫描会跟踪两份规范的变化，任务的必读范围仍由总规范决定。条目引用工程细节时直接链接工程规范中对应的小节。
 
-`generated/` 的 `sources.json` 是来源指纹与资料分类，`locations.json` 收录标题、锚点和物品编号，`references.json` 按目标反查引用行，`entries.json` 保存知识条目、检索词和指纹，`frames.json` 来自角色帧表清单。行号只用于当前版本定位。文本统一换行后比对，图片直接按内容比对。索引和知识文件随项目保存。
+`generated/` 的 `sources.json` 是来源指纹与资料分类，`locations.json` 收录标题、锚点、物品编号和美术素材编号，`references.json` 按目标反查引用行，`entries.json` 保存知识条目、检索词和指纹，`frames.json` 来自角色帧表清单。行号只用于当前版本定位。文本统一换行后比对，`requirements/` 中的图片直接按内容比对。索引和知识文件随项目保存。
 
 `reviews.json` 单独保存已核对的条目与直接来源指纹。生成索引不会写入它。即使索引丢失或过期，两个只读命令仍按磁盘内容即时扫描。复核记录损坏时先找回可信版本，不能用新扫描覆盖。遇到 `reviews.json.lock` 时先确认是否有另一位维护者正在写入，不能抢写。工具只校验文件版本，复核结论由阅读者负责。

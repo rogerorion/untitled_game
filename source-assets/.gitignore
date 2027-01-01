@@ -1,0 +1,4 @@
+# Candidate images and working exports stay local. Keep the source and release files.
+/art/**/drafts/*
+!/art/**/drafts/.gitkeep
+/art/**/temp/
