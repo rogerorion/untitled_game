@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {loadImage, createCanvas} = require('@napi-rs/canvas');
 const costumes = require('./costumes.cjs');
-const documents = path.resolve(__dirname, '../../requirements');
+const documents = path.resolve(__dirname, '../../requirements/08_characters');
 const source = process.argv[2] || 'E:/asserts_resources/俯视RPG成套素材/角色';
 const read = name => fs.readFileSync(name, 'utf8');
 

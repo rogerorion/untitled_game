@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const surface=require('./raster.cjs'),people=require('./roster.cjs');
 const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
-const docs=path.resolve(__dirname,'../../requirements'),out=path.join(docs,'character-sprites');
+const docs=path.resolve(__dirname,'../../requirements/08_characters'),out=path.join(docs,'sprites');
 const write=(file,bytes)=>fs.writeFileSync(path.join(out,file),bytes);
 fs.mkdirSync(out,{recursive:true});
 const art=new Function(['pixels.js','figures.js','faces.js','ensemble.js','plates.js'].map(read).join('\n')+

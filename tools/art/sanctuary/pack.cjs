@@ -194,9 +194,9 @@ function cart(c,i){
 module.exports=async function(){
   fs.mkdirSync(root,{recursive:true});
   const save=(name,c)=>fs.writeFileSync(root+name+'.png',c.toBuffer('image/png'));
-  fs.copyFileSync(path.join(__dirname,'court.png'),root+'court.png');
+  fs.copyFileSync('source-assets/art/sanctuary/court.png',root+'court.png');
   const castSheet=createCanvas(1536,128*(cast.length*2+13)),c=castSheet.getContext('2d');
-  for(const [i,id] of cast.entries())c.drawImage(await loadImage('requirements/character-sprites/'+id+'.png'),0,i*256);
+  for(const [i,id] of cast.entries())c.drawImage(await loadImage('requirements/08_characters/sprites/'+id+'.png'),0,i*256);
   c.drawImage(sheet(128,128,12,13,(ctx,i)=>action(ctx,Math.floor(i/12),i%12)),0,cast.length*256);
   save('cast',castSheet);
   save('watch',sheet(128,128,12,12,(ctx,i)=>{
@@ -206,8 +206,9 @@ module.exports=async function(){
   save('travel',sheet(128,128,12,3,travel));
   save('rite',sheet(176,128,12,7,rite));
   save('cart',sheet(342,162,6,2,cart));
-  const read=file=>fs.readFileSync('requirements/01_Story/untitled_'+file+'.md','utf8');
-  const scenes=[read('Chapter00_Prologue').split('## 第八场')[1],...read('Chapter01').split('## ').slice(1,4)];
+  const read=file=>fs.readFileSync('requirements/01_story/'+file,'utf8');
+  const scenes=[read('chapter00/untitled_Chapter00_Prologue.md').split('## 第八场')[1],
+    ...read('chapter01/untitled_Chapter01.md').split('## ').slice(1,4)];
   const lines=scenes.map(s=>Array.from(s.matchAll(/【(?:角色\|([^】]+)|(旁白))】([^\r\n]+)/g),m=>[m[1]||m[2],m[3]]));
   if(lines.map(a=>a.length).join()!=='5,27,9,19')throw Error('Recheck sanctuary cues against the chapter');
   fs.writeFileSync(root+'lines.json',JSON.stringify(lines,null,2)+'\n');

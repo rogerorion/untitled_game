@@ -2,7 +2,13 @@
   "name": "untitled-creator-tools",
   "private": true,
   "scripts": {
-    "test": "cd .. && node tools/check-chapter.cjs && node tools/check-journey.cjs"
+    "pack": "cd .. && node tools/pack.cjs",
+    "audio": "cd .. && node tools/audio/export-audio.cjs",
+    "effects": "cd .. && node tools/audio/export-effects.cjs",
+    "characters": "cd .. && node tools/characters/build.cjs",
+    "check:chapter": "cd .. && node tools/checks/check-chapter.cjs",
+    "check:journey": "cd .. && node tools/checks/check-journey.cjs",
+    "test": "npm run check:chapter && npm run check:journey"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.96",

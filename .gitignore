@@ -6,6 +6,7 @@ library/
 temp/
 local/
 build/
+!tools/build/
 profiles/
 native
 node_modules/
@@ -16,17 +17,3 @@ node_modules/
 *.pem
 *.key
 .env
-#//////////////////////////
-# NPM
-#//////////////////////////
-node_modules/
-
-#//////////////////////////
-# VSCode
-#//////////////////////////
-.vscode/
-
-#//////////////////////////
-# WebStorm
-#//////////////////////////
-.idea/

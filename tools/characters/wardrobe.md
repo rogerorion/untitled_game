@@ -1,6 +1,6 @@
 # 旧版换装图鉴底稿
 
-本文件仅供 [旧版生成器](./legacy.cjs) 复现原有 38 种身份的装束与示例文案，输出为 `untitled_characters_legacy.html`。旧版人物关系、台词和任务仅作历史参考。当前角色请查阅[分章人物志](../../requirements/untitled_characters.md)，剧情以[故事大纲](../../requirements/01_Story/untitled_Story.md)为准。
+本文件仅供 [旧版生成器](./legacy.cjs) 复现原有 38 种身份的装束与示例文案，输出为 `requirements/08_characters/untitled_characters_legacy.html`。旧版人物关系、台词和任务仅作历史参考。当前角色请查阅[分章人物志](../../requirements/08_characters/untitled_charactersList.md)，剧情以[故事大纲](../../requirements/01_story/overview/untitled_Story.md)为准。
 
 ## 神权核心角色
 

@@ -6,9 +6,9 @@ const {loadImage} = require('@napi-rs/canvas');
 require.extensions['.ts'] = (m,path) => m._compile(ts.transpileModule(fs.readFileSync(path,'utf8'), {
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2019}
 }).outputText,path);
-const {surface,PilgrimMap}=require('./art/PilgrimMap.ts');
-const {ForestMap}=require('./art/ForestMap.ts');
-const {Plate}=require('./art/PrologueView.ts');
+const {surface,PilgrimMap}=require('./art/maps/PilgrimMap.ts');
+const {ForestMap}=require('./art/maps/ForestMap.ts');
+const {Plate}=require('./art/maps/PrologueView.ts');
 const out='assets/resources/scenery/';
 fs.mkdirSync(out,{recursive:true});
 function save(name,canvas){fs.writeFileSync(out+name+'.png',canvas.toBuffer('image/png'))}

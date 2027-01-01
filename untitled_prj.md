@@ -8,7 +8,7 @@
 
 每次开始或恢复项目任务时，第一步是从项目根目录完整读取最新版 `untitled_prj.md`。在修改文件、操作编辑器、运行脚本、测试或构建之前，先核对本次任务涉及的条款。规范有更新时重新读取，不凭上次会话的记忆执行。
 
-根目录的 [AGENTS.md](./AGENTS.md) 指引 Codex 读取本文件。项目开发规则统一在本文件维护。
+根目录的 [AGENTS.md](./AGENTS.md) 指引 Codex 读取本文件。项目开发规则统一在本文件维护。工程入口和常用命令见[工程首页](./README.md)，各章剧本、设计规范及图鉴见[策划与设计索引](./requirements/README.md)。
 
 ### 改动后的自行验收与按需测试
 
@@ -17,19 +17,23 @@
 
 ### 故事与剧情
 
-- 任务涉及故事或剧情时，先完整阅读最新版 [untitled_Story.md](./requirements/01_Story/untitled_Story.md)，以其中的故事背景和大纲为依据。此要求也适用于涉及叙事的章节脚本、任务、对白、旁白、演出和分支逻辑。随后完整阅读[章节故事设计规范](./requirements/01_Story/untitled_ChapterStoryDesign.md)。组织名称要能提示身份或职责，首次出场要让玩家看懂成员的行动与动机。节日、仪式和事件的名称要能让人想到当天要做的事。
+- 任务涉及故事或剧情时，先完整阅读最新版 [untitled_Story.md](./requirements/01_story/overview/untitled_Story.md)，以其中的故事背景和大纲为依据。此要求也适用于涉及叙事的章节脚本、任务、对白、旁白、演出和分支逻辑。随后完整阅读[章节故事设计规范](./requirements/01_story/overview/untitled_ChapterStoryDesign.md)。组织名称要能提示身份或职责，首次出场要让玩家看懂成员的行动与动机。节日、仪式和事件的名称要能让人想到当天要做的事。
 - 如需新增、删改或推翻既有故事设定、人物关系、关键事件、分支或结局，尽量在动手前向用户说明拟改内容、原因和影响，确认后再修改。用户已明确要求或确认的改动无需重复确认。按既有设定实现剧情或修正不改变原意的错字，可直接进行。
-- 每次新增或修改故事设计、剧情大纲或剧本后，必须在同一次交付中更新[大纲](./requirements/01_Story/untitled_Story.md)「故事走向」里的 Mermaid 流程图，并从更新后的源码重新导出[完整剧情流程图 PNG](./requirements/01_Story/untitled_Story.png)。按章节故事设计规范逐条核对路线、选择后果和结局，检查图片可读性。图文同步属于交稿工作，无须启动游戏。
+- 每次新增或修改故事设计、剧情大纲或剧本后，必须在同一次交付中更新[大纲](./requirements/01_story/overview/untitled_Story.md)「故事走向」里的 Mermaid 流程图，并从更新后的源码重新导出[完整剧情流程图 PNG](./requirements/01_story/overview/untitled_Story.png)。按章节故事设计规范逐条核对路线、选择后果和结局，检查图片可读性。图文同步属于交稿工作，无须启动游戏。
+
+### 美术资料
+
+美术生成、返修、审看与实装统一参照[全项目美术生成规范](./requirements/00_art/untitled_ArtGeneration.md)，具体尺寸和验收条件见对应专项规范。
 
 ### 角色美术资源
 
-- 每次开始或恢复角色美术任务时，读完本文件后，必须先完整阅读并遵守最新版[《来年无我》角色美术资源规范](./requirements/untitled_CharacterArt.md)。此要求适用于角色设定、像素绘制、换装、动画及角色图鉴的制作与审看。
+- 每次开始或恢复角色美术任务时，读完本文件后，必须先完整阅读并遵守最新版[《来年无我》角色美术资源规范](./requirements/08_characters/untitled_CharacterArt.md)。此要求适用于角色设定、像素绘制、换装、动画及角色图鉴的制作与审看。
 - 任务同时涉及故事或剧情时，还须按上节要求阅读故事大纲。改动完成后，对照角色美术资源规范中的「自行验收清单」复查相关项。
 
 ### 道具与装备美术
 
-- 《来年无我》的像素美术以[像素版装备图鉴](./requirements/06_tool_sys/untitled_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景各自沿用原有比例与视角。
-- 开始或恢复道具、装备图标、穿戴部件及相关图鉴的制作或审看时，先完整阅读[道具与装备像素美术规范](./requirements/06_tool_sys/untitled_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及角色换装时同时遵守角色美术资源规范。
+- 《来年无我》的像素美术以[像素版装备图鉴](./requirements/06_items/atlas/untitled_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景各自沿用原有比例与视角。
+- 开始或恢复道具、装备图标、穿戴部件及相关图鉴的制作或审看时，先完整阅读[道具与装备像素美术规范](./requirements/06_items/untitled_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及角色换装时同时遵守角色美术资源规范。
 
 ## 二、强制要求
 
@@ -54,6 +58,13 @@
 
 ## 四、实现细则
 
+### 工程外围目录
+
+- [requirements/](./requirements/) 按两位编号和小写英文主题归类。新增设计文档时更新[索引](./requirements/README.md)。[故事总览](./requirements/01_story/overview/)存放大纲、流程图和章节规范，剧本与本章人物关系图同放在 `01_story/chapterNN/`。地图设计图按 `02_maps/world/` 或 `02_maps/chapterNN/` 分组，采用中的图片放 `current/`，保留的旧稿放 `history/vNN/`。
+- [source-assets/](./source-assets/) 存放离线制作源文件。修改[圣所庭院源图](./source-assets/art/sanctuary/court.png)后通过导出工具更新[运行副本](./assets/resources/sanctuary/court.png)。配音母版仍在 [assets/VigilVoices.json](./assets/VigilVoices.json)。
+- [tools/](./tools/) 按用途分为 `art/`、`characters/`、`audio/`、`checks/` 和 `build/`。地图导出总入口保留为 [pack.cjs](./tools/pack.cjs)，常用命令集中在 [tools/package.json](./tools/package.json)。`tools/build/` 存放调试工具，根目录的 `build/` 存放构建产物。
+- 整理外围文件时同步核对文档相对链接、命令示例、工具的输入与输出、检查脚本和忽略规则。留意目录大小写及相对路径的起点。离线输入移位时保持游戏运行资源的输出路径稳定。
+
 ### 脚本与预制体目录
 
 同一功能的脚本和预制体使用一致的功能目录名。功能较大时继续细分，例如将界面按行囊、对话、暂停等模块拆分。只有脚本的功能不需要创建空的预制体目录。离线导出和测试工具保留在项目根目录的 `tools/` 下。
@@ -74,12 +85,12 @@ assets/
     └── ui/inventory/Inventory.prefab
 ```
 
-移动已有文件时，通过 Cocos 编辑器或项目 MCP 工具保留原有 UUID。同步更新脚本导入路径、资源加载路径、生成工具的输出位置、测试和文档链接，再验证场景与预制体引用。
+移动 `assets/` 内的已有文件时，通过 Cocos 编辑器或项目 MCP 工具保留原有 UUID。同步更新脚本导入路径、资源加载路径、生成工具的输出位置、测试和文档链接，再验证场景与预制体引用。
 
 ### 资源与异步加载
 
 - `assets/Prefabs/` 配置为本地 Asset Bundle，名称为 `prefabs`。场景保留入口预制体，入口保留首屏所需的地图、精灵和特效预制体。各界面按需加载，避免从场景或入口直接引用这些界面。
-- 新增界面时，在 [PagePaths.ts](assets/script/ui/PagePaths.ts) 登记游戏状态与预制体路径的对应关系。路径相对于 `assets/Prefabs/`，大小写与文件一致，省略扩展名，例如 `ui/inventory/Inventory`。同步更新 [check-journey.cjs](tools/check-journey.cjs) 的界面清单。
+- 新增界面时，在 [PagePaths.ts](assets/script/ui/PagePaths.ts) 登记游戏状态与预制体路径的对应关系。路径相对于 `assets/Prefabs/`，大小写与文件一致，省略扩展名，例如 `ui/inventory/Inventory`。同步更新 [check-journey.cjs](tools/checks/check-journey.cjs) 的界面清单。
 - 每个动态界面创建自己的 `JourneyAssets` 实例，通过 `await assets.prefab(path)` 取得模板，再用 `instantiate` 实例化。页面替换或退出时先销毁节点，再调用该实例的 `close()` 释放引用。取消加载时也要关闭该实例。Bundle 由引擎共享，关闭单个界面时不得清空整个包。
 - 固定素材优先在预制体中绑定。动态资源统一通过项目的资源管理接口调用 Cocos 加载能力，按功能或章节申请，避免启动时加载所有章节的素材。
 - 区分全局共享、章节独占和界面临时资源。合并同一资源的并发请求。显式增加的引用由持有者配对释放，先清理使用资源的实例，再释放持有的引用。
@@ -109,23 +120,25 @@ assets/
 
 ### 资源更新
 
-日常运行直接使用已导入的资源。项目根目录的旧 HTML 文件只作历史参考，预览和发布均从 Creator 的主场景开始。
+日常运行直接使用已导入的资源。[早期 HTML 原型](./archive/html-prototype/Vigil.html)只作历史参考，预览和发布均从 Creator 的主场景开始。
 
 首次使用离线工具时，从项目根目录运行 `npm ci --prefix tools` 安装开发依赖。
 
-1. 修改地图或序幕美术后，在项目根目录运行 `node tools/pack.cjs`。该工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出底图、物件图集、碰撞数据和序幕插画。绘制工具位于 `tools/art/`，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
-2. 更换配音母版 [VigilVoices.json](assets/VigilVoices.json) 后，用 `node tools/export-audio.cjs` 生成配乐、逐句音频和索引。可把 FFmpeg 可执行文件路径作为首个参数。更新音效参数后，同步修改并运行 `node tools/export-effects.cjs`。
-3. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
+1. 制作角色图鉴和帧表时，从工程根目录运行 `npm --prefix tools run characters`，输出到 [08_characters/](./requirements/08_characters/)。更新各章人物关系图时，运行 `node tools/characters/relations.cjs`，该工具读取离线角色图鉴。
+2. 修改地图或序幕美术后，运行 `npm --prefix tools run pack`（等同于 `node tools/pack.cjs`）。工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出圣所资源、底图、物件图集、碰撞数据和序幕插画。绘制工具位于 [tools/art/](./tools/art/)，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
+3. 只更新圣所时，运行 `npm --prefix tools run pack -- --sanctuary`。[圣所导出工具](./tools/art/sanctuary/pack.cjs)读取庭院源图、[角色帧表](./requirements/08_characters/sprites/)、[序章](./requirements/01_story/chapter00/untitled_Chapter00_Prologue.md)和[第一章](./requirements/01_story/chapter01/untitled_Chapter01.md)。角色帧表有变动时先完成角色导出。
+4. 更换配音母版后，运行 `npm --prefix tools run audio` 生成配乐、逐句音频、索引和[导出签名](./tools/audio/audio-export.json)。可用 `node tools/audio/export-audio.cjs` 并在首个参数指定 FFmpeg 可执行文件路径。更新音效参数后，同步修改[音效导出工具](./tools/audio/export-effects.cjs)并运行 `npm --prefix tools run effects`。
+5. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
 
 ### 回归检查（仅在用户要求时执行）
 
-按测试范围运行 [`node tools/check-chapter.cjs`](tools/check-chapter.cjs) 或 [`node tools/check-journey.cjs`](tools/check-journey.cjs)。两个脚本都支持把 TypeScript 模块路径作为首个参数。需要同时执行两组回归检查时，运行 `npm --prefix tools test`。
+按测试范围运行 [`node tools/checks/check-chapter.cjs`](tools/checks/check-chapter.cjs) 或 [`node tools/checks/check-journey.cjs`](tools/checks/check-journey.cjs)。也可以分别运行 `npm --prefix tools run check:chapter` 或 `npm --prefix tools run check:journey`。两个脚本都支持把 TypeScript 模块路径作为首个参数，`./` 和 `../` 开头的路径相对于 `tools/` 解析。需要同时执行两组回归检查时，运行 `npm --prefix tools test`。
 
 ### Windows 本机调试
 
-使用 Creator 生成 Windows x64 工程后，在 Visual Studio 2022 编译 Debug 目标。若 Creator 3.8.5 附带的旧版 `msvcp140d.dll` 导致启动异常，可用 [stage-windows.ps1](tools/stage-windows.ps1) 组装本机调试目录。该脚本保留原构建目录，用本机安装的 VS 2022 运行库启动游戏。
+使用 Creator 生成 Windows x64 工程后，在 Visual Studio 2022 编译 Debug 目标。若 Creator 3.8.5 附带的旧版 `msvcp140d.dll` 导致启动异常，可用 [stage-windows.ps1](tools/build/stage-windows.ps1) 组装本机调试目录。该脚本保留原构建目录，用本机安装的 VS 2022 运行库启动游戏。
 
-在项目根目录运行 `./tools/stage-windows.ps1 -BuildName JourneyWin64`，其中 `JourneyWin64` 对应 `build/` 下已编译的工程目录。若只更新了脚本和资源，可用 `-ResourceBuild` 指定同一引擎版本和配置下的新构建目录。输出目录已存在时，用 `-OutputName` 指定新目录。发布前另做 Release 构建和目标设备验收。
+在项目根目录运行 `./tools/build/stage-windows.ps1 -BuildName JourneyWin64`，其中 `JourneyWin64` 对应 `build/` 下已编译的工程目录。若只更新了脚本和资源，可用 `-ResourceBuild` 指定同一引擎版本和配置下的新构建目录。输出目录已存在时，用 `-OutputName` 指定新目录。发布前另做 Release 构建和目标设备验收。
 
 ## 六、验收清单
 
@@ -133,6 +146,7 @@ assets/
 
 只核对与本次改动有关的项目，记录实际检查结果。
 
+- [ ] 外围文件移位后，工程首页、策划索引、规范链接与离线工具路径一致，原有输入文件仍可定位。
 - [ ] 游戏脚本和预制体分别位于 `assets/script/` 和 `assets/Prefabs/` 的功能子目录中，根目录无平铺文件。同一功能的目录命名一致。
 - [ ] 主场景保持唯一。相关预制体的层级、组件、引用及事件完整，无丢失脚本或资源。
 - [ ] 改动符合需求，已复查相关代码逻辑、资源路径、事件解绑和节点回收。
