@@ -308,6 +308,7 @@
       "kind": "正篇",
       "model": "重甲骑士",
       "file": "xix.png",
+      "closedFile": "xix-closed.png",
       "idle": 7000,
       "walk": 990,
       "idleRows": [

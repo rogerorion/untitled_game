@@ -8,18 +8,18 @@ const cloth=require('./walk-cloth-v04.cjs');
 const finish=require('./walk-seams.cjs');
 const {paper,cut}=require('../../../../scenes/common/scene_sample/source/paper.cjs');
 
-function front(i,ease=false) {
-  const cell=first.front(i,ease,cloth);
+function front(i,ease=false,armor) {
+  const cell=first.front(i,ease,cloth,armor);
   finish(cell,0,i,(x,y)=>y>=67&&(x<52||x>78));
   return cell;
 }
-function side(i,dir,standing=false,mantle=cloth) {
-  const cell=profile.side(i,dir,standing,mantle);
+function side(i,dir,standing=false,mantle=cloth,armor) {
+  const cell=profile.side(i,dir,standing,mantle,armor);
   finish(cell,dir===1?2:1,i,(x,y)=>y>=68&&dir*(x-64)<-4);
   return cell;
 }
-function back(i,standing=false) {
-  const cell=rear.back(i,standing,cloth);
+function back(i,standing=false,armor) {
+  const cell=rear.back(i,standing,cloth,armor);
   finish(cell,3,i,x=>Math.abs(x-64)>=12);
   return cell;
 }

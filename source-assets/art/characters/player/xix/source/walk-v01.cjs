@@ -5,7 +5,7 @@ const path = require('node:path');
 const {front:originalFront,soles,insets} = require('./walk-front-v01.cjs');
 const {side:originalSide} = require('./walk-side-v01.cjs');
 const {back:originalBack} = require('./walk-back-v01.cjs');
-const {original,cut,paper,blend,reload} = require('../../../../scenes/common/scene_sample/source/paper.cjs');
+const {cut,paper,blend,reload} = require('../../../../scenes/common/scene_sample/source/paper.cjs');
 const surface = require('../../../../../../tools/characters/raster.cjs');
 const gif = require('./gif-v03.cjs');
 
@@ -18,28 +18,8 @@ function poses({front,side,back}) {
   return strip;
 }
 
-function study(version,drawings=first){
-  const {front,side,back,compareFrame,baseline=first,review}=drawings;
-  const prior=compareFrame?poses(baseline):null;
-  const out = name=>path.join(__dirname,'../drafts/CHR_XIX_WALK_'+version+'_'+name);
-  fs.mkdirSync(path.dirname(out('')), {recursive:true});
-  const save=(name,s)=>fs.writeFileSync(out(name+'.png'),s.png());
-  const read=file=>surface.fromPng(fs.readFileSync(path.join(__dirname,file)));
-  const [ax,ay]=original().anchor;
-  save('strip',poses(drawings));
-  const source=surface.fromPng(fs.readFileSync(out('strip.png')));
-  const at=(dir,i)=>cut(source,[128*i,128*dir,128,128]);
-  const still=read('../final/CHR_XIX_IDLE.png');
-  const rest=i=>cut(still,[128*i,0,128,128]);
-  const old=prior?null:read('../history/pre-walk-v05/xix.png');
-  const boy=read('../../../../../../requirements/08_characters/sprites/boy.png');
-  const yard=reload('../final/SC_SCENE_SAMPLE_ENV');
-  const time=Array.from({length:12},(_,i)=> Math.round((i+1)*8.25)*10-Math.round(i*8.25)*10);
-  fs.writeFileSync(out('timing.json'),JSON.stringify({
-    size:128,anchor:[ax,ay],columns:12,rows:['down','left','right','up'],
-    milliseconds:990,framesPerStep:6,heelStrike:{right:0,left:6},gifDurations:time,
-  },null,2)+'\n');
-
+// Shared by standalone equipment studies. All shadows are review layers.
+function composition(ax,ay){
   // Ground contacts are a display layer, outside the native frames. Lifted shoes
   // have a faint projected shadow. Planted contacts have a smaller, darker core.
   function feet(dir,i) {
@@ -96,6 +76,48 @@ function study(version,drawings=first){
     shadow(scene,x,y,cell,dir,i);
     scene.paste(cell,x-ax,y-ay);
   }
+  function lineup(entries,i,scale){
+    const w=entries.length*78;
+    const plate=paper(w,114);
+    plate.B('#f4ecde',0,0,w,114);
+    plate.B('#e9ddcd',0,97,w,17);
+    entries.forEach(([cell,d],n)=>{
+      const mid=n*78+39;
+      plate.O('#d8cbb8',mid,97,20,4);
+      for(const [x,y,r,on] of feet(d,i)){
+        plate.O(on?'#c6b49f':'#d7c8b5',mid+x,98+y,r+2,2);
+        if(on) plate.O('#ad9b86',mid+x,98+y,r,1);
+      }
+      plate.s.paste(cell,n*78,0,1,25,6,78,114);
+    });
+    return cut(plate.s,[0,0,w,114],scale);
+  }
+  return {place,lineup,projection};
+}
+
+function study(version,drawings=first){
+  const {front,side,back,compareFrame,baseline=first,review}=drawings;
+  const prior=compareFrame?poses(baseline):null;
+  const out = name=>path.join(__dirname,'../drafts/CHR_XIX_WALK_'+version+'_'+name);
+  fs.mkdirSync(path.dirname(out('')), {recursive:true});
+  const save=(name,s)=>fs.writeFileSync(out(name+'.png'),s.png());
+  const read=file=>surface.fromPng(fs.readFileSync(path.join(__dirname,file)));
+  const archive=require('./pre-armor-v11.cjs');
+  const [ax,ay]=archive.idle.anchor;
+  save('strip',poses(drawings));
+  const source=surface.fromPng(fs.readFileSync(out('strip.png')));
+  const at=(dir,i)=>cut(source,[128*i,128*dir,128,128]);
+  const still=surface.fromPng(fs.readFileSync(archive.file('CHR_XIX_IDLE.png')));
+  const rest=i=>cut(still,[128*i,0,128,128]);
+  const old=prior?null:read('../history/pre-walk-v05/xix.png');
+  const boy=read('../../../../../../requirements/08_characters/sprites/boy.png');
+  const yard=reload('../final/SC_SCENE_SAMPLE_ENV');
+  const time=Array.from({length:12},(_,i)=> Math.round((i+1)*8.25)*10-Math.round(i*8.25)*10);
+  fs.writeFileSync(out('timing.json'),JSON.stringify({
+    size:128,anchor:[ax,ay],columns:12,rows:['down','left','right','up'],
+    milliseconds:990,framesPerStep:6,heelStrike:{right:0,left:6},gifDurations:time,
+  },null,2)+'\n');
+  const {place,lineup,projection}=composition(ax,ay);
   function proof(){
     const scene=cut(yard,[0,0,1280,720]);
     const cast=[rest(0),at(0,0),at(1,0),at(2,0),at(3,0),cut(boy,[0,0,128,128])];
@@ -118,22 +140,6 @@ function study(version,drawings=first){
       board.s.paste(at(d,i),i*72,d*112,1,28,6,72,112);
     }
     save('keys',cut(board.s,[0,0,864,448],2));
-  }
-  function lineup(entries,i,scale){
-    const w=entries.length*78;
-    const plate=paper(w,114);
-    plate.B('#f4ecde',0,0,w,114);
-    plate.B('#e9ddcd',0,97,w,17);
-    entries.forEach(([cell,d],n)=>{
-      const mid=n*78+39;
-      plate.O('#d8cbb8',mid,97,20,4);
-      for(const [x,y,r,on] of feet(d,i)){
-        plate.O(on?'#c6b49f':'#d7c8b5',mid+x,98+y,r+2,2);
-        if(on) plate.O('#ad9b86',mid+x,98+y,r,1);
-      }
-      plate.s.paste(cell,n*78,0,1,25,6,78,114);
-    });
-    return cut(plate.s,[0,0,w,114],scale);
   }
   // Extra standing views only hold the final pose in the interactive study.
   // These and the separate contact masks stay outside the walk master.
@@ -160,41 +166,36 @@ function study(version,drawings=first){
   fs.writeFileSync(out('compare.gif'),gif(compare,time));
   if(drawings.detail) fs.writeFileSync(out('detail.gif'),gif(compare.map(drawings.detail),time.map(ms=>ms*2)));
 
-  // The longitudinal and lateral distances here match the drawings, not a
-  // game controller. Change direction as the swing foot passes the stance leg.
-  function promenade(){
-    const steps=[],ms=[];
-    let x=560,y=466,i=3;
-    const add=(cel,d,duration)=>{
-      const floor=cut(yard,[468,302,344,256]);
-      place(floor,x-468,y-302,cel,d,i);
-      steps.push(cut(floor,[0,0,344,256],2));
-      ms.push(duration);
-    };
-    add(rest(0),-1,210);
-    add(rest(1),-1,130);
-    add(rest(2),-1,130);
-    add(rest(3),-1,150);
-    add(rest(4),-1,150);
-    add(front(3,true),-2,100);
-    for(const [d,n,dx,dy] of [[0,18,0,2],[2,36,4,0],[3,36,0,-2],[1,36,-4,0],[0,18,0,2]]) {
-      for(let k=0;k<n;k++) {
-        add(at(d,i),d,time[i]);
-        x+=dx; y+=dy; i=(i+1)%12;
-      }
+  const route=promenade(time);
+  const steps=route.map(({x,y,dir,frame})=>{
+    const floor=cut(yard,[468,302,344,256]);
+    const cell=dir===-1?rest(frame):dir===-2?front(frame,true):at(dir,frame);
+    place(floor,x-468,y-302,cell,dir,frame);
+    return cut(floor,[0,0,344,256],2);
+  });
+  fs.writeFileSync(out('yard.gif'),gif(steps,route.map(step=>step.ms),[source,still]));
+}
+
+// Shared by the GIF and the offline atlas. -1 is idle, -2 transfers weight.
+// Turn as the swing foot passes the stance leg, keeping the stride phase.
+function promenade(time){
+  const route=[];
+  let x=560,y=466,i=3;
+  const add=(dir,frame,ms)=>route.push({x,y,dir,frame,ms});
+  [210,130,130,150,150].forEach((ms,frame)=>add(-1,frame,ms));
+  add(-2,3,100);
+  for(const [dir,n,dx,dy] of [[0,18,0,2],[2,36,4,0],[3,36,0,-2],[1,36,-4,0],[0,18,0,2]]) {
+    for(let k=0;k<n;k++) {
+      add(dir,i,time[i]);
+      x+=dx; y+=dy; i=(i+1)%12;
     }
-    add(at(0,3),0,90);
-    add(front(3,true),-2,120);
-    add(rest(11),-1,180);
-    add(rest(12),-1,240);
-    add(rest(13),-1,120);
-    add(rest(14),-1,220);
-    add(rest(15),-1,260);
-    add(rest(18),-1,240);
-    add(rest(20),-1,140);
-    fs.writeFileSync(out('yard.gif'),gif(steps,ms,[source,still]));
   }
-  promenade();
+  add(0,3,90);
+  add(-2,3,120);
+  for(const [frame,ms] of [[11,180],[12,240],[13,120],[14,220],[15,260],[18,240],[20,140]])add(-1,frame,ms);
+  return route;
 }
 module.exports=study;
+module.exports.composition=composition;
+module.exports.promenade=promenade;
 if(require.main===module) study('v01');

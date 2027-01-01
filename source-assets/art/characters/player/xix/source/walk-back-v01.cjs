@@ -72,7 +72,7 @@ const swordHand=[
   '  #bbbc#',
   '   ####',
 ];
-function arm(p,side,h,elbow,ey,wrist,wy){
+function arm(p,side,h,elbow,ey,wrist,wy,armor){
   const {B,T,L,P}=p;
   const a=ice, sx=side*13;
   L(ink,sx,h+1,elbow,ey,10);
@@ -82,7 +82,8 @@ function arm(p,side,h,elbow,ey,wrist,wy){
   T(a[0],elbow-4,ey-4,elbow,ey-3,elbow+3,ey-4);
   T(a[2],elbow-4,ey-3,elbow,ey-2,elbow+3,ey-3);
   T(a[3],elbow-4,ey-3,elbow-2,ey-3);
-  stamp(p,sx-7,h-5,shoulder);
+  if(armor) stamp(p,sx-8,h-7-(armor.rearLift||0),armor.rear(side));
+  else stamp(p,sx-7,h-5,shoulder);
   // Couter and a tapered vambrace.
   P(ink,elbow-4,ey,elbow+5,ey,wrist+4,wy+1,wrist-4,wy+1);
   P(a[1],elbow-3,ey,elbow+4,ey,wrist+3,wy,wrist-3,wy);
@@ -103,6 +104,7 @@ function arm(p,side,h,elbow,ey,wrist,wy){
   B(a[1],wrist-3,wy-2,6);
   B(a[3],wrist-2,wy-2,2);
   B(a[0],wrist-3,wy-1,6);
+  armor?.rearArm?.(B,elbow,ey,wrist,wy);
 }
 function sword(p,x,y,angle){
   const {B}=p;
@@ -127,13 +129,14 @@ const heels=[
   ['########','#ddcccb#','#ccbbbc#','########','#4332211#','#3222111#','#bddcccb#','#bcbbbcb#','#1111111#','#cbbcccb#',' #bbccb#','  #####'],
   ['########','#dddccb#','########','#4332211#','#bdddccb#','#bcbbbcb#','#1111111#','#1bbbbb1#','#ccccccb#','#cbbbbcb#','#bccccbb#',' #bbbb##','  #####'],
 ];
-function leg(p,side,t,lean,bob){
+function leg(p,side,t,lean,bob,armor){
   const {B,P,L,T}=p, a=ice;
   // Six intervals of planted contact, then the lifted heel sweeps through.
   const foot=side*(t>=8&&t<=10?5:6);
   const floor=t<=6?98+t*2:[108,104,100,97,96][t-7];
   const knee=side*6+Math.sign(lean), ky=82+bob+[-2,-2,-1,0,1,1,2,1,0,-2,-3,-3][t];
-  const heel=heels[[0,0,0,0,0,1,2,3,3,2,1,0][t]];
+  const shape=[0,0,0,0,0,1,2,3,3,2,1,0][t];
+  const heel=armor?.rearBoot?.(shape,side)??heels[shape];
   const ankle=floor-heel.length;
   L(ink,side*6+lean,67+bob,knee,ky,11);
   L(a[0],side*6+lean,67+bob,knee,ky,9);
@@ -150,6 +153,7 @@ function leg(p,side,t,lean,bob){
   B(boots[3],knee-3,ky,2,1);
   T(a[3],knee-4,ky+2,knee-1,ky+3,knee+2,ky+2);
   T(a[2],foot-2,ankle-1,foot-1,ankle-1);
+  armor?.rearGreave?.(B,foot,ankle,ankle-ky);
   const offset=side<0?-1:0;
   const turn=heel.findIndex(row=>row.length===9);
   stamp(p,foot-4,ankle,heel.slice(0,turn));
@@ -241,7 +245,7 @@ function outline(p){
     if(!data[at+stride+3]) B(ink,x,y+1);
   }
 }
-function back(i,standing=false,mantle=null){
+function back(i,standing=false,mantle=null,armor=null){
   const p=paper(128,128);
   i=(i%12+12)%12;
   const bob=[0,1,1,0,-1,-1][i%6];
@@ -255,15 +259,16 @@ function back(i,standing=false,mantle=null){
   const rise=[-1,-1,0,1,1,0][i%6]-bob;
   const roll=[0,1,1,1,0,0,-1,-1,-1,-1,0,0][i];
   p.A(64,0,()=>{
-    leg(p,1,i,hip,bob);
-    leg(p,-1,standing?3:(i+6)%12,hip,bob);
+    leg(p,1,i,hip,bob,armor);
+    leg(p,-1,standing?3:(i+6)%12,hip,bob,armor);
     p.A(torso,bob,()=>{
       if(mantle) mantle.lining(p);
       else returnFold(p,flow,rise);
-      arm(p,-1,45-tilt,-18,56,-18,66+tilt);
-      arm(p,1,45+tilt,17,elbow,handX,handY);
+      arm(p,-1,45-tilt,-18,56,-18,66+tilt,armor);
+      arm(p,1,45+tilt,17,elbow,handX,handY,armor);
       stamp(p,handX-4,handY,freeHand);
-      sword(p,-14,64+tilt,9+roll);
+      if(armor?.rearSword)p.A(-14,64+tilt,()=>armor.rearSword(p.B,9+roll));
+      else sword(p,-14,64+tilt,9+roll);
       stamp(p,-22,65+tilt,swordHand);
       if(mantle){
         mantle.rear(p,i,standing,torso,bob);
@@ -272,7 +277,8 @@ function back(i,standing=false,mantle=null){
         cloak(p,flow,rise,roll);
         if(i>=10||i<=4) stamp(p,handX-4,handY,freeHand);
       }
-      stamp(p,-11,13,helm);
+      stamp(p,-11,13,armor?.nape ? [...helm.slice(0,13),...armor.nape] : helm);
+      armor?.rearHelm?.(p.B);
     });
   });
   outline(p);

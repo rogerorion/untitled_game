@@ -56,6 +56,9 @@ nav{display:flex;flex-direction:column;min-width:0}
 .world{width:100%;height:100%;position:absolute;inset:0;z-index:-2}
 .sprite{position:absolute;top:83%;left:50%;transform:translate(-50%,-78.125%);width:var(--size);height:var(--size)}
 .shadow{position:absolute;z-index:-1;top:83%;left:50%;width:calc(var(--size)*.47);height:5%;background:radial-gradient(ellipse,#0f0b10ef 20%,#100b14af 50%,transparent 70%);transform:translate(-50%,-50%)}
+.yard .world,.yard .shadow{display:none}
+body:not(.closeup) .yard .sprite{width:var(--yard-width);height:auto;top:50%;transform:translate(-50%,-50%)}
+.yard:after{background:linear-gradient(#0b0d10df,transparent 16%,transparent 84%,#0d0f12df)}
 .scene .place,.scene .caption{position:absolute;text-align:center;left:0;right:0;z-index:1;text-shadow:0 2px 5px #000}
 .place{top:22px;font:15px var(--serif);letter-spacing:4px;color:#fce3b6}
 .caption{bottom:15px;color:#ffe7b5;font:16px var(--serif);letter-spacing:2px}
@@ -163,9 +166,27 @@ h2.long{font-size:clamp(22px,1.8vw,32px)}
 #inspect a{display:block;margin-top:6px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 #inspect div{font-size:13px;color:var(--muted)}
 #counter{font:13px Georgia;color:var(--gold);min-width:40px;white-space:nowrap}
+.stage:has(.yard) #counter{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
 .controls{flex-wrap:wrap}
 #track{bottom:calc(100% - 6px)}
 .controls{position:relative}
+.stage{container-type:inline-size}
+@container (max-width:530px){
+  .modes svg{display:none}
+  .controls,.modes{gap:3px}
+  .controls button{padding-inline:7px}
+  .transport{padding-left:3px}
+}
+@container (max-width:410px){
+  #counter{display:none}
+  .controls,.modes,.transport{gap:0}
+  .controls button{padding-inline:5px;font-size:13px}
+  .transport button{width:32px}
+  #facing{padding-inline:2px}
+}
+@container (max-width:310px){
+  .stage .controls{flex-wrap:wrap;padding-block:8px}
+}
 .pick{max-width:86%}
 @media(max-width:940px){
   .find{flex-flow:row wrap;padding:7px 9px}#kind{flex:0 0 95px}#search{flex:1}
@@ -185,6 +206,24 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
 .closeup .shadow{display:none}
 .closeup .world{opacity:.35}
 @media(max-width:480px){.actions svg{display:none}.actions{gap:3px}.actions button{padding:6px}}
+#visor{display:flex;align-items:center;flex:none}
+#visor button{padding:0 11px;min-height:36px;height:auto;background:#161716;border-color:var(--line);color:#cec3ab}
+#visor button:hover{background:#473c2d;color:var(--ivory)}
+#visor button[aria-pressed=true]{color:#ffe4ad;border-color:#d9ad68;background:#4b3826;box-shadow:inset 0 -3px #d9ad68}
+.dual #visor:before{content:"十九";color:var(--gold);font-size:13px;margin-right:8px}
+@container (max-width:710px){
+  .controls:has(#visor:not([hidden])) .modes svg{display:none}
+  .controls:has(#visor:not([hidden])){gap:6px}
+  .controls:has(#visor:not([hidden])) .modes button,#visor button{padding-inline:8px}
+}
+@container (max-width:540px){
+  .controls:has(#visor:not([hidden])){flex-wrap:wrap;padding:8px 4px;gap:5px 10px}
+  .controls:has(#visor:not([hidden])) .modes{flex-basis:100%;justify-content:center}
+  .controls:has(#visor:not([hidden])) #counter{display:block}
+}
+@container (max-width:300px){
+  .controls:has(#visor:not([hidden])) #counter{display:none}
+}
 </style>
 </head>
 <body>
@@ -198,6 +237,7 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
 <symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
 <symbol id="stand" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M8 21v-9l-2 5m12 0-2-5v9m-8-9q4-5 8 0M12 17v4"/></symbol>
 <symbol id="step" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M3 13l4-5 5-1 3 6 5 1m-8-7-2 8-5 6m6-8 5 4 1 5"/></symbol>
+<symbol id="yard" viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11M8 15v-4a4 4 0 0 1 8 0v4M6 20l4-5h4l4 5M3 15h5m8 0h5"/></symbol>
 </defs>
 </svg>
 <div class="wrap">
@@ -217,6 +257,11 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
     <div class="modes" role="group" aria-label="动作">
       <button data-mode="idle" aria-pressed="true"><svg><use href="#stand"/></svg>静立</button>
       <button data-mode="walk" aria-pressed="false"><svg><use href="#step"/></svg>行走</button>
+      <button data-mode="yard" aria-pressed="false" hidden><svg><use href="#yard"/></svg>场景行走</button>
+    </div>
+    <div id="visor" role="group" aria-label="十九的面甲" hidden>
+      <button data-visor="open" aria-pressed="true">开盔</button>
+      <button data-visor="closed" aria-pressed="false">合盔</button>
     </div>
     <span id="counter"></span><div class="transport"><button id="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button><button id="again" aria-label="重播" title="重播"><svg><use href="#replay"/></svg></button></div>
   </div>

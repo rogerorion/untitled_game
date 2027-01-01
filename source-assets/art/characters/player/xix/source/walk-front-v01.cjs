@@ -64,16 +64,16 @@ function boot(r,phase,right){
     }
   });
 }
-function greave(r,i,right,ease){
+function greave(r,i,right,ease,armor){
   const phase=(i+(right?0:6))%12, flank=right?-1:1;
   const hip=63+weight[i]+flank*6, hy=66+bob[i%6];
   const knee=64+flank*[7,7,7,7,7,7,7,7,7,6,6,6][phase]+center[i];
   const ky=ease?(right?82:79):knees[phase];
   const ankle=ease?(right?57:71):64+flank*insets[phase], ground=ease?(right?105:101):soles[phase];
   drawLeg(r,right,phase,{hip,hy,knee,ky,ankle,ground,strap:phase===0||phase===11?11:9},
-    ()=>boot(r,ease?3:phase,right));
+    ()=>armor?.frontBoot?armor.frontBoot(r.B,ease?3:phase,right):boot(r,ease?3:phase,right),armor);
 }
-function drawLeg(r,right,phase,{hip,hy,knee,ky,ankle,ground,strap},shoe){
+function drawLeg(r,right,phase,{hip,hy,knee,ky,ankle,ground,strap},shoe,armor){
   const {B,P,L,T,at,A,ink,soot,steel}=r;
   const dx=ankle-knee, h=ground-ky-strap;
   L(ink,hip,hy,knee,ky,11);
@@ -128,6 +128,9 @@ function drawLeg(r,right,phase,{hip,hy,knee,ky,ankle,ground,strap},shoe){
     B(A[1],-4,4,2); B(A[2],-4,5,1,2);
     B(A[3],-3,5); B(A[2],-3,6,2);
     if(h>10) { B(A[4],-3,7,1,2); B(A[1],1,6,2); B(A[2],1,7); }
+    // The boot overlaps the last two rows of the shaft.
+    armor?.frontGreave?.(B,dx,h-2,phase);
+    if(armor) armor.frontKnee(B,right,phase);
   });
   at(ankle,ground,shoe);
 }
@@ -182,7 +185,7 @@ function mantle(r,wind,hem,tail) {
   if (lean>0) B(ink,26,44);
 }
 
-function cuirass(r,sway,tilt,chestOffset=0) {
+function cuirass(r,sway,tilt,chestOffset=0,armor=null) {
   const {at,B,P,T,A,D,G,ink,steel,soot,copper}=r;
   const lift=4;
   // Under the belt the flaps end higher so the thigh reads between bag and knee.
@@ -216,6 +219,8 @@ function cuirass(r,sway,tilt,chestOffset=0) {
     T(A[1],4,37,5,36); T(A[3],4,38,5,37);
     B(A[3],-4,42+w,2); B(A[1],-5,42+w);
   });
+  armor?.breast?.(B,sway,26+chestOffset);
+  armor?.apron?.(B,0,49);
   B(ink,-10,43,21,6); B(D[2],-9,44,19,3); B(D[3],-9,44,16);
   B(ink,-3,43,7,6); B(copper[3],-2,44,5,4); B(copper[4],-2,44,4);
   B(D[0],-1,45,3,2); B(D[1],5,45,4); B(copper[2],7,45);
@@ -224,7 +229,7 @@ function cuirass(r,sway,tilt,chestOffset=0) {
 
 // Pivot the entire W01 about the same harness pin. The grip follows the
 // straight axis of the blade while the bottom clears the leading knee.
-function sideSword(r,angle,raise=0){
+function sideSword(r,angle,raise=0,frontSword){
   const guardX=14, guardY=46;
   const swordAxis=y=>guardX+Math.round((y-guardY)*(9+angle)/(27-raise));
   const {T,B,ink,A,D,C,G,flax,at}=r;
@@ -240,6 +245,7 @@ function sideSword(r,angle,raise=0){
   // Lower edge of the belt loop, running behind the turned guard.
   T(ink,8,47,10,51,14,52); T(D[1],8,46,10,50,14,51);
   T(D[2],9,46,10,49,13,51); B(D[3],10,49);
+  if(frontSword)return at(guardX,guardY,()=>frontSword(B,9+angle));
   // Leather scabbard, one lit edge and a narrow contact shadow.
   for(let y=guardY+1;y<=bottom;y++){
     const x=swordAxis(y);
@@ -354,7 +360,7 @@ function fittedHead(r){
 }
 
 // A single weight transfer joins the static pose to passing frame 3.
-function front(i,ease=false,cloth=null){
+function front(i,ease=false,cloth=null,armor=null){
   const cell=surface(128,128);
   const down=bob[i%6], sway=ease?0:center[i], lean=ease?-1:weight[i], turn=twist[i];
   const stride=[-5,-5,-4,-2,0,1,2,2,1,-1,-3,-4][i];
@@ -367,10 +373,11 @@ function front(i,ease=false,cloth=null){
     const {at,A,scarf,watchBadge,watchShoulder,armPlate,C,B,P,ink}=r;
     if(cloth) at(63,0,()=>cloth.front(r,i,ease,sway,down));
     else at(63+sway,18+down,()=>mantle(r,drape,lift,lag));
-    greave(r,i,false,ease);
-    greave(r,i,true,ease);
-    at(63+lean,18+down,()=>cuirass(r,sway-lean,turn));
+    greave(r,i,false,ease,armor);
+    greave(r,i,true,ease,armor);
+    at(63+lean,18+down,()=>cuirass(r,sway-lean,turn,0,armor));
     at(63+sway,18+down,()=>{
+      const inset=armor?.inset?.(cell,63+sway,18+down);
       // R arm is free to pass the hip. The elbow leads the hand on the
       // backswing. Project a little foreshortening as it comes forward.
       const ex=[-15,-15,-15,-16,-16,-16,-15,-15,-15,-15,-15,-15][i];
@@ -379,11 +386,13 @@ function front(i,ease=false,cloth=null){
       P(C[0],-13,42,-11,40,-11,48,-13,51);
       armPlate(-12,27+turn,ex,ey,false);
       armPlate(ex,ey,reach,wy+1,true);
+      armor?.frontArm?.(inset,ex,ey,reach,wy,true);
       at(-1,-3+turn,()=>{
         watchShoulder(-11,31);
         B(ink,-18,34);
         B(A[2],-14,34); B(A[3],-13,33);
         B(A[3],-11,31); B(A[4],-12,31);
+        if(armor) armor.frontShoulder(B,true,-11,31);
       });
       at(reach,wy,()=>looseGlove(r,stride>0?1:0));
       // L arm. Connect the elbow to the shoulder above and to the
@@ -391,16 +400,22 @@ function front(i,ease=false,cloth=null){
       const grip=lean-sway, elbow=18+grip, level=38-turn;
       armPlate(12,26-turn,elbow,level,false);
       watchShoulder(12,26-turn);
-      at(grip,turn,()=>sideSword(r,sword));
+      if(armor) armor.frontShoulder(B,false,12,26-turn);
+      at(grip,turn,()=>sideSword(r,sword,0,armor?.frontSword));
       armPlate(elbow,level,grip+19,50+turn,true);
+      armor?.frontArm?.(inset,elbow,level,grip+19,50+turn,false);
       at(grip+2,1+turn,()=>palm(r));
       at(turn,-4,()=>{
         P(ink,-9,18,9,18,11,22,-10,23);
         B(C[1],-8,20,16,3);
         scarf(C);watchBadge(-5,32,3);
       });
+      armor?.innerRims?.(B,turn);
     });
-    at(63+sway,14+down,()=>fittedHead(r));
+    at(63+sway,14+down,()=>{
+      fittedHead(r);
+      armor?.frontHelm?.(B);
+    });
   }});
   return cell;
 }

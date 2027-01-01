@@ -37,12 +37,13 @@
 | `SC_CH01_SANCTUARY_MAP` | 圣所图层、坐标与通行数据 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
 | `SC_CH01_SANCTUARY_ATLAS` | Cocos 图集索引 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
 | `SC_CH01_SANCTUARY_TERRAIN` | 现有 Terrain 兼容底图 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
-| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` + 十九静立 v14、行走 v05 | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1664 × 3968 |
-| `CHR_XIX_WALK` | 成年十九四向行走 | v05 | 已定稿 | [制作记录](./art/characters/player/xix/README.md#四向行走定稿-v05) · [母版](./art/characters/player/xix/final/CHR_XIX_WALK.png) · [时序](./art/characters/player/xix/final/CHR_XIX_WALK.json) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [travel.png](../assets/resources/sanctuary/travel.png) |
-| `CHR_XIX_STOPS` | 成年十九四向站定，圣所取侧背三格 | v05 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_STOPS.png) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) 第 12 列 |
-| `CHR_XIX_IDLE` | 成年十九正面静立，轻扶剑鞘 | v14 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_IDLE.png) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [帧位与时序](../assets/resources/sanctuary/xix-idle.json) |
+| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` + 十九开盔 v11 | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1664 × 3968 |
+| `CHR_XIX_ARMOR` | 十九护甲、重靴与 [W01 佩剑](../requirements/06_items/nywm_ItemCatalog.md#w01)，[H01](../requirements/06_items/nywm_ItemCatalog.md#h01) 默认开盔 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md#正式素材与导出) · [导出入口](./art/characters/player/xix/source/armor-v11.cjs) · [三版四向对照](./art/characters/player/xix/README.md#三版四向行走对照) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [travel.png](../assets/resources/sanctuary/travel.png) |
+| `CHR_XIX_WALK` | 成年十九开盔四向行走 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md#正式素材与导出) · [母版](./art/characters/player/xix/final/CHR_XIX_WALK.png) · [时序](./art/characters/player/xix/final/CHR_XIX_WALK.json) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [travel.png](../assets/resources/sanctuary/travel.png) |
+| `CHR_XIX_STOPS` | 成年十九开盔四向站定，圣所取侧背三格 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_STOPS.png) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) 第 12 列 |
+| `CHR_XIX_IDLE` | 成年十九开盔静立，轻扶剑鞘 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_IDLE.png) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [帧位与时序](../assets/resources/sanctuary/xix-idle.json) |
 | `CHR_SANCTUARY_WATCH` | 守卫动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [watch.png](../assets/resources/sanctuary/watch.png) · 1536 × 1536 |
-| `CHR_SANCTUARY_TRAVEL` | 十九侧背行走与站定，128 × 128 每格 | v05 | 已定稿 | [圣所脚本](../tools/art/sanctuary/pack.cjs) · [制作记录](./art/characters/player/xix/README.md) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) · 1664 × 384 |
+| `CHR_SANCTUARY_TRAVEL` | 十九开盔侧背行走与站定，128 × 128 每格 | v11 | 已定稿 | [圣所脚本](../tools/art/sanctuary/pack.cjs) · [制作记录](./art/characters/player/xix/README.md) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) · 1664 × 384 |
 | `CHR_SANCTUARY_RITE` | 双人动作，176 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [rite.png](../assets/resources/sanctuary/rite.png) · 2112 × 896 |
 | `SC_SANCTUARY_CART` | 车辆动作，342 × 162 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cart.png](../assets/resources/sanctuary/cart.png) · 2052 × 324 |
 
@@ -124,6 +125,9 @@
 | 素材编号 | 用途 | 版本 | 制作 | 来源或记录 | 接入 | 工程文件 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `CHR_XIX_FACE` | 十九三版静立稿的面部裁切，沿用原版面孔 | v01 | 留档 | [制作记录](./art/characters/player/xix/README.md) | 仅离线 | — |
+| `CHR_XIX_IDLE_CLOSED` | 成年十九合盔静立 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_IDLE_CLOSED.png) | 仅离线 | — |
+| `CHR_XIX_WALK_CLOSED` | 成年十九合盔四向行走 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_WALK_CLOSED.png) | 仅离线 | — |
+| `CHR_XIX_STOPS_CLOSED` | 成年十九合盔四向站定 | v11 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_STOPS_CLOSED.png) | 仅离线 | — |
 | `SC_SCENE_SAMPLE` | 全项目场景标准样图「雨后斜阳」· 1280 × 720 | v11 | 已定稿 | [制作记录](./art/scenes/common/scene_sample/README.md) · [受光主图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE.png) · [原色同屏](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_raw.png) | 仅离线 | — |
 | `SC_SCENE_SAMPLE_ENV` | 同机位无人环境，无十九及其投影 · 1280 × 720 | v11 | 已定稿 | [制作记录](./art/scenes/common/scene_sample/README.md) · [无人图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png) | 仅离线 | — |
 
@@ -173,13 +177,13 @@
 
 ### 角色图鉴与帧表
 
-[角色生成工具](../tools/characters/build.cjs)输出的 102 份资料按下表查找。造型与人物的关系以[角色规范](../requirements/08_characters/nywm_CharacterArt.md)和[分章人物志](../requirements/08_characters/nywm_charactersList.md#cast-index)为准。
+[角色生成工具](../tools/characters/build.cjs)输出的 103 份资料按下表查找。造型与人物的关系以[角色规范](../requirements/08_characters/nywm_CharacterArt.md)和[分章人物志](../requirements/08_characters/nywm_charactersList.md#cast-index)为准。
 
 | 资料 | 数量 | 用途与流向 |
 | --- | ---: | --- |
-| [离线角色图鉴 HTML](../requirements/08_characters/nywm_characters.html) | 1 | 内嵌造型与特写，供审看及[各章关系图](#剧情与成长)取图。只生成帧表时不会刷新旧 HTML |
-| [帧表索引 JSON](../requirements/08_characters/sprites/index.json) | 1 | 按 `id` 查 `file`、章次与动作周期。[知识库扫描器](../tools/knowledge/scan.cjs)也读取它 |
-| [静立与行走帧表](../requirements/08_characters/sprites/) | 94 | 逐项以索引为准，序章 39、第一章 30、第二章 25。[圣所直接读取的 9 张](#圣所帧表对照)已计入这 94 张。其余造型的接入状态需另查 |
+| [离线角色图鉴 HTML](../requirements/08_characters/nywm_characters.html) | 1 | 成年十九默认开盔，可切换合盔。[各章关系图](#剧情与成长)使用默认造型。成年十九的「场景行走」另内嵌[仓前小院 v11 无人图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)裁片、过渡帧和投影，见[导出记录](./art/characters/player/xix/README.md#正式素材与导出)。只生成帧表时不会刷新旧 HTML |
+| [帧表索引 JSON](../requirements/08_characters/sprites/index.json) | 1 | 按 `id` 查 `file`、章次与动作周期，`xix` 另有 `closedFile`。[知识库扫描器](../tools/knowledge/scan.cjs)也读取它 |
+| [静立与行走帧表](../requirements/08_characters/sprites/) | 95 | 序章 39、第一章 30、第二章 25，共 94 项。另含十九[合盔帧表](../requirements/08_characters/sprites/xix-closed.png)。[圣所直接读取的 9 张](#圣所帧表对照)含十九开盔版 |
 | [全身总览](../requirements/08_characters/sprites/roster.png) · [头像总览](../requirements/08_characters/sprites/faces.png) | 2 | 离线审看。圣所面板从游戏帧表裁切头像 |
 | 特写 · [合盔前](../requirements/08_characters/sprites/boy-study.png) · [待核册](../requirements/08_characters/sprites/back-study.png) · [右肩](../requirements/08_characters/sprites/shore-study.png) · [船棚湿像](../requirements/08_characters/sprites/shell-study.png) | 4 | 图鉴附图。关系图工具还读取内嵌的待核册和湿像特写，不计入 94 张基础帧表 |
 
@@ -201,4 +205,4 @@
 
 前 12 列的第 18–30 行由脚本另绘。[圣所会话](../assets/script/chapter/sanctuary/SanctuarySession.ts)加载图集，[舞台](../assets/script/map/sanctuary/SanctuaryStage.ts)按行列取帧。[面板](../assets/script/ui/sanctuary/VigilPanel.ts)的 `faces` 表只指定上列 5 个头像行，「—」表示该表未引用此行。调整帧序时需同时核对这两处。
 
-**十九四向行走**　[角色帧表](../requirements/08_characters/sprites/xix.png)第 1 行进入 `cast.png` 第 1 行。按[索引](../requirements/08_characters/sprites/index.json)的 `walkRows` 把第 5、6、7 行依次放入 [travel.png](../assets/resources/sanctuary/travel.png) 第 0、1、2 行，分别向左、向右、背面。每行前 12 格循环 990 ms，第 12 列为该朝向的站定姿势。正面停步播放 v14 静立。换版时复查两张图集、静立续帧和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。
+**十九四向行走**　[角色帧表](../requirements/08_characters/sprites/xix.png)第 1 行进入 `cast.png` 第 1 行。按[索引](../requirements/08_characters/sprites/index.json)的 `walkRows` 把第 5、6、7 行依次放入 [travel.png](../assets/resources/sanctuary/travel.png) 第 0、1、2 行，分别向左、向右、背面。每行前 12 格循环 990 ms，第 12 列为该朝向的站定姿势。正面停步播放开盔静立。换版时复查两张图集、静立续帧和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。

@@ -172,12 +172,15 @@ function scan() {
                     problem(sprites, ' 缺少编号、名称或文件名，记录 ' + (i + 1));
                     continue;
                 }
-                const target = linkTarget(sprites, file);
-                if (!sources[target] || !target.endsWith('.png')) problem(sprites, ' 缺失帧表 ' + file);
-                else if (seen.has(target)) problem(sprites, ' 重复帧表 ' + file);
-                else {
-                    seen.add(target);
-                    frames.push({id, name, file:target, chapter, kind});
+                // Index both files under the same character and chapter.
+                for (const image of row.closedFile ? [file, row.closedFile] : [file]) {
+                    const target = linkTarget(sprites, image);
+                    if (!sources[target] || !target.endsWith('.png')) problem(sprites, ' 缺失帧表 ' + image);
+                    else if (seen.has(target)) problem(sprites, ' 重复帧表 ' + image);
+                    else {
+                        seen.add(target);
+                        frames.push({id, name, file:target, chapter, kind});
+                    }
                 }
             }
         } catch {

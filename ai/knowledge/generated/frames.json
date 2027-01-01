@@ -90,6 +90,7 @@
   "requirements/08_characters/sprites/wheel.png": {"id":"wheel","name":"看车轮的少年","chapter":1,"kind":"备选"},
   "requirements/08_characters/sprites/widower.png": {"id":"widower","name":"挑水的鳏夫","chapter":1,"kind":"备选"},
   "requirements/08_characters/sprites/wounded.png": {"id":"wounded","name":"十九·左肩受伤","chapter":1,"kind":"正篇"},
+  "requirements/08_characters/sprites/xix-closed.png": {"id":"xix","name":"十九","chapter":0,"kind":"正篇"},
   "requirements/08_characters/sprites/xix.png": {"id":"xix","name":"十九","chapter":0,"kind":"正篇"},
   "requirements/08_characters/sprites/young.png": {"id":"young","name":"童年十九","chapter":0,"kind":"回忆"},
   "requirements/08_characters/sprites/younger.png": {"id":"younger","name":"鳏夫的幼女","chapter":1,"kind":"备选"}

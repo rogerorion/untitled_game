@@ -6,7 +6,7 @@ const {shadow}=require('./shadow.cjs');
 const to='v10/',main='SC_SCENE_SAMPLE_v10';
 const save=(id,s)=>{png(to+id,s);return reload(to+id);};
 const {cell,anchor}=original();
-const master=reload('../../../../characters/player/xix/final/CHR_XIX_IDLE');
+const master=reload('../../../../characters/player/xix/history/pre-armor-v11/CHR_XIX_IDLE');
 if(!cut(master,[0,0,128,128]).data.equals(cell.data)||!reload('v09/checks/idle').data.equals(cell.data))
   throw Error('Check the v14 master and approved cell');
 const fields=[

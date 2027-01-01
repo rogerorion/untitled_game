@@ -6,7 +6,7 @@ const profile=require('./walk-side-v02.cjs');
 const away=require('./walk-back-v02.cjs');
 const diagonal=require('./walk-turn-v02.cjs');
 const controller=require('./walk-motion-v02.cjs');
-const {original,cut,paper,blend,reload} = require('../../../../scenes/common/scene_sample/source/paper.cjs');
+const {cut,paper,blend,reload} = require('../../../../scenes/common/scene_sample/source/paper.cjs');
 const surface = require('../../../../../../tools/characters/raster.cjs');
 const gif = require('./gif-v03.cjs');
 module.exports=function study(version,poses){
@@ -14,8 +14,9 @@ module.exports=function study(version,poses){
   fs.mkdirSync(path.dirname(out('')), {recursive:true});
   const save=(name,s)=>fs.writeFileSync(out(name+'.png'),s.png());
   const read=file=>surface.fromPng(fs.readFileSync(path.join(__dirname,file)));
-  const [ax,ay]=original().anchor;
-  const still=read('../final/CHR_XIX_IDLE.png');
+  const archive=require('./pre-armor-v11.cjs');
+  const [ax,ay]=archive.idle.anchor;
+  const still=surface.fromPng(fs.readFileSync(archive.file('CHR_XIX_IDLE.png')));
   const rest=i=>cut(still,[128*i,0,128,128]);
   const boy=read('../../../../../../requirements/08_characters/sprites/boy.png');
   const yard=reload('../final/SC_SCENE_SAMPLE_ENV');

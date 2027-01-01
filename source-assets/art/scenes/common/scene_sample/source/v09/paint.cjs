@@ -6,7 +6,7 @@ const {dir,png,cut,paper,original,blend,reload}=require('../paper.cjs');
 const {hero}=require('../v03/yard.cjs');
 const from='v08/',to='v09/',main='SC_SCENE_SAMPLE_v09';
 const {cell}=original();
-const master=reload('../../../../characters/player/xix/final/CHR_XIX_IDLE');
+const master=reload('../../../../characters/player/xix/history/pre-armor-v11/CHR_XIX_IDLE');
 if(!cut(master,[0,0,128,128]).data.equals(cell.data))throw Error('Check CHR_XIX_IDLE against the scene sprite');
 const back=reload(from+'SC_SCENE_SAMPLE_ENV_v08'),plain=reload(from+'checks/plain_env');
 const save=(id,s)=>{png(to+id,s);return reload(to+id);};

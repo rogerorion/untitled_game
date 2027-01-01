@@ -2,6 +2,8 @@ const $=s=>document.querySelector(s);
 const chapters=['序章 · 丰收祭','第一章 · 十九','第二章 · 磨剑声'];
 const list=$('#roster'),seek=$('#track'),compare=$('#compare'),toggle=$('#toggle'),search=$('#search');
 const modes=[...document.querySelectorAll('[data-mode]')],tabs=[...document.querySelectorAll('.tabs button')];
+const yardButton=$('[data-mode="yard"]');
+const visor=$('#visor'),visorButtons=[...visor.querySelectorAll('button')];
 const facings={down:'正面',left:'向左',right:'向右',up:'背面'};
 const facing=document.createElement('select');
 facing.id='facing';facing.hidden=true;
@@ -12,15 +14,40 @@ const kind=$('#kind');
 const heads=[],scenes=[],columns=12;
 let first=people.findIndex(p=>p.id==='xix'),second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
 let closeup=false,playing=true,position=0,last=null,driver,visible=[];
+let visorState='open';
+function appearance(p){return visorState==='closed'&&p.closed?p.closed:p}
+function portrait(p,ctx){
+  const {sheet}=appearance(p);
+  ctx.clearRect(0,0,42,42);
+  if(sheet.naturalWidth)ctx.drawImage(sheet,...p.crop,42,42,0,0,42,42);
+}
+function setDownload(p){
+  const {image,file}=appearance(p);
+  $('#save').href=image;$('#save').download=file;
+}
 const number=i=>String(i).padStart(2,'0');
+function frameStarts(durations,period){
+  let time=0;
+  return durations.map(ms=>{
+    const start=time/period;
+    time+=ms;
+    return start;
+  });
+}
 const entries=people.map((p,i)=>{
-  if(p.idleDurations){
-    let time=0;
-    p.idleStarts=p.idleDurations.map(ms=>{
-      const start=time/p.idle;
-      time+=ms;
-      return start;
-    });
+  if(p.idleDurations)p.idleStarts=frameStarts(p.idleDurations,p.idle);
+  if(p.yard){
+    const yard=p.yard,times=yard.frames.map(f=>f.ms);
+    yard.duration=times.reduce((sum,ms)=>sum+ms,0);
+    yard.starts=frameStarts(times,yard.duration);
+    function layer(src){
+      const img=new Image();
+      img.onload=()=>{if(i===first&&mode==='yard')draw(true)};
+      img.src=src;return img;
+    }
+    for(const key of ['ground','shadows','transfer'])yard[key]=layer(yard[key]);
+    // The two versions share the same route, timing and background.
+    if(p.closed)p.closed.yard={ground:yard.ground,shadows:layer(p.closed.shadows),transfer:layer(p.closed.transfer)};
   }
   if(!heads[p.chapter]){
     const h=document.createElement('div');h.className='chapter';h.textContent=chapters[p.chapter];
@@ -34,13 +61,15 @@ const entries=people.map((p,i)=>{
     const label=document.createElement('small');label.textContent=p.kind;title.append(label);
   }
   b.title=[p.name,p.kind,p.role].join(' · ');
-  const portrait=b.firstChild.getContext('2d');
-  const img=p.sheet=new Image();
-  img.onload=()=>{
-    portrait.drawImage(img,...p.crop,42,42,0,0,42,42);
-    if(i===first||dual&&i===second)draw(true);
-  };
-  img.src=p.image;
+  for(const look of p.closed?[p,p.closed]:[p]){
+    const img=look.sheet=new Image();
+    img.onload=()=>{
+      if(appearance(p)!==look)return;
+      portrait(p,b.firstChild.getContext('2d'));
+      if(i===first||dual&&i===second)draw(true);
+    };
+    img.src=look.image;
+  }
   b.onclick=()=>select(i); list.append(b);return b;
 });
 function makeScene(index){
@@ -73,6 +102,7 @@ function makeScene(index){
     const zoom=Math.max(1,Math.floor(Math.min(w-32,h-128)/42));
     fig.style.setProperty('--portrait',42*zoom+'px');
     fig.style.setProperty('--size',128*(size>=3?Math.floor(size):size)+'px');
+    fig.style.setProperty('--yard-width',688*Math.min(w/344,h/256)+'px');
   }).observe(fig);
 }
 makeScene(0);makeScene(1);
@@ -111,7 +141,7 @@ function info(p){
     const img=extra.querySelector('img');img.alt=p.study.title;img.src=p.study.image;
     extra.querySelector('figcaption').textContent=p.id==='shore'?'从左至右　旧铁、湿石膏、新铁':'';
   }
-  $('#save').href=p.image;$('#save').download=p.file;
+  setDownload(p);
   $('.paper').scrollTop=0;
 }
 function select(i,slot=0){
@@ -143,6 +173,10 @@ function step(dir){
 }
 function refresh(){
   scenes[1].fig.hidden=!dual;
+  visor.hidden=!(people[first].closed||dual&&people[second].closed);
+  for(const b of visorButtons)b.setAttribute('aria-pressed',String(visorState===b.dataset.visor));
+  yardButton.hidden=dual||!people[first].yard;
+  if(mode==='yard'&&yardButton.hidden){mode='walk';position=0;}
   const walker=mode==='walk'&&[people[first],dual&&people[second]].find(p=>p.walkRows);
   facing.hidden=!walker;
   if(walker){
@@ -152,10 +186,13 @@ function refresh(){
   for(let k=0;k<(dual?2:1);k++){
     const s=scenes[k],i=k?second:first,p=people[i];
     s.pick.hidden=!dual;s.pick.selectedIndex=i;
-    s.fig.querySelector('.place').textContent=chapters[p.chapter];
+    s.fig.classList.toggle('yard',mode==='yard');
+    s.fig.querySelector('.place').textContent=mode==='yard'?'仓前小院':chapters[p.chapter];
     if(s.chapter!==p.chapter){landscape(s.fig.querySelector('.world'),p.chapter);s.chapter=p.chapter;}
     let label=(p.kind==='册页'||p.kind==='备选'?'造型参考 · ':'')+(mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立');
+    if(mode==='yard')label='场景行走';
     if(p===walker)label+=' · '+facings[facing.value];
+    if(p.closed)label+=visorState==='closed'?' · 合盔':' · 开盔';
     s.fig.querySelector('.caption').textContent=(dual?'':p.name+'　·　')+label;
     s.sprite.setAttribute('aria-label',p.name+' · '+label);
   }
@@ -163,14 +200,19 @@ function refresh(){
   // Keep both poses at the same cycle phase. A timed idle controls the
   // scrubber even on the right so that all of its frames are reachable.
   driver=dual&&mode==='idle'&&people[second].idleStarts?people[second]:people[first];
-  seek.max=(mode==='idle'&&driver.idleStarts?driver.idleStarts.length:columns)-1;
+  seek.max=(startsFor(driver)?.length??columns)-1;
   seek.setAttribute('aria-label',driver.name+'动作进度');
   last=null;draw(true);
 }
+function startsFor(p){
+  if(mode==='yard')return p.yard.starts;
+  if(mode==='idle')return p.idleStarts;
+}
 function frameAt(p){
-  if(mode==='walk'||!p.idleStarts)return Math.min(columns-1,Math.floor(position*columns));
+  const starts=startsFor(p);
+  if(!starts)return Math.min(columns-1,Math.floor(position*columns));
   let frame=0;
-  while(frame+1<p.idleStarts.length&&position>=p.idleStarts[frame+1])frame++;
+  while(frame+1<starts.length&&position>=starts[frame+1])frame++;
   return frame;
 }
 function draw(force=false){
@@ -178,16 +220,28 @@ function draw(force=false){
     const scene=scenes[k],{ctx}=scene,p=people[k?second:first],frame=frameAt(p);
     if(!force&&scene.painted===frame)continue;
     scene.painted=frame;
-    const row=mode==='walk'?(p.walkRows?.[facing.value]??1):(p.idleRows?.[Math.floor(frame/columns)]??0);
-    const x=(frame%columns)*128,y=row*128;
+    const step=mode==='yard'?p.yard.frames[frame]:null;
+    const look=appearance(p);
+    const sheet=step?.row===null?look.yard.transfer:look.sheet;
+    const row=step?(step.row??0):mode==='walk'?(p.walkRows?.[facing.value]??1):(p.idleRows?.[Math.floor(frame/columns)]??0);
+    const x=(step?step.col:frame%columns)*128,y=row*128;
     const size=closeup?42:128;
-    if(ctx.canvas.width!==size)ctx.canvas.width=ctx.canvas.height=size;
-    const [sx,sy]=closeup?(mode==='walk'&&p.walkCrop?p.walkCrop:p.crop):[0,0];
-    ctx.clearRect(0,0,size,size);
-    if(p.sheet.naturalWidth)ctx.drawImage(p.sheet,x+sx,y+sy,size,size,0,0,size,size);
+    const [w,h]=step&&!closeup?[688,512]:[size,size];
+    if(ctx.canvas.width!==w){ctx.canvas.width=w;ctx.canvas.height=h;}
+    ctx.clearRect(0,0,w,h);
+    if(step&&!closeup){
+      const {ground,shadows}=look.yard;
+      if(ground.naturalWidth)ctx.drawImage(ground,0,0);
+      if(shadows.naturalWidth)ctx.drawImage(shadows,frame%columns*144,Math.floor(frame/columns)*52,144,52,step.x-44,step.y-13,144,52);
+      if(sheet.naturalWidth)ctx.drawImage(sheet,x,y,128,128,step.x-64,step.y-105,128,128);
+    }else{
+      const [sx,sy]=closeup?(mode!=='idle'&&p.walkCrop?p.walkCrop:p.crop):[0,0];
+      if(sheet.naturalWidth)ctx.drawImage(sheet,x+sx,y+sy,size,size,0,0,size,size);
+    }
     if(!k){
       const mini=$('#actual').getContext('2d');mini.clearRect(0,0,104,104);
-      if(p.sheet.naturalWidth)mini.drawImage(p.sheet,x+12,y+10,104,104,0,0,104,104);
+      // The raised visor and the walking soles span rows 9–109.
+      if(sheet.naturalWidth)mini.drawImage(sheet,x+12,y+(p.closed?7:10),104,104,0,0,104,104);
     }
     if(p===driver){
       const count=Number(seek.max)+1;
@@ -204,9 +258,9 @@ function play(next){
 }
 function tick(now){
   if(playing){
-    const duration=driver[mode];
+    const duration=mode==='yard'?driver.yard.duration:driver[mode];
     const delta=last===null?0:now-last;
-    if(mode==='idle'&&driver.idleStarts)position=((position*duration+delta)%duration)/duration;
+    if(startsFor(driver))position=((position*duration+delta)%duration)/duration;
     else position=(position+Math.min(120,delta)/duration)%1;
     last=now;draw();
   }
@@ -223,14 +277,25 @@ $('#closeup').onclick=e=>{
   draw(true);
 };
 $('#gray').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(document.body.classList.toggle('gray')));
-modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;position=0;play(true);refresh()});
+for(const b of visorButtons)b.onclick=()=>{
+  if(visorState===b.dataset.visor)return;
+  visorState=b.dataset.visor;
+  const i=people[first].closed?first:second;
+  portrait(people[i],entries[i].firstChild.getContext('2d'));
+  if(i===first)setDownload(people[i]);
+  refresh();
+};
+modes.forEach(b=>b.onclick=()=>{
+  if(b===yardButton&&closeup)$('#closeup').click();
+  mode=b.dataset.mode;position=0;play(true);refresh();
+});
 toggle.onclick=()=>play(!playing);
 $('#again').onclick=()=>{position=0;play(true);draw()};
 seek.onpointerdown=()=>play(false);
 seek.oninput=()=>{
   play(false);
   const frame=Number(seek.value);
-  position=mode==='idle'&&driver.idleStarts?driver.idleStarts[frame]:frame/columns;
+  position=startsFor(driver)?.[frame]??frame/columns;
   draw();
 };
 document.addEventListener('keydown',e=>{

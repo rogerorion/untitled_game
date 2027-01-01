@@ -10,7 +10,7 @@ const {goods}=require('./goods.cjs');
 const {crown}=require('./crown.cjs');
 const to='v11/',main='SC_SCENE_SAMPLE_v11';
 const save=(id,s)=>{png(to+id,s);return reload(to+id);};
-const {cell}=original(),master=reload('../../../../characters/player/xix/final/CHR_XIX_IDLE');
+const {cell}=original(),master=reload('../../../../characters/player/xix/history/pre-armor-v11/CHR_XIX_IDLE');
 if(!cut(master,[0,0,128,128]).data.equals(cell.data)||!reload('v10/checks/idle').data.equals(cell.data))
   throw Error('Use the approved v14 pose');
 const fields=[

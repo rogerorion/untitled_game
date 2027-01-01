@@ -22,13 +22,11 @@ function read(file){
   d.copy(s.data);return s;
 }
 function original(){
-  const sprites=path.join(root,'requirements/08_characters/sprites');
-  const {size,rows,anchor,characters}=require(path.join(sprites,'index.json'));
-  const ref=characters.find(c=>c.id==='xix');
-  if(size!==128||rows[0]!=='idle'||String(anchor)!=='64,105')throw Error('Review grid');
-  const sheet=read(path.join(sprites,ref.file)),cell=surface(size,size);
-  cell.paste(sheet,0,0,1,0,0,size,size);
-  return {cell,anchor};
+  // The approved sample's lighting and shadows belong to the v14 silhouette.
+  // Rebuilding it must not pull a newer costume from the live character atlas.
+  const cell=read(path.join(__dirname,'v11/idle.png'));
+  if(cell.width!==128||cell.height!==128)throw Error('Review scene sample pose');
+  return {cell,anchor:[64,105]};
 }
 function cut(s,[x,y,w,h],scale=1){
   const part=surface(w*scale,h*scale);

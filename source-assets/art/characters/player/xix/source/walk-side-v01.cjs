@@ -207,7 +207,7 @@ const step = [
 ];
 const bob = [0, 1, 1, 0, -1, -1];
 
-function side(i, dir, standing=false, mantle=null) {
+function side(i, dir, standing=false, mantle=null, armor=null) {
   const s = surface(128,128);
   const {box:B, line:L, path:T, poly:P, at} = pixels(s);
   const right = dir === 1, down = bob[i % 6], j = (i+6)%12;
@@ -245,15 +245,20 @@ function side(i, dir, standing=false, mantle=null) {
 
   // Lay spans along a segment, using the same left-hand key light at
   // both headings. Individual cross-sections taper toward the lower joint.
-  function plate(x0,y0,x1,y1,rows,colors) {
+  function plate(x0,y0,x1,y1,rows,colors,kneeJoint=false) {
     // Project the bevel perpendicular to the shin or forearm, otherwise
     // the raised boot would thin the lower leg at the passing pose.
     const factor = Math.hypot(1,(x1-x0)/(y1-y0));
     for(let y=y0;y<=y1;y++) {
       const t=(y-y0)/(y1-y0);
-      const row=rows[Math.min(rows.length-1, Math.floor(t*rows.length))];
+      const section=rows[Math.min(rows.length-1, Math.floor(t*rows.length))];
+      const row=kneeJoint && armor?.sideGreave
+        ? armor.sideGreave(section,right,y-y0,y1-2-y) : section;
       const x=Math.round(x0+(x1-x0)*t);
-      const width = Math.round(row.length * Math.min(factor,1.65,1+(1-t)*2));
+      const projected = Math.round(row.length * Math.min(factor,1.65,1+(1-t)*2));
+      // Tuck the top of an oblique shin inside the fitted knee instead
+      // of letting its leading corner project through the articulated rim.
+      const width = kneeJoint ? Math.min(projected,10+y-y0) : projected;
       for(let k=0;k<width;k++) {
         const v=Math.floor((k+.5)*row.length/width);
         B(colors[row[v]],x+dir*(k-Math.floor(width/2)),y);
@@ -265,14 +270,21 @@ function side(i, dir, standing=false, mantle=null) {
       (near?[4,0,1,3,82,1]:[-4,0,1,-1,82,-1]) : step[frame];
     const colors=near?palette:recessed;
     const Y=ky-(near?0:2), ground=(near?105:103)-lift;
-    const shaft=boot[phase], ankleY=ground-shaft.length+2;
-    L(ink,hip,67+down,knee,Y,11);
-    L('#342a34',hip,67+down,knee,Y,9);
-    L(near?'#50404a':'#353541',hip-dir,68+down,knee-dir,Y,4);
+    const shaft=armor?.sideBoot?.(phase,right)??boot[phase], ankleY=ground-shaft.length+2;
+    // A square brush would leave the trouser corners below the flexed
+    // knee. End the underlayer inside the new shell, retaining its slope.
+    const thigh=armor?pixels({
+      set fillStyle(color){s.fillStyle=color;},
+      fillRect(x,y,w,h){if(y<Y+2)s.fillRect(x,y,w,Math.min(h,Y+2-y));}
+    }).line:L;
+    thigh(ink,hip,67+down,knee,Y,11);
+    thigh('#342a34',hip,67+down,knee,Y,9);
+    thigh(near?'#50404a':'#353541',hip-dir,68+down,knee-dir,Y,4);
     plate(knee,Y,ankle,ankleY,[
       '#32221111#','#23332211#','#34332211#','#34332211#','#3322211#','#3322211#','#222211#'
-    ],colors);
-    mask(knee+5,Y-5,right?capRight:cap,colors);
+    ],colors,!!armor);
+    const kneePlate=armor?armor.knee(right):(right?capRight:cap);
+    mask(knee+5,Y-5,kneePlate,colors);
     mask(ankle+8,ground-shaft.length,shaft,colors);
   }
 
@@ -293,6 +305,7 @@ function side(i, dir, standing=false, mantle=null) {
     B(boots[2],-9,62,18,4);
     B(boots[3],-7,62,15);
     B('#b97840',9,62,2,4);B(gold[4],9,62,2);
+    armor?.profile?.(B,right);
     if (right) mask(6,63,[
       '#######','#rrrrr#','#rrurr#','#rrrqr#','#qqwqq#','#qqqqq#','#qpppp#',' #####'
     ]);
@@ -321,6 +334,7 @@ function side(i, dir, standing=false, mantle=null) {
     at(guard,65,()=>{
       // The centre of the grip, guard and scabbard share one axis.
       const tail = [-24,-25,-25,-24,-23,-23,-24,-25,-25,-24,-23,-23][i];
+      if(armor?.sideSword)return armor.sideSword(B,tail,near);
       for(let y=-9;y<=27;y++) {
         const x=Math.round(y*tail/27);
         if(y>0) {
@@ -347,9 +361,13 @@ function side(i, dir, standing=false, mantle=null) {
     const wx=free?[-9,-10,-8,-4,1,7,12,13,10,5,0,-5][i]+reach:guard-5;
     const wy=free?[67,67,68,69,69,68,66,65,66,68,69,68][i]:66;
     const ey=free?56-Math.round(Math.abs(ex)/4):55;
-    plate(sx,44,ex,ey+2,['#33322211#','#22222111#','#2332211#','#1111111#','#3322211#','#3222111#'],colors);
-    plate(ex,ey,wx,wy+1,['#2222111#','#34332211#','#43322211#','#33222211#','#3322211#','#3222111#'],colors);
-    mask(sx-7*dir,40,pauldron,colors,right);
+    if(near&&armor?.sideArm) armor.sideArm(plate,colors,sx,ex,ey,wx,wy);
+    else {
+      plate(sx,44,ex,ey+2,['#33322211#','#22222111#','#2332211#','#1111111#','#3322211#','#3222111#'],colors);
+      plate(ex,ey,wx,wy+1,['#2222111#','#34332211#','#43322211#','#33222211#','#3322211#','#3222111#'],colors);
+    }
+    if(armor) mask(sx-7*dir,39,armor.shoulder(right),colors,right);
+    else mask(sx-7*dir,40,pauldron,colors,right);
     if (free) mask(wx+4,wy,freeHand,colors);
     else mask(wx+5,wy,swordHand,colors);
   }
@@ -366,6 +384,7 @@ function side(i, dir, standing=false, mantle=null) {
     arm(right,true);
     mask(14,13,right?crownRight:crown);
     mask(14,25,cheek);
+    armor?.visor?.(B,right);
   });
   s.restore();
   return s;

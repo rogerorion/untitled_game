@@ -20,4 +20,4 @@
 | 抵抗军 | 十二章马丁锁剑后直接接终章。囚禁十七天，双臂仍在，只报荒村四人。有人喊本名，未指定名字及呼喊者 |
 | 失乡骑士 | 出城双臂仍在，次日窄桥伤右肘，数日后截去右臂。左手取回执，终章解不开第一章小袋的护膝结 |
 
-调整演出时查[角色伤势与换装](../../../../requirements/08_characters/nywm_CharacterArt.md)第四节、[分支后果](../../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)第七节和[终章人物](../../../../requirements/08_characters/nywm_charactersList.md#cast-end)。[成年](../../../../requirements/08_characters/sprites/xix.png)、[左肩受伤](../../../../requirements/08_characters/sprites/wounded.png)、[离渡](../../../../requirements/08_characters/sprites/towpath.png)是同一人的不同状态，帧表不能代替路线决定。
+调整演出时查[角色伤势与换装](../../../../requirements/08_characters/nywm_CharacterArt.md)第四节、[分支后果](../../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)第七节和[终章人物](../../../../requirements/08_characters/nywm_charactersList.md#cast-end)。成年十九默认[开盔](../../../../requirements/08_characters/sprites/xix.png)，[合盔](../../../../requirements/08_characters/sprites/xix-closed.png)也是同一套未受伤造型。成年、[左肩受伤](../../../../requirements/08_characters/sprites/wounded.png)、[离渡](../../../../requirements/08_characters/sprites/towpath.png)是同一人的不同状态，帧表不能代替路线决定。

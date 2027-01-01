@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const hero = path.resolve(__dirname, '..');
 const controller = require('./walk-motion-v02.cjs');
-const idle = JSON.parse(fs.readFileSync(path.join(hero, 'final/CHR_XIX_IDLE.json'), 'utf8'));
+const {idle,file:archived}=require('./pre-armor-v11.cjs');
 if (idle.size !== 128 || idle.anchor[0] !== 64 || idle.anchor[1] !== 105 ||
     idle.durations.some(ms => !(ms > 0)) ||
     idle.durations.reduce((sum, ms) => sum + ms, 0) !== idle.milliseconds) {
@@ -469,7 +469,7 @@ ${sheet('extra',draft('transitions.png'),12,5)}
 ${sheet('walk', draft('strip.png'), 12, 4)}
 ${sheet('previous',prior.png(),12,4)}
 ${second?sheet('second',second.png(),12,4):''}
-${sheet('idle', path.join(hero,'final/CHR_XIX_IDLE.png'), idle.durations.length, 1)}
+${sheet('idle', archived('CHR_XIX_IDLE.png'), idle.durations.length, 1)}
 </div>
 <script>
 window.addEventListener('load', () => (${player.toString()})(${JSON.stringify(idle.durations)}, ${JSON.stringify(directions)}, ${controller.toString()}, ${JSON.stringify(track)}));

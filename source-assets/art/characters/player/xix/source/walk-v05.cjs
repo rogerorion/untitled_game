@@ -25,8 +25,8 @@ const mantle={
     draw(y=>y>=69,hem[i%6]);
   }
 };
-function side(i,dir,still=false){
-  return still?base.side(i,dir,true):base.side(i,dir,false,mantle);
+function side(i,dir,still=false,armor){
+  return base.side(i,dir,still,still?cloth:mantle,armor);
 }
 // The left pair of the lossless comparison board faces right. Enlarge just
 // the waist-to-boot area from 3x to 6x, keeping the headers at their own scale.
