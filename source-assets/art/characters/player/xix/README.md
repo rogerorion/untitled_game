@@ -1,15 +1,67 @@
-# 十九 · 静立动画与姿势草图
+# 十九 · 静立、四向行走与姿势草图
 
-**v14 已定稿并接入圣所。** 本组对应序章点名时尚未受伤的成年十九 `xix`。正面静立选用 03 轻扶剑鞘，面甲打开。保留行走、侧背朝向、演出动作及其他时期造型。
+**正面静立 v14、四向行走 v05 已定稿并接入圣所。** 本组对应序章点名时尚未受伤的成年十九 `xix`。面甲打开，左手轻扶剑鞘。受伤、离渡和跪守等造型及演出另用各自的素材。
 
 ## 正式素材与导出
 
-- [静立母版](./final/CHR_XIX_IDLE.png)与[逐帧时序](./final/CHR_XIX_IDLE.json)取自 v14。单排 38 帧，4864 × 128，每格 128 × 128，脚点 (64, 105)。首帧高 92 px，按原时序循环 7000 ms，左手全程扶鞘。已保留[换版前的原帧表](./history/pre-v14/xix.png)，[历次试稿](./source/pre-v14.cjs)继续从中取样。
-- 根目录运行 `npm --prefix tools run characters`。角色工具从定稿生成[正式帧表](../../../../../requirements/08_characters/sprites/xix.png)、[图鉴](../../../../../requirements/08_characters/nywm_characters.html)与总览。行列从 0 起，静立依次用第 0、2、3、4 行，末行取 2 格。第 1 行保留原行走 12 帧、990 ms。头像均为 42 × 42，静立从 (43, 5) 裁切，行走从 (43, 18) 裁切。
-- 运行 `node tools/characters/relations.cjs` 同步序章和第一章头像。再用 `npm --prefix tools run pack -- --sanctuary` 生成[圣所图集](../../../../../assets/resources/sanctuary/cast.png)与[静立帧位和时序](../../../../../assets/resources/sanctuary/xix-idle.json)。[圣所会话](../../../../../assets/script/chapter/sanctuary/SanctuarySession.ts)统一持有和释放，取帧位置见[圣所帧表对照](../../../../nywm_ArtManifest.md#圣所帧表对照)。
-- 本轮使用 Node 直接运行对应工具。静立 38 帧及各帧时长与定稿一致。行走与旧帧逐像素一致，身高 79–84 px，切换动作时保留高度差。已对照图鉴内嵌帧表、全身与头像总览、两张关系图及圣所图集，原有其余行的前 12 列像素未变。Creator 已导入并保留原图集 UUID。未启动游戏或构建。
+每格 128 × 128，脚点 (64, 105)，行列从 0 起算。参考[角色美术规范](../../../../../requirements/08_characters/nywm_CharacterArt.md)与[像素装备图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)。
 
-## 试稿沿革
+- [静立母版](./final/CHR_XIX_IDLE.png)与[时序](./final/CHR_XIX_IDLE.json)取自 v14。单排 38 帧，4864 × 128，首帧高 92 px，循环 7000 ms。
+- [行走母版](./final/CHR_XIX_WALK.png)、[方向和时序](./final/CHR_XIX_WALK.json)及[站定帧](./final/CHR_XIX_STOPS.png)逐文件取自 [v05](#四向行走定稿-v05)。母版 1536 × 512，正面、向左、向右、背面各一行。每向 12 帧，循环 990 ms。站定图 512 × 128，四格沿用同一顺序。正面停下回到 v14，其他朝向用对应站定格。
+- 根目录运行 `npm --prefix tools run characters`。导出的[角色帧表](../../../../../requirements/08_characters/sprites/xix.png)为 1536 × 1024，静立用第 0、2、3、4 行，末行只取 2 格。行走用第 1、5、6、7 行。静立与行走的头像均从 (43, 5) 裁切 42 × 42。[图鉴](../../../../../requirements/08_characters/nywm_characters.html)选择十九的行走后可切换方向。
+- 运行 `node tools/characters/relations.cjs` 同步关系图。再用 `npm --prefix tools run pack -- --sanctuary` 生成[人物图集](../../../../../assets/resources/sanctuary/cast.png)、[侧背图集](../../../../../assets/resources/sanctuary/travel.png)与[静立帧位和动作周期](../../../../../assets/resources/sanctuary/xix-idle.json)。取帧位置见[圣所帧表对照](../../../../nywm_ArtManifest.md#圣所帧表对照)。
+- [圣所会话](../../../../../assets/script/chapter/sanctuary/SanctuarySession.ts)统一加载与释放，移动时累计步态时间。第 3 格起步，换向保持步相，第 0、6 格落脚发声。保留圣所的行进速度和过场时长，小院试稿里的每帧位移只供离线审看。
+- 本轮直接用 Node 执行上述工具。图鉴 94 张内嵌帧表与输出一致，四章关系图无变化。游戏图集内 48 格行走、38 格静立和 3 格侧背站定与母版逐像素一致。对照换版前的 `cast.png`，除十九正面行走外其余 391 格未变。Creator 已导入，图集 UUID 保留，导入的两张 PNG 与导出文件一致。已核对离线页数据、脚本语法与资源引用，未操作图鉴界面或启动游戏，实际移动时的脚底接地和音画同步未验证。
+- 换版前的[正面帧表](./history/pre-walk-v05/xix.png)和[侧背行走](./history/pre-walk-v05/travel.png)供 v01 对照。静立历次试稿仍从[更早的原帧表](./history/pre-v14/xix.png)取样。
+
+## 四向行走定稿 v05
+
+**`CHR_XIX_WALK` 已采用。** 从 [v04](#四向行走试稿-v04) 继续，只让左右侧面行走时的 C01 披风下摆多飘动一点。保留[定稿装备图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)的暗红布色和破口。内褶先收，外角沿弧线扬起再落下，前后行程从 2 px 调至 5 px。沿用远臂、披风、近臂的顺序。
+
+- 根目录运行 `node source-assets/art/characters/player/xix/source/walk-v05.cjs`。[侧面下摆与导出入口](./source/walk-v05.cjs)复用 [v04 披风](./source/walk-cloth-v04.cjs)，按每步 6 帧调整布角、内褶和亮边。仅输出 `drafts/CHR_XIX_WALK_v05_*`。帧表仍为正面、向左、向右、背面各 12 格，每格 128 × 128，脚点 (64, 105)，每轮 990 ms，第 1、7 帧落脚。
+- `compare.gif` 左组向右、右组向左，组内左 v04、右 v05。`detail.gif` 为向右的 6 倍半速特写。`preview.html` 默认向右同步对照，可逐帧查看和试走。另附四向 `loop.gif` 与[小院 v11](../../../scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)中的 `yard.gif`。
+- 先在石阶前按 1 倍、4 倍合看十九原帧和两版侧面，再核对 1280 × 720 原色同屏、灰度与动图。与 v04 的 48 格原帧逐像素对齐，只有向左 x=80–96、向右 x=32–48 的下摆区域有差异，两侧均在 y=69–87 内。手臂遮挡复核无异常，站定帧表和时序文件与 v04 一致。核对了离线页脚本语法和 6 张内嵌图，未在浏览器实操或启动游戏。正式换版结果见[正式素材与导出](#正式素材与导出)。
+
+## 四向行走试稿 v04
+
+**`CHR_XIX_WALK` 历史试稿，留作离线对照。** 以 [v01](#四向行走试稿-v01) 的四向行走为底，保留身材、脸、步态、手臂与佩剑轨迹，只调整旧披风及其遮挡。按 [v03](#四向行走试稿-v03) 的处理固定手臂与披风的先后顺序。造型参照 [v14 静立](./final/CHR_XIX_IDLE.png)，暗红布色、领口和磨损参照[像素装备图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)的 C01。当前游戏、正式图鉴与角色规范均未改。
+
+- [披风分层和褶皱](./source/walk-cloth-v04.cjs)按 v01 的落脚时点绘制。肩领贴甲，腰间折面、下摆和磨损的布角依次跟上。换腿时两侧布料分别抬起，侧面内褶先收，外角稍晚落下。正面保留手套和剑鞘在前。背面在双臂之间补暗衬，取消左肘外的布片和右手套跨帧换层。侧面以远臂、披风、近臂的顺序绘制。沿布面单独描边，沿用[短缝修整](./source/walk-seams.cjs)处理袖口和下摆交界。
+- 根目录运行 `node source-assets/art/characters/player/xix/source/walk-v04.cjs`。[入口](./source/walk-v04.cjs)调用 [v01 的绘制与导出](./source/walk-v01.cjs)，在内存中重建对照帧。仅写入 `drafts/CHR_XIX_WALK_v04_*`。主帧表 `strip.png` 为 1536 × 512，正面、向左、向右、背面各一行，每格 128 × 128，脚点 (64, 105)。每行 12 帧循环 990 ms，第 1、7 帧右、左脚依次落地。`timing.json` 与 v01 相同。另存站定姿势、地面与投影，沿用第一版的起停和换向方式。
+- [离线对照页](./source/walk-view-v01.cjs)导出 `preview.html`，默认左 v01、右 v04，背面同步。可切方向、调速、逐帧、看四向或在小院试走。`compare.gif` 左组背面、右组向左，各组按 v01、v04 排列。`loop.gif` 四向同看，`yard.gif` 在[小院 v11](../../../scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)中按横向 4 px、纵向 2 px 每帧试走。
+- 先在石阶前按 1 倍和 4 倍合看背面首帧、v01 与十九原帧，再查 `scene.png` 的 1280 × 720 同屏、`gray.png` 灰度和 `keys.png` 的全部 48 帧。按脚点对照 v01，差异集中在披风、露出的底层及交界。背面 12 帧及站定姿势逐像素核对 y=49–95 的披风外层，未见手套覆盖。左右侧面各 13 格核对近臂与远臂遮挡，向左第 2 帧腰后不再露出远侧手套。回绘 v01、v03 行走与各自原帧表一致。复查了三张动图的解码帧、页面脚本语法和 6 张内嵌图，未在浏览器实操或启动游戏。
+
+## 四向行走试稿 v03
+
+**`CHR_XIX_WALK` 历史试稿，留作离线对照。** 按本轮反馈，以 [v01](#四向行走试稿-v01) 的平稳感为参照，保留 [v02](#四向行走试稿-v02) 的落脚、起停和转向。重点看盔顶与肩线、背面手套和暗红布边。面甲、脸和身材对照 [v14 静立](./final/CHR_XIX_IDLE.png)，材质对照[定稿装备图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)的 H01、B01、C01、G01、W01 与 F02。未替换图鉴或游戏素材，未更新角色规范。
+
+- [步态与背面分层](./source/walk-balance-v03.cjs)沿用 128 × 128 原生网格和脚点 (64, 105)。四向行走的头盔、胸甲与腰带同步下沉 1 px。头部横向固定，重心靠髋部向支撑腿偏 1 px 表现。背面披风下摆横移范围从 5 px 收到 2 px。收紧右臂摆幅，左手仍轻扶剑鞘。
+- 背面原先在第 5→6、10→11 帧切换右手套与披风的先后顺序。改为先画双臂、剑和手套，再画重叠的布褶与披风主体。收回左臂外侧的布角，保留鞘尾。侧面按远侧手臂、披风、近侧手臂的顺序叠放，斜背转身保留近臂在前。补齐袖口、护手和布边交界的细小透空。
+- 根目录运行 `node source-assets/art/characters/player/xix/source/walk-v03.cjs`。[生成入口](./source/walk-v03.cjs)调用[共用导出工具](./source/walk-study.cjs)，只写入 `drafts/CHR_XIX_WALK_v03_*`。行走帧表、过渡帧表、投影和时序布局同 v02。四向各 12 帧，990 ms 一轮，右、左脚在第 1、7 帧落地。横向每帧 4 px，纵向 2 px。
+- `compare.gif` 从左至右为 v01、v02、v03，上排背面、下排正面。`loop.gif` 展示 v03 四向，`yard.gif` 和 `turn.gif` 展示[小院 v11](../../../scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)中的移动与换向。[离线页](./source/walk-view-v02.cjs)导出 `preview.html`，默认三版背面同步，按方向切换或查看 v03 四向和小院试走。
+- 已在石阶前按 1 倍与 4 倍合看背面首个落脚姿势，再核对 `scene.png` 的 1280 × 720 原色同屏、`gray.png`、`keys.png` 和 `angles.png`。逐帧比对背面行走、收步与站定的 25 格，y=40–94 的披风外层与合成图一致。正面行走与收步 24 格的盔面和五官按位移对齐后与 v14 一致。时序表与 v02 相同。复查了动图解码帧、离线页脚本语法和 7 张内嵌图，未在浏览器实操，未启动游戏。
+
+## 四向行走试稿 v02
+
+**`CHR_XIX_WALK` 历史试稿，留作离线对照。** 从 [v01](#四向行走试稿-v01) 继续，沿用[成年十九 v14](./final/CHR_XIX_IDLE.png)的身材、上掀面甲、斜针与左手扶鞘的习惯。装备仍对照[定稿图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)的 H01、B01、G01、F02、C01、W01。正式帧表、图鉴、游戏和规范未改。
+
+- [正面](./source/walk-front-v02.cjs)降低抬膝高度，脚跟落下后逐步压平靴底，摆臂避开护膝。[侧面](./source/walk-side-v02.cjs)略前倾，落脚后腰胯先沉，胸甲晚一帧，盔顶只在第 13、14 像素行之间起伏。两靴在交错时错开前后与高度。近侧右腕的摆幅从 23 px 收到 18 px，重画过脚时的靴底。左手与鞘沿腰带挂点一起运动，侧面鞘尾抬高约 3–4 px，避开后脚。[背面](./source/walk-back-v02.cjs)让布褶从肩背向下传递，下摆晚于腰肩回落。
+- [转向](./source/walk-turn-v02.cjs)采用四个斜向，每个朝向各画左脚和右脚承重两种姿势。转直角经过一个斜向，掉头经过两个斜向和中间的正面、背面或侧面。[动作衔接](./source/walk-motion-v02.cjs)按当前步态选用过渡姿势，起步先换重心，停下先收脚。斜向仅用于转身。
+- 在根目录运行 `node source-assets/art/characters/player/xix/source/walk-v02.cjs`。输出到 `drafts/CHR_XIX_WALK_v02_*`。脚点 (64, 105)，单格 128 × 128。`strip.png` 为 1536 × 512，从上到下为正面、向左、向右、背面。每向 12 帧循环 990 ms，第 1、7 帧分别为右、左脚落地。`transitions.png` 为 1536 × 640，前四行与行走逐格对应，供起步和收步使用。末行前四格是站姿，余下八格是转向姿势，顺序见 `timing.json`。投影与人物分开。
+- [离线页](./source/walk-view-v02.cjs)生成 `preview.html`，按方向对照站姿、v01 和 v02。小院可自动演示或用方向键、WASD 和屏幕按钮试走。`loop.gif` 四向同步，`compare.gif` 从左到右为正面 v01、v02 与向右 v01、v02。`yard.gif` 在[小院 v11](../../../scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)内以 2 倍显示绕行动作，`turn.gif` 以 3 倍显示掉头和收步。横向每帧 4 px，纵向 2 px，仅作画面预览。
+- 已将首个落脚姿势和旧稿、定稿在石阶前合看，再查 `scene.png` 的 1280 × 720 原色同屏、`gray.png` 灰度、`keys.png` 逐帧及 `angles.png` 转向图。对照收步与行走的正面头部，按盔顶和水平位移对齐后，面孔与头盔和 v14 一致。已检查导出动图的时长、落脚、护膝与手套间隙、鞘尾和转向衔接。离线页已核对内嵌图片与脚本语法，未在浏览器实操，未启动游戏。
+
+## 四向行走试稿 v01
+
+**`CHR_XIX_WALK` 历史试稿，留作离线对照。** 以[静立 v14](./final/CHR_XIX_IDLE.png)首帧的身材、开面盔和左手扶鞘姿势为准。原行走起步时会显矮，横走时正脸仍朝观众。这次先让支撑腿接住重量，肩腰随换步轻转，再让右臂反摆、披风下缘稍晚跟上。按[装备图鉴](../../../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)对照 W01、H01、B01、G01、F02、C01 的形制与用色。当时的[正面行走](./history/pre-walk-v05/xix.png)和[侧背行走](./history/pre-walk-v05/travel.png)只供同尺度对比，未替换。
+
+在根目录运行 `node source-assets/art/characters/player/xix/source/walk-v01.cjs`。[正面](./source/walk-front-v01.cjs)沿用静立的脸与盔壳，按足跟、膝盖、脚尖分开画承重和离地。[两侧](./source/walk-side-v01.cjs)按各自朝向分层，向左时剑在近侧，向右时腰包在近侧。[背面](./source/walk-back-v01.cjs)以靴跟翻起和披风错开辨认换脚。[离线页](./source/walk-view-v01.cjs)嵌入帧表、地面和投影。[GIF 编码器](./source/gif-v03.cjs)可选择优先保留角色用色。
+
+- 输出到 `drafts/CHR_XIX_WALK_v01_*`。透明 `strip.png` 为 1536 × 512，每格 128 × 128，脚点 (64, 105)。从上到下为正面、向左、向右、背面。各行从左到右 12 帧，循环 990 ms，第 1、7 帧分别为右、左脚落地。时序见 `timing.json`。
+- `preview.html` 可四向同步、慢放、逐帧对照和在小院试走。`loop.gif` 并排看四向，`compare.gif` 依次为定稿静立、现用行走和试稿。`yard.gif` 在[小院 v11 无人底图](../../../scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png)上按两倍展示起步、绕行与收步。横向每帧移动 4 px，纵向 2 px。此距离、直角换向与收脚姿势只用于试稿。
+- 先将正面落脚帧与站姿、旧步态放到石阶前，再查看 `scene.png` 的 1280 × 720 原色同屏、`gray.png` 灰度和 `keys.png` 的所有姿势。盔顶比静立上下各动一格，双脚交替，佩剑留在左胯。修整了披风边的孤点、侧面抬腿时的护胫和鞘尾。已核对动图帧数、时长、试走动图的角色色板、离线页脚本语法和内嵌图。浏览器限制本地文件，尚未实际操作页面。未接入游戏。
+
+## 静立试稿沿革
 
 v01 三版面部留作参考。v02 试摆四种姿势，选中 03 轻扶剑鞘。v03 试做静立动画，v04 微调身材比例，v05 进一步调高并收回右脚。v06 调整头、左腿和佩剑。v07 按侧挂示意图重画腰带、佩剑和左手的衔接。v08 略收双臂。v09 调整披风、肩手、护甲和呼吸。v10 选中 E 的身材，v11 调整半盔与佩剑，v12 微调盔顶棱角。v13 参照用户提供的头盔重绘中脊和上掀的面甲，v14 补齐画面右侧盔壳，获选定稿。
 

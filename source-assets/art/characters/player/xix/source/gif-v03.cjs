@@ -1,7 +1,7 @@
 'use strict';
 
 // All frames share one palette. raster.cjs starts each RGBA row with a filter byte.
-function palette(frames) {
+function palette(frames, artwork) {
   const counts = new Map();
   for (const {data, width, height, stride} of frames) {
     for (let y = 0; y < height; y++) {
@@ -12,7 +12,18 @@ function palette(frames) {
       }
     }
   }
-  const colors = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+  // A detailed background can push sparse features (eyes, seam, rivets) out
+  // of the palette. Optionally bank the sprite colors before ranking scenery.
+  const fixed = new Set();
+  for (const {data, width, height, stride} of artwork) {
+    for (let y = 0; y < height; y++) {
+      for (let i = y * stride + 1; i < y * stride + 1 + 4 * width; i += 4) {
+        if (data[i + 3] === 255) fixed.add(data.readUInt32BE(i) >>> 8);
+      }
+    }
+  }
+  const colors = [...counts.keys()].sort((a, b) =>
+    Number(fixed.has(b)) - Number(fixed.has(a)) || counts.get(b) - counts.get(a));
   const table = Buffer.alloc(256 * 3);
   const index = new Map();
   colors.slice(0, 256).forEach((rgb, i) => {
@@ -81,7 +92,7 @@ function lzw({data, width, height, stride}, index) {
 }
 
 const le16 = n => [n & 255, n >> 8];
-module.exports = function encode(frames, durations) {
+module.exports = function encode(frames, durations, artwork = []) {
   if (!frames.length || frames.length !== durations.length) throw Error('Expected a duration per GIF frame');
   const {width, height} = frames[0];
   if (![width, height].every(n => Number.isInteger(n) && n > 0 && n <= 65535) ||
@@ -89,7 +100,7 @@ module.exports = function encode(frames, durations) {
   if (durations.some(ms => !Number.isInteger(ms / 10) || ms < 0 || ms > 655350))
     throw Error('Expected GIF durations in multiples of 10 ms');
 
-  const {table, index} = palette(frames);
+  const {table, index} = palette(frames, artwork);
   const size = [...le16(width), ...le16(height)];
   const parts = [
     Buffer.from('GIF89a'), Buffer.from([...size, 0xf7, 0, 0]), table,

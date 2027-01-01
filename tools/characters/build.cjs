@@ -8,7 +8,8 @@ fs.mkdirSync(out,{recursive:true});
 const art=new Function(['pixels.js','figures.js','faces.js','ensemble.js','plates.js'].map(read).join('\n')+
   '\nreturn {paintActor,ensemble,dyes,study};')();
 const size=128,frames=12,ground=105;
-const idleSource=path.resolve(__dirname,'../../source-assets/art/characters/player/xix/final/CHR_XIX_IDLE');
+const master=path.resolve(__dirname,'../../source-assets/art/characters/player/xix/final');
+const idleSource=path.join(master,'CHR_XIX_IDLE');
 const timing=JSON.parse(fs.readFileSync(idleSource+'.json','utf8'));
 const standing=surface.fromPng(fs.readFileSync(idleSource+'.png'));
 if(timing.size!==size||timing.anchor.join()!==[size/2,ground].join()||
@@ -16,6 +17,13 @@ if(timing.size!==size||timing.anchor.join()!==[size/2,ground].join()||
    !timing.durations.every(ms=>Number.isInteger(ms)&&ms>0)||
    timing.durations.reduce((sum,ms)=>sum+ms,0)!==timing.milliseconds)
   throw Error('Check CHR_XIX_IDLE frame grid, anchor and timing');
+const walkSource=path.join(master,'CHR_XIX_WALK');
+const stride=JSON.parse(fs.readFileSync(walkSource+'.json','utf8'));
+const walking=surface.fromPng(fs.readFileSync(walkSource+'.png'));
+if(stride.size!==size||stride.anchor.join()!==timing.anchor.join()||stride.columns!==frames||
+   stride.rows.join()!=='down,left,right,up'||walking.width!==size*frames||walking.height!==size*stride.rows.length||
+   !Number.isInteger(stride.milliseconds)||stride.milliseconds<=0)
+  throw Error('Check CHR_XIX_WALK frame grid, directions, anchor and timing');
 const classic=['xix','boy','pope','priest','farmer','clerk','elder','shell','shore','wounded','towpath'];
 const board=surface(10*size,Math.ceil(people.length/10)*size);
 board.fillStyle='#47444a';board.fillRect(0,0,board.width,board.height);
@@ -49,16 +57,17 @@ const sheets=[];
 for(const [index,p] of people.entries()){
   const approved=p.id==='xix';
   if(approved){
-    // Row 1 remains the original walk. Continue the longer idle below it.
-    p.walkCrop=[43,18];
+    // Keep the front walk in row 1 and append the other views after the idle.
     p.idle=timing.milliseconds;
     p.idleDurations=timing.durations;
     p.idleRows=Array.from({length:Math.ceil(p.idleDurations.length/frames)},(_,i)=>i?i+1:0);
+    p.walk=stride.milliseconds;
+    p.walkRows=Object.fromEntries(stride.rows.map((dir,i)=>[dir,i?p.idleRows.length+i:1]));
   }
-  const page=surface(size*frames,size*(approved?p.idleRows.length+1:2));
-  for(const walk of [0,1])for(let i=0;i<(!walk&&approved?p.idleDurations.length:frames);i++){
+  const page=surface(size*frames,size*(approved?p.idleRows.length+stride.rows.length:2));
+  for(const walk of approved?[0]:[0,1])for(let i=0;i<(approved?p.idleDurations.length:frames);i++){
     const cell=surface(size,size);
-    if(approved&&!walk)cell.paste(standing,0,0,1,i*size,0,size,size);
+    if(approved)cell.paste(standing,0,0,1,i*size,0,size,size);
     else {
       cell.save();cell.translate(size/2,ground);
       if(classic.includes(p.id)){
@@ -70,8 +79,12 @@ for(const [index,p] of people.entries()){
       board.paste(cell,index%10*size,Math.floor(index/10)*size);
       headshot(cell,p,index);
     }
-    const row=approved&&!walk?p.idleRows[Math.floor(i/frames)]:walk;
+    const row=approved?p.idleRows[Math.floor(i/frames)]:walk;
     page.paste(cell,i%frames*size,row*size);
+  }
+  if(approved){
+    p.walkCrop=p.crop;
+    stride.rows.forEach((dir,i)=>page.paste(walking,0,p.walkRows[dir]*size,1,0,i*size,walking.width,size));
   }
   const png=page.png(),file=p.id+'.png';
   write(file,png);
@@ -89,8 +102,8 @@ for(const [index,p] of people.entries()){
 write('roster.png',board.png());
 write('faces.png',faces.png());
 write('index.json',JSON.stringify({size,frames,anchor:[64,ground],rows:['idle','walk'],milliseconds:'per loop',
-  characters:sheets.map(({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,crop,walkCrop})=>
-    ({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,crop:idleRows?crop:undefined,walkCrop}))},null,2)+'\n');
+  characters:sheets.map(({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,walkRows,crop,walkCrop})=>
+    ({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,walkRows,crop:idleRows?crop:undefined,walkCrop}))},null,2)+'\n');
 console.log('Rendered',people.length,'sheets',counts);
 if(!process.argv.includes('--sheets')){
   const slots={DATA:JSON.stringify(sheets).replace(/</g,'\\u003c'),PIXELS:read('pixels.js'),LANDSCAPE:read('landscape.js'),VIEWER:read('viewer.js')};

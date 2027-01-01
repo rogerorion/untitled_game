@@ -32,6 +32,6 @@
 
 ## 离线资料与实际制作进度
 
-[离线图鉴](../../../requirements/08_characters/nywm_characters.html)对照[全身](../../../requirements/08_characters/sprites/roster.png)、[头像](../../../requirements/08_characters/sprites/faces.png)和[帧表索引](../../../requirements/08_characters/sprites/index.json)。当前索引覆盖序章至第二章 39、30、25 项，合计 94 套造型，同人可占多项。每格 128 × 128，脚点 (64, 105)，每行 12 格，动作周期以毫秒计。通常第 0 行静立、第 1 行行走。成年十九 `xix` 正面静立按 `idleRows` 取第 0、2、3、4 行的 38 帧，按 `idleDurations` 循环 7000 ms。第 1 行保持原行走 12 帧。标志动作及[第三章关系图](../../../requirements/01_story/chapter03/nywm_Chapter03_Relations.png)里的头像不能算作已交付的第三章独立帧表。
+[离线图鉴](../../../requirements/08_characters/nywm_characters.html)对照[全身](../../../requirements/08_characters/sprites/roster.png)、[头像](../../../requirements/08_characters/sprites/faces.png)和[帧表索引](../../../requirements/08_characters/sprites/index.json)。当前索引覆盖序章至第二章 39、30、25 项，合计 94 套造型，同人可占多项。每格 128 × 128，脚点 (64, 105)，每行 12 格，动作周期以毫秒计。通常第 0 行静立、第 1 行行走。成年十九 `xix` 正面静立按 `idleRows` 取第 0、2、3、4 行的 38 帧，按 `idleDurations` 循环 7000 ms。四向行走用 v05，按 `walkRows` 取正面、向左、向右、背面的第 1、5、6、7 行，各 12 帧，循环 990 ms。图鉴选择十九行走后可以切换方向。标志动作及[第三章关系图](../../../requirements/01_story/chapter03/nywm_Chapter03_Relations.png)里的头像不能算作已交付的第三章独立帧表。
 
 人物、造型或动作变更时，核对[人物志的审看要求](../../../requirements/08_characters/nywm_charactersList.md#review)、图鉴、各章关系图和实际使用该帧的场景。离线制作时先导出角色，再更新相关关系图。若需同步到游戏，再按[工程开发规范](../../../nywm_Engineering.md#资源更新)更新圣所资源。若同时改动剧本或故事设计，还须同步大纲流程图和 PNG。

@@ -195,5 +195,6 @@
   "crop": [
     43,
     5
-  ]
+  ],
+  "walkMilliseconds": 990
 }

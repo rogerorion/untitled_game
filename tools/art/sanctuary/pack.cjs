@@ -7,7 +7,7 @@ const root = 'assets/resources/sanctuary/';
 const cast = ['xix','boy','clerk','monk','novice','pull','chant','front','rear'];
 const art = new Function(['pixels.js','figures.js','faces.js','ensemble.js']
   .map(f=>fs.readFileSync(path.join(__dirname,'../../characters',f),'utf8')).join('\n')
-  + '\nreturn {paintActor,ensemble,pixels,steel,ink,flax,ice,boots,gold,watchCloak};')();
+  + '\nreturn {paintActor,ensemble,pixels,steel,ink,flax,ice,boots,gold};')();
 function sheet(w,h,cols,rows,draw) {
   const img=createCanvas(w*cols,h*rows), c=img.getContext('2d');
   c.imageSmoothingEnabled=false;
@@ -84,43 +84,21 @@ function action(c,row,i){
     B(ink,-10,-49,18,17);B(flax[4],-9,-48,16,15);B(boots[2],-7,-44,11);O('#89272b',2,-37,3,3);
   }
 }
-// Separate directional art keeps the badge, scabbard and repaired hem on their
-// correct sides. The back row follows the same gait as the front walk.
-function travel(c,i){
-  const row=Math.floor(i/12),t=i%12/12;
-  const {box:B,poly:P,line:L,path:T,oval:O}=art.pixels(c);
-  const {ink,ice:A,watchCloak:C,boots:D,flax}=art;
-  const swing=Math.sin(2*Math.PI*t), lift=Math.round(1.7*Math.abs(swing));
-  c.translate(64,105);
-  if(row<2){
-    const d=row===0?-1:1;
-    actor(c,'xix',t,{turn:d*4,lean:d*2,facing:d<0?'left':'right'},'walk');
-    return;
-  }
-  for(const q of [-1,1]){
-    const x=q*9+Math.round(swing),y=Math.round(q*4*swing-4*Math.max(0,q*Math.cos(t*2*Math.PI)));
-    L(ink,q*6,-36,x,y-3,12);L(A[1],q*6,-32,x,y-3,9);
-    L(A[3],x-3,-16,x-2,y-4,2);B(D[0],x-6,y-5,12,6);B(D[2],x-5,y-4,10,3);
-  }
-  c.translate(Math.round(swing),-lift);
-  L(ink,-8,-37,-27,-8,6);L(D[2],-8,-37,-27,-8,4);L(A[4],-29,-10,-24,-7,2);
-  for(const q of [-1,1]){
-    const y=-30+Math.round(q*4*swing);
-    L(ink,q*13,-51,q*17,y,12);L(A[2],q*13,-51,q*17,y,9);
-    O(ink,q*13,-50,10,8);O(A[2],q*13,-50,9,7);O(A[3],q*13,-53,8,3);
-    B(A[4],q*13-5,-55,8);B(D[1],q*17-4,y,9,6);
-  }
-  const w=Math.round(3*Math.cos(t*2*Math.PI));
-  P(ink,-11,-56,11,-56,17,-34,22+w,-9,12+w,-13,13+w,-7,2,-10,-10+w,-7,-8+w,-12,-21+w,-9);
-  P(C[1],-10,-54,10,-54,16,-33,20+w,-11,10+w,-15,11+w,-9,1,-13,-8+w,-9,-6+w,-14,-19+w,-11);
-  P(C[2],-8,-54,7,-54,15+w,-17,6,-22,9+w,-11,1,-19,-3+w,-14,-4,-38,-13+w,-15);
-  T(C[3],-14+w,-15,-8,-39,-7,-49,4,-47,12+w,-20);
-  T(C[4],-10,-52,-4,-48,6,-51,9,-50);
-  for(let x=-6;x<4;x+=3)L(flax[4],x,-53,x+1,-51);
-  O(ink,0,-66,13,12);O(A[2],0,-66,12,11);O(A[3],-2,-70,10,6);
-  T(A[4],-10,-71,-6,-75,2,-76,6,-74);
-  B(A[1],-12,-65,25,4);B(A[4],-11,-66,22);B(A[0],-8,-59,17,4);
-  for(let x=-8;x<=8;x+=4)B(A[4],x,-64,1,2);
+// Travel rows follow SanctuaryStory directions 1..3. Column 12 holds a
+// planted stop for each heading. The front still uses the long cast idle.
+async function travel(img,hero,size,columns){
+  const stops=await loadImage('source-assets/art/characters/player/xix/final/CHR_XIX_STOPS.png');
+  const rows=['left','right','up'].map(key=>hero.walkRows[key]);
+  const width=size*columns;
+  if(hero.walkRows.down!==1||img.width!==width||stops.width!==4*size||stops.height!==size||
+     rows.some(row=>!Number.isInteger(row)||row<2||(row+1)*size>img.height)||!(hero.walk>0))
+    throw Error('Check CHR_XIX_WALK directions, timing and stop frames');
+  const page=createCanvas(width+size,rows.length*size),ctx=page.getContext('2d');
+  rows.forEach((row,i)=>{
+    ctx.drawImage(img,0,row*size,width,size,0,i*size,width,size);
+    ctx.drawImage(stops,(i+1)*size,0,size,size,width,i*size,size,size);
+  });
+  return page;
 }
 function rite(c,i){
   const {ink,ice,boots,flax}=art,{line:L,oval:O,box:B}=art.pixels(c);
@@ -205,12 +183,13 @@ module.exports=async function(){
      hero.idleDurations.length>columns+rows)throw Error('Review sanctuary cast layout');
   const castSheet=createCanvas((columns+1)*size,rows*size),c=castSheet.getContext('2d');
   const width=columns*size;
-  let end=0;
+  let end=0,travelSheet;
   const timeline=[];
   for(const [i,id] of cast.entries()){
     const img=await loadImage(dir+id+'.png');
     c.drawImage(img,0,0,width,2*size,0,i*2*size,width,2*size);
     if(id!==hero.id)continue;
+    travelSheet=await travel(img,hero,size,columns);
     for(const [frame,ms] of hero.idleDurations.entries()){
       const col=frame<columns?frame:columns, row=frame<columns?0:frame-columns;
       if(frame>=columns){
@@ -225,12 +204,12 @@ module.exports=async function(){
   if(end!==hero.idle)throw Error('Inconsistent standing cycle duration');
   c.drawImage(sheet(128,128,12,13,(ctx,i)=>action(ctx,Math.floor(i/12),i%12)),0,cast.length*256);
   save('cast',castSheet);
-  fs.writeFileSync(root+'xix-idle.json',JSON.stringify({milliseconds:end,frames:timeline,crop:hero.crop},null,2)+'\n');
+  fs.writeFileSync(root+'xix-idle.json',JSON.stringify({milliseconds:end,frames:timeline,crop:hero.crop,walkMilliseconds:hero.walk},null,2)+'\n');
   save('watch',sheet(128,128,12,12,(ctx,i)=>{
     ctx.translate(64,105);
     watch(ctx,Math.floor(i/12)%4,i%12,1+Math.floor(i/48));
   }));
-  save('travel',sheet(128,128,12,3,travel));
+  save('travel',travelSheet);
   save('rite',sheet(176,128,12,7,rite));
   save('cart',sheet(342,162,6,2,cart));
   const read=file=>fs.readFileSync('requirements/01_story/'+file,'utf8');

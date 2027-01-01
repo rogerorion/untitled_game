@@ -16,6 +16,7 @@ export interface StandingCycle {
     milliseconds:number;
     frames:{end:number;col:number;row:number}[];
     crop:[number,number];
+    walkMilliseconds:number;
 }
 
 @ccclass('SanctuaryStage')
@@ -58,6 +59,10 @@ export class SanctuaryStage extends Component {
         const phase=time*1000%milliseconds;
         const {col,row}=frames.find(frame=>phase<frame.end)!;
         this.figure('Nineteen',x,y,row,col);
+    }
+    // Start in the passing pose from the approved walk. Contacts are at 6 and 0.
+    walkFrame(seconds:number){
+        return (3+Math.floor(seconds*1000*12/this.standing.walkMilliseconds))%12;
     }
     get destinations(){return [px(this.porch),px(this.gate)];}
     fromScreen(x:number,y:number){return {x:this.cx+x/this.zoom,y:this.cy-y/this.zoom};}
@@ -115,7 +120,7 @@ export class SanctuaryStage extends Component {
             rect(814+Math.sin(i+t*2)*(11+u*16),357-u*(spark?85:47),2,2,'#ffbc6d');
         }
     }
-    render(a:SanctuaryStory,dt:number){
+    render(a:SanctuaryStory,dt:number,walkCol=3){
         const {scene,cue,line,walk}=a.current,t=a.clock,k=a.progress,e=smooth(k),age=a.age;
         const i=line?Number(cue.split('.')[1]):-1;
         let dusk=scene<2?1:0;
@@ -188,7 +193,7 @@ export class SanctuaryStage extends Component {
                 if(cue==='book'&&k<.48)f('Roll',760,565-29*e,26,0,false);
                 let row=18,col=idle.hero.frame(t),x=822,y=552;
                 if(scene===0&&cue!=='kneel'){row=0;x=835;y=661;}
-                if(cue==='kneel'){row=k<.61?33:23;col=k<.61?step:frames((k-.61)/.39);x=mix(835,822,e);y=mix(661,552,smooth(k/.61));}
+                if(cue==='kneel'){row=k<.61?33:23;col=k<.61?this.walkFrame(age):frames((k-.61)/.39);x=mix(835,822,e);y=mix(661,552,smooth(k/.61));}
                 if(cue==='cloth'){row=22;col=frames(k);}
                 if(cue==='book'){x=mix(822,783,Math.sin(k*Math.PI));row=29;col=frames(k);}
                 if(cue==='lean')y+=smooth((k-.64)*3)*4;
@@ -210,10 +215,12 @@ export class SanctuaryStage extends Component {
             f('Veteran',vx,vy,walking?11:10,walking?step:idle.veteran.frame(t));
             f('Scribe',1294,456,cue==='entry'?21:4,cue==='entry'?frames(k):idle.clerk.frame(t));
             const holding=['order','seal','receipt'].includes(cue);
-            const row=holding?30:a.direction?30+a.direction:a.moving?1:0;
-            if(cue==='out')f('Nineteen',mix(a.player.x,125,e),mix(a.player.y,837,e),31,step);
-            else if(row===0)this.stand(a.player.x,a.player.y,t);
-            else f('Nineteen',a.player.x,a.player.y,row,a.moving?Math.floor(a.steps/6)%12:row>=31?0:idle.hero.frame(t));
+            const {x,y}=a.player;
+            if(cue==='out')f('Nineteen',mix(x,125,e),mix(y,837,e),31,this.walkFrame(age));
+            else if(holding)f('Nineteen',x,y,30,idle.hero.frame(t));
+            else if(a.moving)f('Nineteen',x,y,a.direction?30+a.direction:1,walkCol);
+            else if(a.direction)f('Nineteen',x,y,30+a.direction,12);
+            else this.stand(x,y,t);
         }
         for(const s of this.pool.values())if(!this.drawList.includes(s.node))s.node.active=false;
         this.drawList.sort((p,q)=>q.position.y-p.position.y);

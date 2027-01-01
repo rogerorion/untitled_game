@@ -37,10 +37,12 @@
 | `SC_CH01_SANCTUARY_MAP` | 圣所图层、坐标与通行数据 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
 | `SC_CH01_SANCTUARY_ATLAS` | Cocos 图集索引 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
 | `SC_CH01_SANCTUARY_TERRAIN` | 现有 Terrain 兼容底图 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
-| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` + 十九 v14 | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1664 × 3968 |
+| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` + 十九静立 v14、行走 v05 | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1664 × 3968 |
+| `CHR_XIX_WALK` | 成年十九四向行走 | v05 | 已定稿 | [制作记录](./art/characters/player/xix/README.md#四向行走定稿-v05) · [母版](./art/characters/player/xix/final/CHR_XIX_WALK.png) · [时序](./art/characters/player/xix/final/CHR_XIX_WALK.json) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [travel.png](../assets/resources/sanctuary/travel.png) |
+| `CHR_XIX_STOPS` | 成年十九四向站定，圣所取侧背三格 | v05 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_STOPS.png) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) 第 12 列 |
 | `CHR_XIX_IDLE` | 成年十九正面静立，轻扶剑鞘 | v14 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_IDLE.png) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [帧位与时序](../assets/resources/sanctuary/xix-idle.json) |
 | `CHR_SANCTUARY_WATCH` | 守卫动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [watch.png](../assets/resources/sanctuary/watch.png) · 1536 × 1536 |
-| `CHR_SANCTUARY_TRAVEL` | 行路动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) · 1536 × 384 |
+| `CHR_SANCTUARY_TRAVEL` | 十九侧背行走与站定，128 × 128 每格 | v05 | 已定稿 | [圣所脚本](../tools/art/sanctuary/pack.cjs) · [制作记录](./art/characters/player/xix/README.md) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) · 1664 × 384 |
 | `CHR_SANCTUARY_RITE` | 双人动作，176 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [rite.png](../assets/resources/sanctuary/rite.png) · 2112 × 896 |
 | `SC_SANCTUARY_CART` | 车辆动作，342 × 162 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cart.png](../assets/resources/sanctuary/cart.png) · 2052 × 324 |
 
@@ -199,4 +201,4 @@
 
 前 12 列的第 18–30 行由脚本另绘。[圣所会话](../assets/script/chapter/sanctuary/SanctuarySession.ts)加载图集，[舞台](../assets/script/map/sanctuary/SanctuaryStage.ts)按行列取帧。[面板](../assets/script/ui/sanctuary/VigilPanel.ts)的 `faces` 表只指定上列 5 个头像行，「—」表示该表未引用此行。调整帧序时需同时核对这两处。
 
-**替换示例**　更新 `xix.png` 后，按本表复查 `cast.png` 第 0–1 行、第 12 列的静立续帧和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。只改一张 PNG 无法同步更新这两条路径。
+**十九四向行走**　[角色帧表](../requirements/08_characters/sprites/xix.png)第 1 行进入 `cast.png` 第 1 行。按[索引](../requirements/08_characters/sprites/index.json)的 `walkRows` 把第 5、6、7 行依次放入 [travel.png](../assets/resources/sanctuary/travel.png) 第 0、1、2 行，分别向左、向右、背面。每行前 12 格循环 990 ms，第 12 列为该朝向的站定姿势。正面停步播放 v14 静立。换版时复查两张图集、静立续帧和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。

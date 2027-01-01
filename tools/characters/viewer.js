@@ -2,6 +2,12 @@ const $=s=>document.querySelector(s);
 const chapters=['序章 · 丰收祭','第一章 · 十九','第二章 · 磨剑声'];
 const list=$('#roster'),seek=$('#track'),compare=$('#compare'),toggle=$('#toggle'),search=$('#search');
 const modes=[...document.querySelectorAll('[data-mode]')],tabs=[...document.querySelectorAll('.tabs button')];
+const facings={down:'正面',left:'向左',right:'向右',up:'背面'};
+const facing=document.createElement('select');
+facing.id='facing';facing.hidden=true;
+for(const [value,label] of Object.entries(facings))facing.add(new Option(label,value));
+facing.onchange=()=>refresh();
+$('.modes').append(facing);
 const kind=$('#kind');
 const heads=[],scenes=[],columns=12;
 let first=people.findIndex(p=>p.id==='xix'),second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
@@ -137,12 +143,19 @@ function step(dir){
 }
 function refresh(){
   scenes[1].fig.hidden=!dual;
+  const walker=mode==='walk'&&[people[first],dual&&people[second]].find(p=>p.walkRows);
+  facing.hidden=!walker;
+  if(walker){
+    facing.title=walker.name+'的行走方向';
+    facing.setAttribute('aria-label',facing.title);
+  }
   for(let k=0;k<(dual?2:1);k++){
     const s=scenes[k],i=k?second:first,p=people[i];
     s.pick.hidden=!dual;s.pick.selectedIndex=i;
     s.fig.querySelector('.place').textContent=chapters[p.chapter];
     if(s.chapter!==p.chapter){landscape(s.fig.querySelector('.world'),p.chapter);s.chapter=p.chapter;}
-    const label=(p.kind==='册页'||p.kind==='备选'?'造型参考 · ':'')+(mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立');
+    let label=(p.kind==='册页'||p.kind==='备选'?'造型参考 · ':'')+(mode==='walk'?(p.id==='infant'?'行走 · 随行':'行走'):p.id==='shell'?'静立 · 无息':'静立');
+    if(p===walker)label+=' · '+facings[facing.value];
     s.fig.querySelector('.caption').textContent=(dual?'':p.name+'　·　')+label;
     s.sprite.setAttribute('aria-label',p.name+' · '+label);
   }
@@ -165,7 +178,7 @@ function draw(force=false){
     const scene=scenes[k],{ctx}=scene,p=people[k?second:first],frame=frameAt(p);
     if(!force&&scene.painted===frame)continue;
     scene.painted=frame;
-    const row=mode==='walk'?1:(p.idleRows?.[Math.floor(frame/columns)]??0);
+    const row=mode==='walk'?(p.walkRows?.[facing.value]??1):(p.idleRows?.[Math.floor(frame/columns)]??0);
     const x=(frame%columns)*128,y=row*128;
     const size=closeup?42:128;
     if(ctx.canvas.width!==size)ctx.canvas.width=ctx.canvas.height=size;

@@ -28,7 +28,7 @@ export class SanctuarySession {
     private panel?:Node;
     private story?:SanctuaryStory;
     private lastCue='';
-    private lastStep=0;
+    private walkSeconds=0;
     private hidden=false;
     private recentTap=-1;
     private elapsed=0;
@@ -106,8 +106,13 @@ export class SanctuarySession {
             if(cue==='visor'&&a.age>=1.82){this.fx('steel',.49);this.sounded=true;}
             if(cue==='lift'&&a.age>=.6){this.fx('page',.62);this.sounded=true;}
         }
-        if(a.steps-this.lastStep>=43){this.lastStep=a.steps;this.fx('step',.43);}
-        stage.render(a,d);view.render(a,this.muted);
+        // Keyboard and path movement share the same gait. Turning keeps the
+        // current foot, stopping returns to the passing pose for the next start.
+        const previous=stage.walkFrame(this.walkSeconds);
+        this.walkSeconds=a.moving?this.walkSeconds+d:0;
+        const walkCol=stage.walkFrame(this.walkSeconds);
+        if(a.moving&&walkCol!==previous&&walkCol%6===0)this.fx('step',.43);
+        stage.render(a,d,walkCol);view.render(a,this.muted);
         if(a.exit&&!this.ended){this.ended=true;this.finish();}
     }
     private overlay(name:SanctuaryStory['panel']){
