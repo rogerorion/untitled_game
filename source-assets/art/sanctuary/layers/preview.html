@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣所庭院 · 第一章地图审看｜来年无我</title>
+<style>
+:root{color-scheme:dark;--ink:#eee6d9;--dim:#adb0b9;--gold:#efc788;--rule:#353841;--panel:#1b1e26;--accent:#783a32}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#12141a;color:var(--ink);font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button{font:inherit;color:inherit;display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;border:1px solid transparent;border-radius:5px;background:transparent;padding:7px 11px}
+button:enabled:hover,.row:hover{background:#30333d;color:#ffe2ac}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button[aria-pressed=true]{background:#3e352b;color:#ffda99;border-color:#7e6643}
+svg{display:block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,.title,.modes,nav,footer,.row,.controls,.bar,.sub{display:flex;align-items:center}
+header{padding:12px 18px;justify-content:space-between;gap:10px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.title{gap:12px}
+.title>svg{width:40px;height:40px;color:var(--gold);stroke-width:1.3}
+h1{font:600 21px/1.35 "Songti SC",SimSun,serif;letter-spacing:.12em;margin:1px 0 0}
+small{font-size:12px;color:var(--dim)}
+.title small{font-size:11px;letter-spacing:.12em;color:var(--gold)}
+.modes{padding:3px;background:#10131a;border:1px solid var(--rule);border-radius:8px;gap:2px}
+.modes button{min-width:82px;color:#c5c5c8}
+.modes button[aria-pressed=true]{color:#ffe7b9;background:var(--accent);border-color:#aa6047}
+nav{gap:5px}
+nav button{border-color:#41434b}
+main{display:flex;min-height:0;flex:1;position:relative}
+#viewport{position:relative;flex:1;overflow:hidden;margin:12px;touch-action:none;user-select:none;background:#101218;cursor:crosshair}
+#viewport.canPan{cursor:grab}
+#viewport.dragging{cursor:grabbing}
+canvas{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:0 0 0 1px #55504a,0 12px 26px #04061190}
+canvas.sharp{image-rendering:pixelated}
+#note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px;color:var(--gold);background:#101218}
+aside{display:flex;width:264px;flex-direction:column;background:var(--panel);border-left:1px solid var(--rule)}
+[hidden]{display:none!important}
+.bar,.sub{justify-content:space-between;padding:12px 15px}
+.bar{color:var(--gold);border-bottom:1px solid var(--rule)}
+.bar button,.sub button{padding:4px 7px;font-size:13px}
+.sub{gap:6px}
+.sub button{border-color:#484953;flex:1;padding:6px}
+#groups{overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#474c59 transparent}
+.row{padding:5px 12px 5px 22px;gap:8px;color:#c1c3cc;font-size:13px}
+input{width:16px;height:16px;margin:0;accent-color:var(--gold);cursor:pointer}
+.row label{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-height:26px}
+.row.inactive span{color:var(--dim)}
+.row.inactive span::after{content:" · 当前隐藏";font-size:11px;color:var(--gold)}
+.row button{color:var(--dim);padding:4px}
+.row button svg{width:15px;height:15px}
+.group{background:#23262f;padding:7px 11px;gap:10px;color:var(--ink);font-weight:600;font-size:14px;position:sticky;top:0}
+.group button{gap:8px;flex:1;justify-content:start;color:inherit}
+.group small{margin-left:auto;font-weight:400;font-variant-numeric:tabular-nums}
+.group button[aria-expanded=true] svg{transform:rotate(90deg)}
+.hint{margin:0;padding:12px 15px;border-top:1px solid var(--rule);line-height:1.7;font-size:12px;color:var(--dim)}
+footer{min-height:48px;gap:14px;padding:5px 14px;justify-content:space-between;background:var(--panel);border-top:1px solid var(--rule);color:var(--dim);font-size:13px}
+.controls{gap:2px;color:var(--ink)}
+.controls button{padding:5px 8px}
+.controls button+button{margin-left:5px}
+#zoom,#point{font:13px/1.4 Consolas,monospace;white-space:pre}
+#zoom{width:54px;text-align:center;color:var(--gold)}
+#legend{gap:15px;font-size:12px;padding:9px 14px;background:#11151c;border-bottom:1px solid var(--rule)}
+#legend:not([hidden]){display:flex}
+.area{color:#72e1c7}.corner{color:#f4f0e5}.target{color:#ffcc77}
+@media(max-width:970px){aside{width:225px}.modes button{min-width:62px;padding:7px}.title>svg{display:none}header{padding:9px 12px}.hint,#size{display:none}}
+@media(max-width:760px){
+ header{flex-wrap:wrap}.modes{order:1;width:100%}.modes button{flex:1}
+ aside{position:absolute;right:0;top:0;bottom:0;box-shadow:-10px 0 25px #080a1090;width:min(270px,95vw)}
+ .title small{font-size:10px}h1{font-size:18px}nav button{padding:6px 8px}
+ footer{min-height:40px;padding:4px;gap:0;font-size:12px}#viewport{margin:6px}
+ #point{font-size:11px}.controls button{padding:5px}
+}
+@media(max-width:430px){#point,nav svg{display:none}footer{justify-content:center}}
+@media(max-height:470px){header{padding:3px 8px}.title small,.hint{display:none}.modes{order:0;width:auto}.modes svg,nav svg{display:none}.modes button{min-width:0;padding:4px}footer{min-height:32px;padding:2px 6px}#viewport{margin:4px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="6"/>
+      <path d="M20 1l1.6 9h-3.2ZM20 39l-1.6-9h3.2ZM1 20l9-1.6v3.2ZM39 20l-9 1.6v-3.2ZM7 7l7 5-2 2ZM33 33l-7-5 2-2ZM7 33l5-7 2 2ZM33 7l-5 7-2-2Z" fill="currentColor"/>
+      <path d="M14 5l2 5m8 20 2 5M5 14l5 2m20 8 5 2M5 26l5-2m20-8 5-2M14 35l2-5m8-20 2-5"/>
+    </svg>
+    <div><small>来年无我 · 第一章</small><h1>圣所庭院</h1></div>
+  </div>
+  <div class="modes" role="group" aria-label="时段">
+    <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11A9 9 0 1 0 20 15ZM17 4v5m-2.5-2.5h5"/></svg>守夜</button>
+    <button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 4v4M4 8l2 2M20 8l-2 2"/></svg>报晓</button>
+    <button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>清晨</button>
+  </div>
+  <nav aria-label="地图审看">
+    <button id="hero" aria-pressed="true" title="点击地图，移动十九对比比例与画风"><svg viewBox="0 0 24 24"><path d="M6 12V8a6 6 0 0 1 12 0v4m-12 0v7l4 2v-6l-4-3h12l-4 3v6l4-2v-7M4 10h16M12 2v5"/></svg>十九</button>
+    <button id="routes" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M16 6H7a3 3 0 0 0 0 6h10a3 3 0 0 1 0 6H8"/></svg>通行</button>
+    <button id="layers" aria-controls="panel" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>图层</button>
+  </nav>
+</header>
+<div id="legend" hidden><span class="area">▰ 可行走区域</span><span class="corner">◆ 寻路拐点</span><span class="target">◎ 目标点</span></div>
+<main>
+  <div id="viewport" tabindex="0" aria-label="地图，滚轮缩放，拖动或方向键平移，双击切换放大与全图">
+    <canvas id="map" aria-label="圣所庭院分层预览图"></canvas>
+    <div id="note" role="status">正在读取本地素材…</div>
+  </div>
+  <aside id="panel" aria-label="图层">
+    <div class="bar"><strong>地图图层</strong><button id="close">收起 ›</button></div>
+    <div class="sub"><button id="all" aria-pressed="true">全部显示</button><button id="bare" aria-pressed="false">仅看地表</button></div>
+    <div id="groups"></div>
+    <p class="hint">点击地图移动十九，对照人物和场景。滚轮缩放，拖动平移。点击图层旁的定位图标可放大物件。</p>
+  </aside>
+</main>
+<footer>
+  <span id="size"></span>
+  <span id="point">X  ----   Y  ----</span>
+  <div class="controls">
+    <button id="less" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <span id="zoom"></span>
+    <button id="more" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="native">原大</button>
+    <button id="fit">全图</button>
+  </div>
+</footer>
+<script src="./drafts/v02/preview-data.js"></script>
+<script>
+const byId = id => document.getElementById(id);
+const note = byId('note');
+function readImage(file) {
+  const image = new Image();
+  return new Promise((resolve, reject) => {
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('未能打开 ' + image.getAttribute('src')));
+    image.src = file;
+  });
+}
+
+async function start(data) {
+  if (!data) throw new Error('缺少 v02 预览数据，请先导出本组素材');
+  const {width, height, sprites, tints, walkable, corners, targets} = data;
+  const [ground, atlas, cast] = await Promise.all([
+    readImage('./drafts/v02/runtime/'+data.ground), readImage('./drafts/v02/runtime/'+data.atlas),
+    readImage('./drafts/v02/scale.png').catch(() => null)
+  ]);
+  const canvas = byId('map'), viewport = byId('viewport');
+  canvas.width = width;
+  canvas.height = height;
+  byId('size').textContent = '地图审看　' + width + ' × ' + height + ' px';
+  // 离线审看固定在地图原始尺寸合成，放大、平移只改变显示位置。
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  let time = 1, showRoutes = false;
+  const visible = new Set(sprites);
+  const heroButton = byId('hero');
+  let heroX = 822, heroY = 552, showHero = Boolean(cast);
+  if (!cast) {
+    heroButton.disabled = true;
+    heroButton.title = '找不到角色对照帧，已关闭人物对照';
+  }
+  // scale.png 保存工程静立首帧与桌面文具，两者都不写入地图图集。
+  const figure = document.createElement('canvas');
+  figure.width = figure.height = 128;
+  const light = figure.getContext('2d');
+  function drawHero() {
+    if (!cast || !visible.size) return;
+    const dusk = [1,.17,0][time];
+    if (isShown(index.get('desk'))) {
+      ctx.drawImage(cast,128,0,128,128,1320-64,409-105,128,128);
+    }
+    if (!showHero) return;
+    light.clearRect(0,0,128,128);
+    light.drawImage(cast,0,0,128,128,0,0,128,128);
+    if (dusk) {
+      light.save();
+      light.globalCompositeOperation = 'multiply';
+      light.fillStyle = 'rgb('+[46,71,40].map(n => Math.round(255-n*dusk)).join(',')+')';
+      light.fillRect(0,0,128,128);
+      light.globalCompositeOperation = 'destination-in';
+      light.drawImage(cast,0,0,128,128,0,0,128,128);
+      light.restore();
+    }
+    ctx.beginPath();
+    ctx.ellipse(heroX,heroY,24,6,0,0,2*Math.PI);
+    ctx.fillStyle = '#1a101c70';
+    ctx.fill();
+    ctx.drawImage(figure,heroX-64,heroY-105);
+  }
+  const index = new Map(sprites.map(s=>[s.id,s]));
+  function isShown(s) {
+    return visible.has(s) && (!s.parent || isShown(index.get(s.parent)));
+  }
+  function drawSprite(s) {
+    if (!isShown(s)) return;
+    ctx.globalAlpha = s.alpha[time];
+    ctx.drawImage(atlas, ...s.rect, ...s.at, s.rect[2], s.rect[3]);
+  }
+  function draw() {
+    ctx.save();
+    ctx.drawImage(ground, 0, 0);
+    for (const s of sprites) if (s.group !== 'effects') drawSprite(s);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgb(' + tints[time].join(',') + ')';
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'source-over';
+    drawHero();
+    for (const s of sprites) if (s.group === 'effects') drawSprite(s);
+    ctx.restore();
+    if (showRoutes) drawRoutes();
+  }
+  function drawRoutes() {
+    ctx.save();
+    ctx.beginPath();
+    for (const [l,t,r,b] of walkable) ctx.rect(l,t,r-l,b-t);
+    ctx.fillStyle = '#35dfb654';
+    ctx.fill();
+    ctx.strokeStyle = '#68fbd4';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    for (const [x,y] of corners) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#102327';
+      ctx.fillRect(-8,-8,16,16);
+      ctx.fillStyle = '#fff7db';
+      ctx.fillRect(-5,-5,10,10);
+      ctx.restore();
+    }
+    ctx.font = 'bold 21px "Microsoft YaHei",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const {at:[x,y], label, radius} of targets) {
+      ctx.beginPath();
+      ctx.arc(x,y,radius,0,2*Math.PI);
+      ctx.strokeStyle = '#241b1a';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+      ctx.strokeStyle = '#ffcc77';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = '#ffcc77';
+      ctx.beginPath();
+      ctx.arc(x,y,5,0,2*Math.PI);
+      ctx.fill();
+      const w = ctx.measureText(label).width+24, top = y-radius-45;
+      ctx.fillStyle = '#141822ed';
+      ctx.fillRect(x-w/2,top,w,34);
+      ctx.fillStyle = '#ffda95';
+      ctx.fillText(label,x,top+18);
+    }
+    ctx.restore();
+  }
+
+  let scale = 1, x = 0, y = 0, fitted = true, drag;
+  const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
+  const fitScale = () => Math.min(viewport.clientWidth/width,viewport.clientHeight/height);
+  function place() {
+    const dx = viewport.clientWidth-width*scale, dy = viewport.clientHeight-height*scale;
+    x = Math.round(dx>=0 ? dx/2 : clamp(x,dx,0));
+    y = Math.round(dy>=0 ? dy/2 : clamp(y,dy,0));
+    canvas.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')';
+    canvas.classList.toggle('sharp',scale>=1);
+    viewport.classList.toggle('canPan',dx<0 || dy<0);
+    byId('zoom').textContent = Math.round(scale*100)+'%';
+    byId('less').disabled = scale <= Math.min(fitScale(),1);
+    byId('more').disabled = scale >= 8;
+  }
+  function fit() {
+    fitted = true;
+    scale = fitScale();
+    place();
+  }
+  function zoom(next, px=viewport.clientWidth/2, py=viewport.clientHeight/2) {
+    next = clamp(next,Math.min(1,fitScale()),8);
+    fitted = next === fitScale();
+    x = px - (px-x)*next/scale;
+    y = py - (py-y)*next/scale;
+    scale = next;
+    place();
+  }
+  const mobile = matchMedia('(max-width:760px)');
+  function panel(open) {
+    byId('panel').hidden = !open;
+    byId('layers').setAttribute('aria-pressed',open);
+  }
+  function focusItem({at:[l,t],rect:[,,w,h]}) {
+    if (mobile.matches) panel(false);
+    fitted = false;
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    scale = clamp(.74*Math.min(vw/w,vh/h),fitScale(),5);
+    x = vw/2-(l+w/2)*scale;
+    y = vh/2-(t+h/2)*scale;
+    place();
+  }
+  byId('layers').onclick = () => panel(byId('panel').hidden);
+  byId('close').onclick = () => panel(false);
+  panel(!mobile.matches);
+  mobile.addEventListener('change',() => panel(!mobile.matches));
+  new ResizeObserver(() => fitted ? fit() : place()).observe(viewport);
+  byId('fit').onclick = fit;
+  byId('native').onclick = () => zoom(1);
+  byId('less').onclick = () => zoom(scale/1.35);
+  byId('more').onclick = () => zoom(scale*1.35);
+  viewport.onkeydown = ev => {
+    switch (ev.key) {
+      case 'ArrowLeft': x += 64; break;
+      case 'ArrowRight': x -= 64; break;
+      case 'ArrowUp': y += 64; break;
+      case 'ArrowDown': y -= 64; break;
+      case '=': case '+': zoom(scale*1.35); break;
+      case '-': zoom(scale/1.35); break;
+      case '0': fit(); break;
+      default: return;
+    }
+    ev.preventDefault();
+    place();
+  };
+  viewport.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const box = viewport.getBoundingClientRect();
+    zoom(scale * (ev.deltaY>0 ? 1/1.2 : 1.2),ev.clientX-box.left,ev.clientY-box.top);
+  }, {passive:false});
+  let placement;
+  viewport.ondblclick = ev => {
+    clearTimeout(placement);
+    const box = viewport.getBoundingClientRect();
+    if (fitted) zoom(Math.max(1,2*scale),ev.clientX-box.left,ev.clientY-box.top);
+    else fit();
+  };
+  viewport.onpointerdown = ev => {
+    if (!ev.isPrimary || ev.button!==0) return;
+    viewport.setPointerCapture(ev.pointerId);
+    drag = {startX:ev.clientX,startY:ev.clientY,dx:ev.clientX-x,dy:ev.clientY-y,moved:false};
+    viewport.classList.add('dragging');
+  };
+  viewport.onpointerup = ev => {
+    if (!ev.isPrimary || !drag || drag.moved || !showHero || !visible.size) return;
+    const box = canvas.getBoundingClientRect();
+    const u = Math.floor((ev.clientX-box.left)/scale), v = Math.floor((ev.clientY-box.top)/scale);
+    if (u<0 || v<0 || u>=width || v>=height) return;
+    // 双击检查细节时保留原落脚点。
+    clearTimeout(placement);
+    placement = setTimeout(() => {
+      let best = Infinity;
+      for (const [l,t,r,b] of walkable) {
+        const px = clamp(u,l,r), py = clamp(v,t,b);
+        const d = (px-u)**2+(py-v)**2;
+        if (d < best) {best = d; heroX = px; heroY = py}
+      }
+      draw();
+    },230);
+  };
+  viewport.onlostpointercapture = () => {drag = null; viewport.classList.remove('dragging')};
+  const coord = n => String(n).padStart(4,' ');
+  const clearPoint = () => byId('point').textContent = 'X  ----   Y  ----';
+  viewport.onpointerleave = clearPoint;
+  viewport.onpointermove = ev => {
+    if (!ev.isPrimary) return;
+    if (drag) {
+      if (!drag.moved && Math.hypot(ev.clientX-drag.startX,ev.clientY-drag.startY)<4) return;
+      drag.moved = true;
+      x = ev.clientX-drag.dx;
+      y = ev.clientY-drag.dy;
+      place();
+    }
+    const box = canvas.getBoundingClientRect();
+    const u = Math.floor((ev.clientX-box.left)/scale), v = Math.floor((ev.clientY-box.top)/scale);
+    if (u<0 || v<0 || u>=width || v>=height) return clearPoint();
+    byId('point').textContent = 'X  '+coord(u)+'   Y  '+coord(v);
+  };
+
+  const modes = document.querySelectorAll('.modes button');
+  modes.forEach((button,i) => button.onclick = () => {
+    time = i;
+    modes.forEach((b,j) => b.setAttribute('aria-pressed',j===time));
+    sync();
+  });
+  byId('routes').onclick = () => {
+    showRoutes = !showRoutes;
+    byId('routes').setAttribute('aria-pressed',showRoutes);
+    byId('legend').hidden = !showRoutes;
+    draw();
+  };
+
+  const groups = [];
+  heroButton.onclick = () => {
+    showHero = !showHero;
+    sync();
+  };
+  function sync() {
+    for (const {rows,master,count} of groups) {
+      let n = 0;
+      for (const [s,input,row] of rows) {
+        input.checked = visible.has(s);
+        row.classList.toggle('inactive',s.alpha[time]===0 || !isShown(s));
+        if (input.checked) n++;
+      }
+      count.textContent = n+' / '+rows.length;
+      master.checked = n===rows.length;
+      master.indeterminate = n>0 && n<rows.length;
+    }
+    byId('all').setAttribute('aria-pressed',visible.size===sprites.length);
+    byId('bare').setAttribute('aria-pressed',visible.size===0);
+    heroButton.disabled = !cast || !visible.size;
+    heroButton.setAttribute('aria-pressed',showHero && visible.size>0);
+    draw();
+  }
+  function select(items,on) {
+    for (const s of items) on ? visible.add(s) : visible.delete(s);
+    sync();
+  }
+  byId('all').onclick = () => select(sprites,true);
+  byId('bare').onclick = () => select(sprites,false);
+  for (const [key,name] of [['buildings','建筑'],['props','物件'],['effects','光效']]) {
+    const items = sprites.filter(s => s.group===key);
+    if (!items.length) continue;
+    const head = document.createElement('div'), list = document.createElement('div');
+    head.className = 'row group';
+    head.innerHTML = '<input type="checkbox"><button><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>'+name+'<small></small></button>';
+    const master = head.querySelector('input'), expand = head.querySelector('button');
+    master.setAttribute('aria-label','显示'+name);
+    master.onchange = () => select(items,master.checked);
+    list.id = key;
+    list.hidden = key!=='buildings';
+    expand.setAttribute('aria-controls',key);
+    expand.setAttribute('aria-expanded',!list.hidden);
+    expand.onclick = () => {
+      list.hidden = !list.hidden;
+      expand.setAttribute('aria-expanded',!list.hidden);
+    };
+    const rows = [];
+    for (const s of items) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<label><input type="checkbox"><span></span></label><button><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M1 10h4m10 0h4M10 1v4m0 10v4"/></svg></button>';
+      row.querySelector('span').textContent = s.label;
+      row.title = s.id+'　'+s.rect[2]+' × '+s.rect[3]+' px　('+s.at.join(', ')+')';
+      const input = row.querySelector('input'), button = row.querySelector('button');
+      input.onchange = () => select([s],input.checked);
+      button.title = '定位'+s.label;
+      button.setAttribute('aria-label',button.title);
+      button.onclick = () => focusItem(s);
+      rows.push([s,input,row]);
+      list.append(row);
+    }
+    groups.push({rows,master,count:head.querySelector('small')});
+    byId('groups').append(head,list);
+  }
+  sync();
+  fit();
+  note.hidden = true;
+}
+start(window.courtData).catch(error => {
+  note.textContent = error.message+'。请保留审看页与素材文件的相对位置。';
+});
+</script>
+</body>
+</html>

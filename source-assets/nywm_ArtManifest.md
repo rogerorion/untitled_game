@@ -32,7 +32,13 @@
 | 素材编号 | 用途 | 版本 | 制作 | 来源或记录 | 接入 | 工程文件 · 像素 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `SC_CH01_SANCTUARY_COURT` | 庭院底图 | `301679a` | 存量 | [源图](./art/sanctuary/court.png) · [记录](./art/sanctuary/README.md) | 已接入 | [court.png](../assets/resources/sanctuary/court.png) · 1536 × 1024 |
-| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1536 × 3968 |
+| `SC_CH01_SANCTUARY_GROUND` | 圣所地表与石阶 · 1536 × 1024 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
+| `SC_CH01_SANCTUARY_PROPS` | 建筑、散件与光效 · 36 帧 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
+| `SC_CH01_SANCTUARY_MAP` | 圣所图层、坐标与通行数据 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
+| `SC_CH01_SANCTUARY_ATLAS` | Cocos 图集索引 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
+| `SC_CH01_SANCTUARY_TERRAIN` | 现有 Terrain 兼容底图 | v02 | 待审 | [分层记录](./art/sanctuary/layers/README.md) | 待接入 | — |
+| `CHR_SANCTUARY_CAST` | 人物与动作，128 × 128 每格 | `301679a` + 十九 v14 | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · 1664 × 3968 |
+| `CHR_XIX_IDLE` | 成年十九正面静立，轻扶剑鞘 | v14 | 已定稿 | [制作记录](./art/characters/player/xix/README.md) · [母版](./art/characters/player/xix/final/CHR_XIX_IDLE.png) | 已接入 | [cast.png](../assets/resources/sanctuary/cast.png) · [帧位与时序](../assets/resources/sanctuary/xix-idle.json) |
 | `CHR_SANCTUARY_WATCH` | 守卫动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [watch.png](../assets/resources/sanctuary/watch.png) · 1536 × 1536 |
 | `CHR_SANCTUARY_TRAVEL` | 行路动作，128 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [travel.png](../assets/resources/sanctuary/travel.png) · 1536 × 384 |
 | `CHR_SANCTUARY_RITE` | 双人动作，176 × 128 每格 | `301679a` | 存量 | [圣所脚本](../tools/art/sanctuary/pack.cjs) | 已接入 | [rite.png](../assets/resources/sanctuary/rite.png) · 2112 × 896 |
@@ -111,6 +117,14 @@
 | `SC_VIGIL_TREES` | 树木与枝叶 | `23f986b` | 存量 | [原型副本](#原型副本) | 仅离线 | [trees.png](../assets/resources/vigil/trees.png) · 336 × 320 |
 | `CHR_VIGIL_FOLK` | 人物图集，具体用途待核 | `23f986b` | 存量 | [原型副本](#原型副本) | 待核实 | [folk.png](../assets/resources/vigil/folk.png) · 512 × 256 |
 
+## 离线审看
+
+| 素材编号 | 用途 | 版本 | 制作 | 来源或记录 | 接入 | 工程文件 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CHR_XIX_FACE` | 十九三版静立稿的面部裁切，沿用原版面孔 | v01 | 留档 | [制作记录](./art/characters/player/xix/README.md) | 仅离线 | — |
+| `SC_SCENE_SAMPLE` | 全项目场景标准样图「雨后斜阳」· 1280 × 720 | v11 | 已定稿 | [制作记录](./art/scenes/common/scene_sample/README.md) · [受光主图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE.png) · [原色同屏](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_raw.png) | 仅离线 | — |
+| `SC_SCENE_SAMPLE_ENV` | 同机位无人环境，无十九及其投影 · 1280 × 720 | v11 | 已定稿 | [制作记录](./art/scenes/common/scene_sample/README.md) · [无人图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png) | 仅离线 | — |
+
 ## 设计参考
 
 本索引覆盖 `requirements/` 的 **126 份配套文件**，按原目录分组。剧情 5 份、地图 15 份、装备 2 份、成长 2 份、角色 102 份。角色造型逐项查原帧表索引。上方工程表单独统计 41 张 PNG，一张设计图可以指导多个交付物，多张帧表也可以合成一张工程图。
@@ -129,12 +143,18 @@
 
 ### 地图预览与场景
 
+**[全项目场景标准样图](../requirements/00_art/nywm_ArtGeneration.md#场景标准样图) · 仓前小院「雨后斜阳」v11**　[受光主图](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE.png)与[原色同屏](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_raw.png)按 1280 × 720、约 60° 斜俯视、1 倍显示。可玩地图、室内和场内演出用[十九静立首帧](../requirements/08_characters/sprites/xix.png)校准画风与像素精度，用样图对照人物与环境的比例、材质、细节主次和受光。仅供离线参考。
+
+[无人环境](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_ENV.png) · [石阶 4 倍](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_steps_4x.png) · [木件 4 倍](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_wood_4x.png) · [原色与受光对照](./art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_light.png) · [分层与验收记录](./art/scenes/common/scene_sample/README.md)
+
+[仓前小院历版对照](./art/scenes/common/scene_sample/README.md#从改稿看取舍)收录构图、透视、使用痕迹、角色换版与受光的改稿实例。历史图和结构线只供查找问题，生成新场景仍取上方定稿和十九原帧。
+
 现用图按[地图设计](../requirements/02_maps/nywm_MapDesign.md)核对方向、相对位置和通路。实装按[场景规范](../requirements/03_scenes/nywm_SceneDesign.md)及[地图交付要求](../requirements/02_maps/nywm_MapDesign.md#地图实装素材交付)，按可玩区域配齐地表、透明物件和同一坐标系的地图数据。仅更新预览图无需导出。
 
 | 现用预览图（共 10 张） | 制作或工程去向 |
 | --- | --- |
 | [王国全境图 V3](../requirements/02_maps/world/current/alden-year7-v3.png) | 世界方位参考，未确认整图直接用于游戏 |
-| 第一章 · [区域总览](../requirements/02_maps/chapter01/current/00-区域总览.png) · [圣所](../requirements/02_maps/chapter01/current/01-圣所.png) · [南堤](../requirements/02_maps/chapter01/current/02-南堤.png) | 圣所详图用于核对布局。[庭院制作源图](./art/sanctuary/court.png)经[复制导出](../tools/art/sanctuary/pack.cjs)成为 [SC_CH01_SANCTUARY_COURT](#圣所)，由 [Terrain 节点](../assets/Prefabs/map/sanctuary/Sanctuary.prefab)引用。其余预览图未确认直接参与导出 |
+| 第一章 · [区域总览](../requirements/02_maps/chapter01/current/00-区域总览.png) · [圣所](../requirements/02_maps/chapter01/current/01-圣所.png) · [南堤](../requirements/02_maps/chapter01/current/02-南堤.png) | 圣所详图用于核对布局。[庭院制作源图](./art/sanctuary/court.png)经[复制导出](../tools/art/sanctuary/pack.cjs)成为 [SC_CH01_SANCTUARY_COURT](#圣所)，由 [Terrain 节点](../assets/Prefabs/map/sanctuary/Sanctuary.prefab)引用。[圣所分层试作 v02](./art/sanctuary/layers/README.md)以十九为像素风格参照，独立导出地表、图集、数据和兼容底图，仍待审。其余预览图未确认直接参与导出 |
 | 第一章 [荒村](../requirements/02_maps/chapter01/current/03-荒村.png) · 第二章 [荒村夜景](../requirements/02_maps/chapter02/current/01-荒村夜景.png) | 两章共用地形。共用底图可归入 [scenes/common/](./art/scenes/common/)，门扇、遮挡和夜间灯光另记。现用预览图与工程图尚未核定逐层对应 |
 | 第二章 · [连续总览](../requirements/02_maps/chapter02/current/00-连续地图总览.png) · [坡顶岔路](../requirements/02_maps/chapter02/current/02-坡顶岔路.png) · [枯圣林平地](../requirements/02_maps/chapter02/current/03-枯圣林平地.png) · [旧渡口与上游纤道](../requirements/02_maps/chapter02/current/04-旧渡口与上游纤道.png) | 核对连续通路、视野和区域衔接。第二章专用源稿归入 [scenes/chapter02/](./art/scenes/chapter02/)，分块以实际可玩范围为准 |
 
@@ -146,7 +166,7 @@
 
 | 原文件 | 作用 | 对应交付物 |
 | --- | --- | --- |
-| [像素版装备图鉴](../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png) | 定稿视觉基准，按[装备美术规范](../requirements/06_items/nywm_EquipmentArt.md)查轮廓与配色 | 以[物品库编号](../requirements/06_items/nywm_ItemCatalog.md)关联单件图标、场内实物与穿戴部件。例见 [W01](../requirements/06_items/nywm_ItemCatalog.md#w01)，各用途分别登记。现有 [UI_VIGIL_ICONS](#共享图集)可追溯到旧原型，未确认与图鉴逐件对应 |
+| [像素版装备图鉴](../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png) | 道具与装备图标的定稿基准，按[装备美术规范](../requirements/06_items/nywm_EquipmentArt.md)查物件特征与材质配色 | 以[物品库编号](../requirements/06_items/nywm_ItemCatalog.md)关联单件图标、场内实物与穿戴部件。例见 [W01](../requirements/06_items/nywm_ItemCatalog.md#w01)，各用途分别登记。现有 [UI_VIGIL_ICONS](#共享图集)可追溯到旧原型，未确认与图鉴逐件对应 |
 | [旧版装备图鉴](../requirements/06_items/atlas/nywm_EquipmentAtlas.png) | 历史稿 | 仅供追溯。两张整版图鉴都用于离线对照，不作为行囊整屏贴图 |
 
 ### 角色图鉴与帧表
@@ -163,11 +183,11 @@
 
 ### 圣所帧表对照
 
-[圣所导出工具](../tools/art/sanctuary/pack.cjs)按 `cast` 数组顺序拼接下列 PNG，输出 [CHR_SANCTUARY_CAST](#圣所) 对应的 [cast.png](../assets/resources/sanctuary/cast.png)。每格 128 × 128，每行 12 帧。**行号从 0 开始**，每组先静立、后行走。建档时已核对 9 张原图与对应行的像素。
+[圣所导出工具](../tools/art/sanctuary/pack.cjs)按 `cast` 数组顺序拼接下列 PNG，输出 [CHR_SANCTUARY_CAST](#圣所) 对应的 [cast.png](../assets/resources/sanctuary/cast.png)。每格 128 × 128，**行列从 0 开始**。前 12 列各组先静立、后行走。十九的静立前 12 帧在第 0 行，后 26 帧在第 12 列的第 0–25 行，详见[逐帧位置和结束毫秒数](../assets/resources/sanctuary/xix-idle.json)。
 
 | 基础帧表 | 角色 | 图集行号 | 面板头像取帧行 |
 | --- | --- | --- | --- |
-| [xix.png](../requirements/08_characters/sprites/xix.png) | 十九 | 0–1 | 0 |
+| [xix.png](../requirements/08_characters/sprites/xix.png) | 十九 | 0–1，另用第 12 列续接静立 | 0，裁切起点 (43, 5) |
 | [boy.png](../requirements/08_characters/sprites/boy.png) | 年轻骑士 | 2–3 | 2 |
 | [clerk.png](../requirements/08_characters/sprites/clerk.png) | 点名书记官 | 4–5 | 4 |
 | [monk.png](../requirements/08_characters/sprites/monk.png) | 抬肩的修士 | 6–7 | 6 |
@@ -177,6 +197,6 @@
 | [front.png](../requirements/08_characters/sprites/front.png) | 队首守夜人 | 14–15 | — |
 | [rear.png](../requirements/08_characters/sprites/rear.png) | 队尾守夜人 | 16–17 | — |
 
-第 18–30 行由脚本另绘。[圣所会话](../assets/script/chapter/sanctuary/SanctuarySession.ts)加载图集，[舞台](../assets/script/map/sanctuary/SanctuaryStage.ts)按行列取帧。[面板](../assets/script/ui/sanctuary/VigilPanel.ts)的 `faces` 表只指定上列 5 个头像行，「—」表示该表未引用此行。调整帧序时需同时核对这两处。
+前 12 列的第 18–30 行由脚本另绘。[圣所会话](../assets/script/chapter/sanctuary/SanctuarySession.ts)加载图集，[舞台](../assets/script/map/sanctuary/SanctuaryStage.ts)按行列取帧。[面板](../assets/script/ui/sanctuary/VigilPanel.ts)的 `faces` 表只指定上列 5 个头像行，「—」表示该表未引用此行。调整帧序时需同时核对这两处。
 
-**替换示例**　更新 `xix.png` 后，按本表复查 `cast.png` 第 0–1 行和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。只改一张 PNG 无法同步更新这两条路径。
+**替换示例**　更新 `xix.png` 后，按本表复查 `cast.png` 第 0–1 行、第 12 列的静立续帧和面板取自第 0 行的头像。人物关系图另读 HTML 中的内嵌图像。只改一张 PNG 无法同步更新这两条路径。

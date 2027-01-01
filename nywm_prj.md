@@ -29,11 +29,11 @@
 
 ## 三、美术资料
 
-所有美术任务遵守[全项目美术生成规范](./requirements/00_art/nywm_ArtGeneration.md)，尺寸和验收条件以对应专项规范为准。
+所有美术任务遵守[全项目美术生成规范](./requirements/00_art/nywm_ArtGeneration.md)，尺寸和验收条件以对应专项规范为准。用 AI 生成或返修时，按[生成与局部返修](./requirements/00_art/nywm_ArtGeneration.md#ai-生成与局部返修)说明画面主次、每张参考图的用途和改动范围，交付前按[同条件对照](./requirements/00_art/nywm_ArtGeneration.md#同条件对照与取舍)复查。
 
 - 开始或恢复角色设定、像素绘制、换装、动画和角色图鉴的制作或审看时，读完总规范先完整阅读最新版[角色美术资源规范](./requirements/08_characters/nywm_CharacterArt.md)。同时涉及剧情时接着按第二节阅读。改后按角色规范的「自行验收清单」复查。
 - 道具、装备图标、穿戴部件及相关图鉴的制作或审看，开始或恢复时先完整阅读[道具与装备像素美术规范](./requirements/06_items/nywm_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及换装时同时遵守角色规范。
-- 全项目像素美术以[像素版装备图鉴](./requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景沿用各自原有比例与视角。
+- 可玩场景和场内演出以[十九的静立首帧](./requirements/08_characters/sprites/xix.png)为像素画风和绘制精度基准，对照[场景标准样图](./requirements/00_art/nywm_ArtGeneration.md#场景标准样图)把握人物与环境的关系，按[同屏像素精度](./requirements/00_art/nywm_ArtGeneration.md#同屏像素精度)先做局部合看。[像素版装备图鉴](./requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)是道具与装备图标的定稿基准，供各类像素素材对照材质、配色与物件特征。比例和视角按对应专项规范执行。
 
 ## 四、设计资料与 AI 知识库
 

@@ -10,6 +10,14 @@ const frames=(k:number,n=12)=>Math.floor(unit(k)*(n-1));
 const rgb=(s:string)=>new Color().fromHEX(s);
 const px=(n:Node)=>({x:n.position.x+768,y:512-n.position.y});
 
+// The standing pose has authored holds. Kneeling and other scripted actions
+// still use the original twelve-column cycles.
+export interface StandingCycle {
+    milliseconds:number;
+    frames:{end:number;col:number;row:number}[];
+    crop:[number,number];
+}
+
 @ccclass('SanctuaryStage')
 export class SanctuaryStage extends Component {
     @property(Sprite) terrain!:Sprite;
@@ -36,12 +44,20 @@ export class SanctuaryStage extends Component {
         monk: new IdleCycle(4.117), novice: new IdleCycle(3.755),
     };
     private readonly guards = watchCycles();
-    init(assets:JourneyAssets){
+    private standing!:StandingCycle;
+    init(assets:JourneyAssets,standing:StandingCycle){
         this.assets=assets;
+        this.standing=standing;
         for(const n of this.objects.children){
             this.pool.set(n.name,n.getComponent(Sprite)!);
             const p=px(n);p.y+=41;this.positions.set(n.name,p);
         }
+    }
+    private stand(x:number,y:number,time:number){
+        const {milliseconds,frames}=this.standing;
+        const phase=time*1000%milliseconds;
+        const {col,row}=frames.find(frame=>phase<frame.end)!;
+        this.figure('Nineteen',x,y,row,col);
     }
     get destinations(){return [px(this.porch),px(this.gate)];}
     fromScreen(x:number,y:number){return {x:this.cx+x/this.zoom,y:this.cy-y/this.zoom};}
@@ -177,7 +193,8 @@ export class SanctuaryStage extends Component {
                 if(cue==='book'){x=mix(822,783,Math.sin(k*Math.PI));row=29;col=frames(k);}
                 if(cue==='lean')y+=smooth((k-.64)*3)*4;
                 if(cue==='bell'||(scene===2&&i===0))y+=4;
-                f('Nineteen',x,y,row,col);
+                if(row===0)this.stand(x,y,t);
+                else f('Nineteen',x,y,row,col);
             }
             if(!up&&cue!=='salute'){
                 const approach=scene===2&&cue==='book'?e:scene===2&&i===6?1:0;
@@ -195,6 +212,7 @@ export class SanctuaryStage extends Component {
             const holding=['order','seal','receipt'].includes(cue);
             const row=holding?30:a.direction?30+a.direction:a.moving?1:0;
             if(cue==='out')f('Nineteen',mix(a.player.x,125,e),mix(a.player.y,837,e),31,step);
+            else if(row===0)this.stand(a.player.x,a.player.y,t);
             else f('Nineteen',a.player.x,a.player.y,row,a.moving?Math.floor(a.steps/6)%12:row>=31?0:idle.hero.frame(t));
         }
         for(const s of this.pool.values())if(!this.drawList.includes(s.node))s.node.active=false;

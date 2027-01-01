@@ -195,10 +195,37 @@ module.exports=async function(){
   fs.mkdirSync(root,{recursive:true});
   const save=(name,c)=>fs.writeFileSync(root+name+'.png',c.toBuffer('image/png'));
   fs.copyFileSync('source-assets/art/sanctuary/court.png',root+'court.png');
-  const castSheet=createCanvas(1536,128*(cast.length*2+13)),c=castSheet.getContext('2d');
-  for(const [i,id] of cast.entries())c.drawImage(await loadImage('requirements/08_characters/sprites/'+id+'.png'),0,i*256);
+  // Leave the walk, the other actors and all scripted rows at their original
+  // coordinates. Put the rest of the standing cycle down the right edge.
+  const dir='requirements/08_characters/sprites/';
+  const {size,frames:columns,characters}=JSON.parse(fs.readFileSync(dir+'index.json','utf8'));
+  const hero=characters.find(p=>p.id==='xix');
+  const rows=cast.length*2+13;
+  if(size!==128||columns!==12||cast[0]!==hero.id||hero.idleRows[0]!==0||
+     hero.idleDurations.length>columns+rows)throw Error('Review sanctuary cast layout');
+  const castSheet=createCanvas((columns+1)*size,rows*size),c=castSheet.getContext('2d');
+  const width=columns*size;
+  let end=0;
+  const timeline=[];
+  for(const [i,id] of cast.entries()){
+    const img=await loadImage(dir+id+'.png');
+    c.drawImage(img,0,0,width,2*size,0,i*2*size,width,2*size);
+    if(id!==hero.id)continue;
+    for(const [frame,ms] of hero.idleDurations.entries()){
+      const col=frame<columns?frame:columns, row=frame<columns?0:frame-columns;
+      if(frame>=columns){
+        const sourceRow=hero.idleRows[Math.floor(frame/columns)];
+        if(!(sourceRow>=2 && (sourceRow+1)*size<=img.height))throw Error('Missing idle continuation');
+        c.drawImage(img,frame%columns*size,sourceRow*size,size,size,col*size,row*size,size,size);
+      }
+      end+=ms;
+      timeline.push({end,col,row});
+    }
+  }
+  if(end!==hero.idle)throw Error('Inconsistent standing cycle duration');
   c.drawImage(sheet(128,128,12,13,(ctx,i)=>action(ctx,Math.floor(i/12),i%12)),0,cast.length*256);
   save('cast',castSheet);
+  fs.writeFileSync(root+'xix-idle.json',JSON.stringify({milliseconds:end,frames:timeline,crop:hero.crop},null,2)+'\n');
   save('watch',sheet(128,128,12,12,(ctx,i)=>{
     ctx.translate(64,105);
     watch(ctx,Math.floor(i/12)%4,i%12,1+Math.floor(i/48));

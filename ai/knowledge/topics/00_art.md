@@ -1,6 +1,6 @@
 # 美术生成、返修与实装
 
-**检索词** 全项目美术、像素、插画、光照、材质、装备图鉴、透明图标、采样、UI、对话头像、场景底图、提梁油灯、素材清单、源素材、制作记录、候选稿、定稿版本、设计参考索引、实装素材、导出输入、圣所帧表对照、CHR_SANCTUARY_CAST、SC_CH01_SANCTUARY_COURT
+**检索词** 全项目美术、像素、同屏像素精度、十九静立首帧、场景标准样图、像素整理、描边、色阶、颗粒、纹理密度、地图素材、插画、光照、材质、装备图鉴、透明图标、采样、UI、对话头像、场景底图、提梁油灯、素材清单、源素材、制作记录、候选稿、定稿版本、设计参考索引、实装素材、导出输入、圣所帧表对照、CHR_SANCTUARY_CAST、SC_CH01_SANCTUARY_COURT、AI 生成、局部返修、画面主次、参考图、取舍、同条件对照、原色同屏、人物受光、仓前小院、SC_SCENE_SAMPLE
 
 所有美术任务按[项目总规范](../../../nywm_prj.md)完成相应必读，再按[全项目美术生成规范](../../../requirements/00_art/nywm_ArtGeneration.md)第一至三节确定画法。具体尺寸和验收条件取各专项最新规定。样图说明用途，旧素材只说明当时的制作方式。
 
@@ -14,6 +14,16 @@
 | 标题与独立插画 | 可精绘背景。人物、地标、材质和天色要与像素画衔接。题字、文案与快捷键独立，按钮仍用精细像素。换章保留独立章号、章名 | [全项目规范](../../../requirements/00_art/nywm_ArtGeneration.md)第一、五节的圣所参照与采样要求 |
 | 界面与反馈 | 标签和角标分层，框形、图标等补足颜色提示。重要选项初始等权未选，焦点、选择与确认分开。战斗特效不能挡住下一招 | [对话](../../../requirements/04_dialogue/nywm_DialogueSystem.md)第二、七节、[战斗](../../../requirements/05_combat/nywm_FightSystem.md)第八节、[行囊](../../../requirements/06_items/nywm_ItemSystem.md#bag)、[成长](../../../requirements/07_growth/nywm_GrowthSystem.md#save) |
 
+## AI 生成与返修
+
+按[画面主次](../../../requirements/00_art/nywm_ArtGeneration.md#画面主次与细节取舍)选适合目标素材的检查方法。按[返修要求](../../../requirements/00_art/nywm_ArtGeneration.md#ai-生成与局部返修)分清底稿、造型、结构和标注图各自的作用，写清重点、轻调与保留项。保留认可的形象，从指定底稿继续。按[同条件对照](../../../requirements/00_art/nywm_ArtGeneration.md#同条件对照与取舍)复查原尺寸、前后差异和关联部件，用户指定不变的区域要核对。用[仓前小院历版对照](../../../source-assets/art/scenes/common/scene_sample/README.md#从改稿看取舍)查改法，历史图只用于诊断。
+
+## 场内素材从试画到验收
+
+1. 读[场景规范第二、三章](../../../requirements/03_scenes/nywm_SceneDesign.md#像素精度)，按[同屏像素精度](../../../requirements/00_art/nywm_ArtGeneration.md#同屏像素精度)以[十九静立首帧](../../../requirements/08_characters/sprites/xix.png)校准画风和精度。地图详图只定布局和地标。按美术规范第四节写生成要求，先试画局部。
+2. [场景标准样图](../../../requirements/00_art/nywm_ArtGeneration.md#场景标准样图)已定稿为[仓前小院「雨后斜阳」v11](../../../source-assets/art/scenes/common/scene_sample/README.md)。生成场内素材时一并提供十九原帧、目标显示比例和[受光主图](../../../source-assets/art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE.png)。按 1280 × 720、1 倍对照环境与人物的比例、材质、细节主次和受光。[原色同屏](../../../source-assets/art/scenes/common/scene_sample/final/SC_SCENE_SAMPLE_raw.png)保留 v14 原帧。样图仅离线参考，换版须经用户明确确认。
+3. 按[描边与色阶](../../../requirements/00_art/nywm_ArtGeneration.md#场内描边与色阶)起稿，高清草稿落到目标网格后做[像素整理](../../../requirements/00_art/nywm_ArtGeneration.md#场内素材的像素整理)。用真实原帧离线[合看](../../../requirements/00_art/nywm_ArtGeneration.md#场内素材合看)，逐项检查退回条件。记录取景、倍率和复查结论，通过后再扩展。
+
 ## 判断当前画面能出现什么
 
 - 查[大纲](../../../requirements/01_story/overview/nywm_Story.md)、[章节规范](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)和该章正文，按角色当时所知决定标记、姓名与秘密。按[交接表](../../../requirements/06_items/nywm_CharacterItems.md#nineteen)核实眼前的持有人，常规配装无法代替实物交接。
@@ -26,8 +36,9 @@
 本专题自动跟踪素材清单、归档说明、模板和 `source-assets/art/` 下各素材组的 `README.md`。看到变动提醒时，按编号对照清单行与制作记录。例如，查圣所庭院底图可运行 `node tools/knowledge/kb.cjs find SC_CH01_SANCTUARY_COURT`。归档时补齐清单链接。同路径替换源图需同步记录版本，图像内容与实际接入情况另行核实。
 
 - **布局与源图**　[地图预览与场景](../../../source-assets/nywm_ArtManifest.md#地图预览与场景)区分现用图和历史局部。圣所详图只定布局，`SC_CH01_SANCTUARY_COURT` 的实际输入见[庭院制作记录](../../../source-assets/art/sanctuary/README.md)。其余地点按[地图交付要求](../../../requirements/02_maps/nywm_MapDesign.md#地图实装素材交付)查底图、物件及数据，不能用旧地图文件名推定新版接入。
-- **帧表与图集**　按[帧表索引](../../../requirements/08_characters/sprites/index.json)查造型，再按[圣所导出工具](../../../tools/art/sanctuary/pack.cjs)的 `cast` 顺序核对[对应行号](../../../source-assets/nywm_ArtManifest.md#圣所帧表对照)。`CHR_SANCTUARY_CAST` 对应 `cast.png`，第 0–17 行取自 9 张基础帧表，第 18–30 行另绘。改行序时复查[舞台取帧](../../../assets/script/map/sanctuary/SanctuaryStage.ts)和[面板头像](../../../assets/script/ui/sanctuary/VigilPanel.ts)。
-- **离线资料**　[剧情与成长图](../../../source-assets/nywm_ArtManifest.md#剧情与成长)用于设计对照。[关系图工具](../../../tools/characters/relations.cjs)读取离线 HTML 中的图像，不能据此判定角色已经接入。[装备图鉴](../../../source-assets/nywm_ArtManifest.md#装备图鉴)用于对照风格，单件需按物品编号另查交付记录。
+- **圣所分层试作**　[制作与导出记录](../../../source-assets/art/sanctuary/layers/README.md)中的 v02 以十九站姿和原色板为参照。用 `SC_CH01_SANCTUARY_GROUND` 查分层文件，用 `SC_CH01_SANCTUARY_TERRAIN` 查兼容底图。两者待审，原庭院仍在用。审看页中的十九和桌面文具来自工程帧表。
+- **帧表与图集**　按[帧表索引](../../../requirements/08_characters/sprites/index.json)查造型，再按[圣所导出工具](../../../tools/art/sanctuary/pack.cjs)的 `cast` 顺序核对[对应行号](../../../source-assets/nywm_ArtManifest.md#圣所帧表对照)。`CHR_SANCTUARY_CAST` 对应 `cast.png`，前 12 列的第 0–17 行取自 9 张基础帧表，第 18–30 行另绘。第 12 列从上到下接续十九静立的后 26 帧，时序见[圣所帧表对照](../../../source-assets/nywm_ArtManifest.md#圣所帧表对照)。改行序时复查[舞台取帧](../../../assets/script/map/sanctuary/SanctuaryStage.ts)和[面板头像](../../../assets/script/ui/sanctuary/VigilPanel.ts)。
+- **离线资料**　[剧情与成长图](../../../source-assets/nywm_ArtManifest.md#剧情与成长)用于设计对照。[关系图工具](../../../tools/characters/relations.cjs)读取离线 HTML 中的图像，不能据此判定角色已经接入。[装备图鉴](../../../source-assets/nywm_ArtManifest.md#装备图鉴)决定图标画法，场内实物对照形制与材质配色。单件按物品编号另查交付记录。
 
 ## 交付与复查
 

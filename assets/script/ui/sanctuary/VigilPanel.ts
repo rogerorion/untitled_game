@@ -22,8 +22,10 @@ export class VigilPanel extends Component {
     private shown=new Set<string>();
     private previous='';
     private assets!:JourneyAssets;
-    init(assets:JourneyAssets){
+    private heroCrop!:[number,number];
+    init(assets:JourneyAssets,heroCrop:[number,number]){
         this.assets=assets;
+        this.heroCrop=heroCrop;
         for(const n of this.textRoot.children)this.labels[n.name]=n.getComponent(Label)!;
     }
     hit(x:number,y:number){
@@ -134,7 +136,8 @@ export class VigilPanel extends Component {
                 if(role!==undefined){
                     this.plaque(-465,-237,129,129,'#393343');
                     this.portrait.node.active=true;
-                    this.portrait.spriteFrame=this.assets.frame('sanctuary/cast',43,role*128+19,42,42);
+                    const [x,y]=role===0?this.heroCrop:[43,role*128+19];
+                    this.portrait.spriteFrame=this.assets.frame('sanctuary/cast',x,y,42,42);
                 }else this.sun(-465,-237,31,gold);
                 this.button('Auto',a.auto?'手动 A':'自动 A',a.auto);this.button('Log','回看 H');
                 this.label('Advance',a.visible>=line.text.length?'继续 ›':'···',gold);

@@ -1,7 +1,7 @@
 import { AudioClip, EventKeyboard, EventTouch, Game, game, input, Input, instantiate, JsonAsset, KeyCode, Node, sys } from 'cc';
 import { SanctuaryStory, Speech } from './SanctuaryStory';
 import { JourneyAssets } from '../../resource/JourneyAssets';
-import { SanctuaryStage } from '../../map/sanctuary/SanctuaryStage';
+import { SanctuaryStage, StandingCycle } from '../../map/sanctuary/SanctuaryStage';
 import { VigilPanel } from '../../ui/sanctuary/VigilPanel';
 import { pagePaths } from '../../ui/PagePaths';
 import { VigilSound } from '../../audio/VigilSound';
@@ -37,10 +37,11 @@ export class SanctuarySession {
     private ended=false;
     constructor(private sound:VigilSound,private audio:JourneyAudio,private finish:()=>void){}
     async open(parent:Node,canvas:Node){
-        const [map,hud,asset]=await Promise.all([
+        const [map,hud,asset,idle]=await Promise.all([
             this.world.prefab('map/sanctuary/Sanctuary'),
             this.ui.prefab(pagePaths.sanctuary),
             this.world.load(dir+'lines',JsonAsset),
+            this.world.load(dir+'xix-idle',JsonAsset),
             ...['cast','watch','cart','rite','travel'].map(id=>this.world.sheet(dir+id)),
             ...effects.map(async id=>{
                 const clip=await this.world.load(dir+id,AudioClip);
@@ -52,7 +53,8 @@ export class SanctuarySession {
         const stage=this.stage=field.getComponent(SanctuaryStage);
         const view=this.view=panel.getComponent(VigilPanel);
         if(!stage||!view)throw Error('Sanctuary prefab component is missing');
-        stage.init(this.world);view.init(this.world);
+        const standing=idle.json as StandingCycle;
+        stage.init(this.world,standing);view.init(this.world,standing.crop);
         const [porch,gate]=stage.destinations;
         const a=this.story=new SanctuaryStory(asset.json as Speech[][],sys.localStorage,porch,gate);
         field.parent=parent;panel.parent=canvas;

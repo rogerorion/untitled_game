@@ -3,11 +3,19 @@ const chapters=['序章 · 丰收祭','第一章 · 十九','第二章 · 磨剑
 const list=$('#roster'),seek=$('#track'),compare=$('#compare'),toggle=$('#toggle'),search=$('#search');
 const modes=[...document.querySelectorAll('[data-mode]')],tabs=[...document.querySelectorAll('.tabs button')];
 const kind=$('#kind');
-const heads=[],scenes=[],frames=12;
+const heads=[],scenes=[],columns=12;
 let first=people.findIndex(p=>p.id==='xix'),second=people.findIndex(p=>p.id==='boy'),dual=false,mode='idle',chapter=-1;
-let closeup=false,playing=true,position=0,last=null,painted=-1,visible=[];
+let closeup=false,playing=true,position=0,last=null,driver,visible=[];
 const number=i=>String(i).padStart(2,'0');
 const entries=people.map((p,i)=>{
+  if(p.idleDurations){
+    let time=0;
+    p.idleStarts=p.idleDurations.map(ms=>{
+      const start=time/p.idle;
+      time+=ms;
+      return start;
+    });
+  }
   if(!heads[p.chapter]){
     const h=document.createElement('div');h.className='chapter';h.textContent=chapters[p.chapter];
     list.append(h);heads[p.chapter]=h;
@@ -139,26 +147,42 @@ function refresh(){
     s.sprite.setAttribute('aria-label',p.name+' · '+label);
   }
   modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+  // Keep both poses at the same cycle phase. A timed idle controls the
+  // scrubber even on the right so that all of its frames are reachable.
+  driver=dual&&mode==='idle'&&people[second].idleStarts?people[second]:people[first];
+  seek.max=(mode==='idle'&&driver.idleStarts?driver.idleStarts.length:columns)-1;
+  seek.setAttribute('aria-label',driver.name+'动作进度');
   last=null;draw(true);
 }
+function frameAt(p){
+  if(mode==='walk'||!p.idleStarts)return Math.min(columns-1,Math.floor(position*columns));
+  let frame=0;
+  while(frame+1<p.idleStarts.length&&position>=p.idleStarts[frame+1])frame++;
+  return frame;
+}
 function draw(force=false){
-  const frame=Math.min(frames-1,Math.floor(position*frames));
-  if(!force&&painted===frame)return;
-  painted=frame;
   for(let k=0;k<(dual?2:1);k++){
-    const {ctx}=scenes[k],p=people[k?second:first],x=frame*128,y=mode==='walk'?128:0;
+    const scene=scenes[k],{ctx}=scene,p=people[k?second:first],frame=frameAt(p);
+    if(!force&&scene.painted===frame)continue;
+    scene.painted=frame;
+    const row=mode==='walk'?1:(p.idleRows?.[Math.floor(frame/columns)]??0);
+    const x=(frame%columns)*128,y=row*128;
     const size=closeup?42:128;
     if(ctx.canvas.width!==size)ctx.canvas.width=ctx.canvas.height=size;
-    const [sx,sy]=closeup?p.crop:[0,0];
+    const [sx,sy]=closeup?(mode==='walk'&&p.walkCrop?p.walkCrop:p.crop):[0,0];
     ctx.clearRect(0,0,size,size);
     if(p.sheet.naturalWidth)ctx.drawImage(p.sheet,x+sx,y+sy,size,size,0,0,size,size);
     if(!k){
       const mini=$('#actual').getContext('2d');mini.clearRect(0,0,104,104);
       if(p.sheet.naturalWidth)mini.drawImage(p.sheet,x+12,y+10,104,104,0,0,104,104);
     }
+    if(p===driver){
+      const count=Number(seek.max)+1;
+      $('#counter').textContent=number(frame+1)+' / '+count;
+      seek.value=frame;seek.style.setProperty('--t',100*frame/(count-1)+'%');
+      seek.setAttribute('aria-valuetext','第 '+(frame+1)+' 帧，共 '+count+' 帧');
+    }
   }
-  $('#counter').textContent=number(frame+1)+' / '+frames;
-  seek.value=frame;seek.style.setProperty('--t',100*frame/(frames-1)+'%');
 }
 function play(next){
   playing=next;last=null;
@@ -167,8 +191,10 @@ function play(next){
 }
 function tick(now){
   if(playing){
-    const duration=people[first][mode];
-    position=(position+(last===null?0:Math.min(120,now-last)/duration))%1;
+    const duration=driver[mode];
+    const delta=last===null?0:now-last;
+    if(mode==='idle'&&driver.idleStarts)position=((position*duration+delta)%duration)/duration;
+    else position=(position+Math.min(120,delta)/duration)%1;
     last=now;draw();
   }
   requestAnimationFrame(tick);
@@ -187,7 +213,13 @@ $('#gray').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(documen
 modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;position=0;play(true);refresh()});
 toggle.onclick=()=>play(!playing);
 $('#again').onclick=()=>{position=0;play(true);draw()};
-seek.oninput=()=>{play(false);position=(Number(seek.value))/frames;draw()};
+seek.onpointerdown=()=>play(false);
+seek.oninput=()=>{
+  play(false);
+  const frame=Number(seek.value);
+  position=mode==='idle'&&driver.idleStarts?driver.idleStarts[frame]:frame/columns;
+  draw();
+};
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,#search,summary')||e.repeat)return;
   if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play(!playing)}

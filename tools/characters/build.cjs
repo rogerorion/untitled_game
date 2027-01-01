@@ -8,6 +8,14 @@ fs.mkdirSync(out,{recursive:true});
 const art=new Function(['pixels.js','figures.js','faces.js','ensemble.js','plates.js'].map(read).join('\n')+
   '\nreturn {paintActor,ensemble,dyes,study};')();
 const size=128,frames=12,ground=105;
+const idleSource=path.resolve(__dirname,'../../source-assets/art/characters/player/xix/final/CHR_XIX_IDLE');
+const timing=JSON.parse(fs.readFileSync(idleSource+'.json','utf8'));
+const standing=surface.fromPng(fs.readFileSync(idleSource+'.png'));
+if(timing.size!==size||timing.anchor.join()!==[size/2,ground].join()||
+   standing.width!==size*timing.durations.length||standing.height!==size||
+   !timing.durations.every(ms=>Number.isInteger(ms)&&ms>0)||
+   timing.durations.reduce((sum,ms)=>sum+ms,0)!==timing.milliseconds)
+  throw Error('Check CHR_XIX_IDLE frame grid, anchor and timing');
 const classic=['xix','boy','pope','priest','farmer','clerk','elder','shell','shore','wounded','towpath'];
 const board=surface(10*size,Math.ceil(people.length/10)*size);
 board.fillStyle='#47444a';board.fillRect(0,0,board.width,board.height);
@@ -39,19 +47,31 @@ function headshot(cell,p,index){
 }
 const sheets=[];
 for(const [index,p] of people.entries()){
-  const page=surface(size*frames,size*2);
-  for(const walk of [0,1])for(let i=0;i<frames;i++){
+  const approved=p.id==='xix';
+  if(approved){
+    // Row 1 remains the original walk. Continue the longer idle below it.
+    p.walkCrop=[43,18];
+    p.idle=timing.milliseconds;
+    p.idleDurations=timing.durations;
+    p.idleRows=Array.from({length:Math.ceil(p.idleDurations.length/frames)},(_,i)=>i?i+1:0);
+  }
+  const page=surface(size*frames,size*(approved?p.idleRows.length+1:2));
+  for(const walk of [0,1])for(let i=0;i<(!walk&&approved?p.idleDurations.length:frames);i++){
     const cell=surface(size,size);
-    cell.save();cell.translate(size/2,ground);
-    if(classic.includes(p.id)){
-      cell.translate(0,-78);art.paintActor(cell,p.id,walk?'walk':'idle',i/frames);
-    }else art.ensemble(cell,p,walk,i/frames);
-    cell.restore();
+    if(approved&&!walk)cell.paste(standing,0,0,1,i*size,0,size,size);
+    else {
+      cell.save();cell.translate(size/2,ground);
+      if(classic.includes(p.id)){
+        cell.translate(0,-78);art.paintActor(cell,p.id,walk?'walk':'idle',i/frames);
+      }else art.ensemble(cell,p,walk,i/frames);
+      cell.restore();
+    }
     if(!walk&&!i){
       board.paste(cell,index%10*size,Math.floor(index/10)*size);
       headshot(cell,p,index);
     }
-    page.paste(cell,i*size,walk*size);
+    const row=approved&&!walk?p.idleRows[Math.floor(i/frames)]:walk;
+    page.paste(cell,i%frames*size,row*size);
   }
   const png=page.png(),file=p.id+'.png';
   write(file,png);
@@ -69,7 +89,8 @@ for(const [index,p] of people.entries()){
 write('roster.png',board.png());
 write('faces.png',faces.png());
 write('index.json',JSON.stringify({size,frames,anchor:[64,ground],rows:['idle','walk'],milliseconds:'per loop',
-  characters:sheets.map(({id,name,chapter,kind,model,file,idle,walk})=>({id,name,chapter,kind,model,file,idle,walk}))},null,2)+'\n');
+  characters:sheets.map(({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,crop,walkCrop})=>
+    ({id,name,chapter,kind,model,file,idle,walk,idleRows,idleDurations,crop:idleRows?crop:undefined,walkCrop}))},null,2)+'\n');
 console.log('Rendered',people.length,'sheets',counts);
 if(!process.argv.includes('--sheets')){
   const slots={DATA:JSON.stringify(sheets).replace(/</g,'\\u003c'),PIXELS:read('pixels.js'),LANDSCAPE:read('landscape.js'),VIEWER:read('viewer.js')};
