@@ -206,9 +206,9 @@
 
 #### 完整剧情流程图（含结局剧透）
 
-[打开高清 PNG 流程图](./untitled_Story.png)
+[打开高清 PNG 流程图](./nywm_Story.png)
 
-分章人物关系图　[序章《丰收祭》](../chapter00/untitled_Chapter00_Prologue_Relations.png) · [第一章《十九》](../chapter01/untitled_Chapter01_Relations.png) · [第二章《磨剑声》](../chapter02/untitled_Chapter02_Relations.png) · [第三章《无主之田》](../chapter03/untitled_Chapter03_Relations.png)
+分章人物关系图　[序章《丰收祭》](../chapter00/nywm_Chapter00_Prologue_Relations.png) · [第一章《十九》](../chapter01/nywm_Chapter01_Relations.png) · [第二章《磨剑声》](../chapter02/nywm_Chapter02_Relations.png) · [第三章《无主之田》](../chapter03/nywm_Chapter03_Relations.png)
 
 沿实线从上往下读，菱形表示玩家抉择，虚线指向后续影响。第六章选定阵营后，沿所在一侧读到第十章。两边的第八章是同一次抉择。契书决定谁能来接应，原阵营决定回家时谁会追来。
 

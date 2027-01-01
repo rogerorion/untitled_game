@@ -2,7 +2,7 @@
 
 **精细像素为主，保留精绘插画。** 角色、可玩地图、装备和界面控件采用精细像素。标题主视觉与独立剧情插画可以描绘更细腻的光影和远景。两种画法共享阿尔登的建筑形制、人物特征、材质和主色。
 
-全项目美术素材的生成、返修、审看与实装统一遵循本规范。开始任务时先遵循[项目开发规范](../../untitled_prj.md)的必读要求。具体尺寸、玩法状态和验收条件由对应的专项文档维护。样图、生成示例和工程现状只说明各自的用法。
+全项目美术素材的生成、返修、审看与实装统一遵循本规范。开始任务时先遵循[项目开发规范](../../nywm_prj.md)的必读要求。具体尺寸、玩法状态和验收条件由对应的专项文档维护。样图、生成示例和工程现状只说明各自的用法。
 
 ## 一、先按用途选画法
 
@@ -13,11 +13,11 @@
 | [![标题原图，左侧暗拱门留给菜单，右侧晨光勾出十九和圣所](../../assets/Prefabs/ui/title/VigilDawn.png)](../../assets/Prefabs/ui/title/VigilDawn.png) | [![圣所庭院底图，正门、台阶、右廊和院门之间的路连续可读](../../assets/resources/sanctuary/court.png)](../../assets/resources/sanctuary/court.png) |
 | 晨雾可以拉开远近，逆光可以细画盔沿与披风。拱门暗部留给题字和菜单。 | 先看门槛、阶沿与通路。石缝和落叶的对比要让位给站在阶前的十九。人物、火焰与提示独立显示。 |
 
-两张原图用于比较构图和地标。像素画法以[定稿像素装备图鉴](../06_items/atlas/untitled_EquipmentAtlas_Pixel.png)为准，人物和建筑保留各自的比例与视角。
+两张原图用于比较构图和地标。像素画法以[定稿像素装备图鉴](../06_items/atlas/nywm_EquipmentAtlas_Pixel.png)为准，人物和建筑保留各自的比例与视角。
 
 - **同屏分层。** 标题背景可以精绘，按钮、图标和角饰采用精细像素。题字独立，菜单文案和快捷键保持可编辑。
 - **场内演出。** 镜头推近或暂时停止操作时，沿用场内画法。常规对话头像采用精细像素。若手势、视线或证据正在传递信息，头像和面板给表演让位。
-- **独立插画。** 可改变取景、光影层次与细节密度。切出和切回时，按当时的装束、持握、物件位置和天色核对。跨章可以选用插画作背景，仍须按[跨章报幕与章内换场](../03_scenes/untitled_SceneDesign.md#跨章报幕与章内换场)单独展示章号和章名，保留必要过渡。
+- **独立插画。** 可改变取景、光影层次与细节密度。切出和切回时，按当时的装束、持握、物件位置和天色核对。跨章可以选用插画作背景，仍须按[跨章报幕与章内换场](../03_scenes/nywm_SceneDesign.md#跨章报幕与章内换场)单独展示章号和章名，保留必要过渡。
 
 ## 二、生成前查哪些依据
 
@@ -25,12 +25,12 @@
 
 | 要决定的内容 | 依据与用法 |
 | --- | --- |
-| 此刻能画出什么 | [故事大纲](../01_story/overview/untitled_Story.md)确定世界规则和路线，[章节规范](../01_story/overview/untitled_ChapterStoryDesign.md)与当章定稿剧本确定动作和揭示时机。[人物志](../08_characters/untitled_charactersList.md#cast-index)供检索，收录转述或备选造型不代表人物在场 |
-| 人物、换装与动作 | [角色美术规范](../08_characters/untitled_CharacterArt.md)规定基础模型、绘制精度、识别点、伤侧和动作。对照[全身](../08_characters/sprites/roster.png)与[头像](../08_characters/sprites/faces.png)检查辨识度。复用图鉴中的静立、行走动作时，从[帧表索引](../08_characters/sprites/index.json)取帧格尺寸、脚点和周期 |
-| 物品画法与色阶 | 制作或审看道具与装备时，打开定稿图鉴对照同类物件。按[道具与装备像素美术规范](../06_items/untitled_EquipmentArt.md)查比例、交付与自查要求。共用材质直接从该规范第二节取色 |
-| 物品状态与归属 | [物品库](../06_items/untitled_ItemCatalog.md)查编号与用途，[道具系统](../06_items/untitled_ItemSystem.md#repair)查损坏状态和例外。[组织配置](../06_items/untitled_OrganizationLoadouts.md)列常规装束，实际持有人和佩戴状态按当章剧本和[人物交接表](../06_items/untitled_CharacterItems.md)核对 |
-| 地图与可玩场景 | [地图设计](../02_maps/untitled_MapDesign.md)正文规定路线、通行与视线。总览认方向，详图排局部关系，图示距离和占地可调。[场景规范](../03_scenes/untitled_SceneDesign.md)规定比例、视角、分层、遮挡与环境光。按实际动作复核通路和镜头 |
-| UI 与特效 | [对话规范](../04_dialogue/untitled_DialogueSystem.md)第二、七节规定头像、称呼与选项的呈现方式。[战斗规范](../05_combat/untitled_FightSystem.md)第八节区分必要的交锋信息和建议表现。[行囊规则](../06_items/untitled_ItemSystem.md#bag)与[成长规则](../07_growth/untitled_GrowthSystem.md#save)决定界面需要呈现的状态 |
+| 此刻能画出什么 | [故事大纲](../01_story/overview/nywm_Story.md)确定世界规则和路线，[章节规范](../01_story/overview/nywm_ChapterStoryDesign.md)与当章定稿剧本确定动作和揭示时机。[人物志](../08_characters/nywm_charactersList.md#cast-index)供检索，收录转述或备选造型不代表人物在场 |
+| 人物、换装与动作 | [角色美术规范](../08_characters/nywm_CharacterArt.md)规定基础模型、绘制精度、识别点、伤侧和动作。对照[全身](../08_characters/sprites/roster.png)与[头像](../08_characters/sprites/faces.png)检查辨识度。复用图鉴中的静立、行走动作时，从[帧表索引](../08_characters/sprites/index.json)取帧格尺寸、脚点和周期 |
+| 物品画法与色阶 | 制作或审看道具与装备时，打开定稿图鉴对照同类物件。按[道具与装备像素美术规范](../06_items/nywm_EquipmentArt.md)查比例、交付与自查要求。共用材质直接从该规范第二节取色 |
+| 物品状态与归属 | [物品库](../06_items/nywm_ItemCatalog.md)查编号与用途，[道具系统](../06_items/nywm_ItemSystem.md#repair)查损坏状态和例外。[组织配置](../06_items/nywm_OrganizationLoadouts.md)列常规装束，实际持有人和佩戴状态按当章剧本和[人物交接表](../06_items/nywm_CharacterItems.md)核对 |
+| 地图与可玩场景 | [地图设计](../02_maps/nywm_MapDesign.md)正文规定路线、通行与视线。总览认方向，详图排局部关系，图示距离和占地可调。[场景规范](../03_scenes/nywm_SceneDesign.md)规定比例、视角、分层、遮挡与环境光。按实际动作复核通路和镜头 |
+| UI 与特效 | [对话规范](../04_dialogue/nywm_DialogueSystem.md)第二、七节规定头像、称呼与选项的呈现方式。[战斗规范](../05_combat/nywm_FightSystem.md)第八节区分必要的交锋信息和建议表现。[行囊规则](../06_items/nywm_ItemSystem.md#bag)与[成长规则](../07_growth/nywm_GrowthSystem.md#save)决定界面需要呈现的状态 |
 
 **分清尺寸的用途。** 同样是 64 × 64 像素，角色规范指最低绘制精度，装备规范指单件图标的透明画布。动画帧格、头像裁切、屏幕上从靴底到盔顶的高度各自记录。地图位置和碰撞用逻辑单位，换算查场景规范第二章。
 
@@ -57,7 +57,7 @@
 
 ## 四、写出可复用的生成要求
 
-写明从每张参照图取什么，可另附使用环境图检查比例与光线。返修时列出允许变化的部分。修改地图设计图时附上对应版本原图，按[地图复用提示词](../02_maps/untitled_MapDesign.md#地图复用提示词)保留全境图和区域总览的地名，地点详图保持无人、无标记。下方荒村示例只用于可玩地表。
+写明从每张参照图取什么，可另附使用环境图检查比例与光线。返修时列出允许变化的部分。修改地图设计图时附上对应版本原图，按[地图复用提示词](../02_maps/nywm_MapDesign.md#地图复用提示词)保留全境图和区域总览的地名，地点详图保持无人、无标记。下方荒村示例只用于可玩地表。
 
 ### 可直接填写的生成要求
 
@@ -75,15 +75,15 @@
 
 | 对象 | 示例要求 |
 | --- | --- |
-| 角色单帧 | 画[序章](../01_story/chapter00/untitled_Chapter00_Prologue.md)在石阶下等候点名的十九。对齐[原站姿](../08_characters/sprites/xix.png)的画布与脚点。保留蓝灰半盔、浅胡茬、领内斜针和日冠铜徽。手与剑柄接触清楚，不添个人纹章。透明背景 |
-| 文书与证物 | [本次追捕令](../06_items/untitled_ItemCatalog.md#q04)与[旧卷](../06_items/untitled_ItemCatalog.md#q05)分别绘制纸张，复用[第一章](../01_story/chapter01/untitled_Chapter01.md)比对的同一缺角印样。保留旧卷特有的褪色指印，不将两卷合成一件物品 |
+| 角色单帧 | 画[序章](../01_story/chapter00/nywm_Chapter00_Prologue.md)在石阶下等候点名的十九。对齐[原站姿](../08_characters/sprites/xix.png)的画布与脚点。保留蓝灰半盔、浅胡茬、领内斜针和日冠铜徽。手与剑柄接触清楚，不添个人纹章。透明背景 |
+| 文书与证物 | [本次追捕令](../06_items/nywm_ItemCatalog.md#q04)与[旧卷](../06_items/nywm_ItemCatalog.md#q05)分别绘制纸张，复用[第一章](../01_story/chapter01/nywm_Chapter01.md)比对的同一缺角印样。保留旧卷特有的褪色指印，不将两卷合成一件物品 |
 | 可玩底图 | 参照[荒村详图](../02_maps/chapter01/current/03-荒村.png)排出晾场、双仓和西栅的相对位置，保留两仓之间的近路。只交地表，补全仓底与车下的地面。谷仓、车、小鞋与灯火另出。底图不带题签、地名或路线标记 |
 | UI 部件 | 参考标题次按钮的尺寸和切角，画深蓝灰底板与细金边，四周透明。中央给中文标签留白，按键提示另排。普通和聚焦共用对齐线，聚焦时另加角标 |
 | 独立插画 | 沿用标题图的圣所与十九。横构图，暗拱门在左，晨光勾出盔沿和瓦脊，远处略带薄雾。左侧留出菜单位置。只出背景，不附题字和按钮 |
 
 ### 跨素材示例 · 提梁油灯
 
-[荒村夜景图](../02_maps/chapter02/current/01-荒村夜景.png)用两处暖光表示同一盏 [T01 提梁油灯](../06_items/untitled_ItemCatalog.md#t01)先后出现的位置。按用途拆分素材，同一时刻只显示[当前持有状态](../06_items/untitled_ItemSystem.md#bag)对应的实物。别处同款灯另按持有人或场地核对。
+[荒村夜景图](../02_maps/chapter02/current/01-荒村夜景.png)用两处暖光表示同一盏 [T01 提梁油灯](../06_items/nywm_ItemCatalog.md#t01)先后出现的位置。按用途拆分素材，同一时刻只显示[当前持有状态](../06_items/nywm_ItemSystem.md#bag)对应的实物。别处同款灯另按持有人或场地核对。
 
 | 用途 | 共用的识别点 | 随用途改变的部分 |
 | --- | --- | --- |
@@ -100,7 +100,7 @@
 | 核对项 | 对应做法 |
 | --- | --- |
 | 规则帧表与散件图集 | [圣所帧表](../../tools/art/sanctuary/pack.cjs)按固定格宽、格高连续排布，[舞台](../../assets/script/map/sanctuary/SanctuaryStage.ts)按行列裁切，格间不另加空隙。[地图散件图集](../../tools/pack.cjs)由打包器留间隔，按导出的矩形取图 |
-| 离线审看与实装 | [离线角色图鉴](../08_characters/untitled_characters.html)供审看。圣所导出时读取部分角色的基础帧，另加演出动作。[旧版旅程](../../assets/script/map/VigilView.ts)另有裁切和缩放。换图先确认使用哪条路径 |
+| 离线审看与实装 | [离线角色图鉴](../08_characters/nywm_characters.html)供审看。圣所导出时读取部分角色的基础帧，另加演出动作。[旧版旅程](../../assets/script/map/VigilView.ts)另有裁切和缩放。换图先确认使用哪条路径 |
 | 庭院源图与导出副本 | 圣所导出时会把[庭院源图](../../source-assets/art/sanctuary/court.png)复制到[运行资源目录](../../assets/resources/sanctuary/court.png)。只改副本会在下次导出时丢失改动 |
 | 像素件与精绘图 | [标题页](../../assets/Prefabs/ui/title/Title.prefab)的背景与题字采用线性采样，按钮底板与麦穗用最近邻。[JourneyAssets.sheet()](../../assets/script/resource/JourneyAssets.ts)会将纹理设为最近邻。需要线性缩放的插画与像素件使用不同纹理，同时检查导入设置和加载方式 |
 

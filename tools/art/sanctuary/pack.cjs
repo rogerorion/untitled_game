@@ -207,8 +207,8 @@ module.exports=async function(){
   save('rite',sheet(176,128,12,7,rite));
   save('cart',sheet(342,162,6,2,cart));
   const read=file=>fs.readFileSync('requirements/01_story/'+file,'utf8');
-  const scenes=[read('chapter00/untitled_Chapter00_Prologue.md').split('## 第八场')[1],
-    ...read('chapter01/untitled_Chapter01.md').split('## ').slice(1,4)];
+  const scenes=[read('chapter00/nywm_Chapter00_Prologue.md').split('## 第八场')[1],
+    ...read('chapter01/nywm_Chapter01.md').split('## ').slice(1,4)];
   const lines=scenes.map(s=>Array.from(s.matchAll(/【(?:角色\|([^】]+)|(旁白))】([^\r\n]+)/g),m=>[m[1]||m[2],m[3]]));
   if(lines.map(a=>a.length).join()!=='5,27,9,19')throw Error('Recheck sanctuary cues against the chapter');
   fs.writeFileSync(root+'lines.json',JSON.stringify(lines,null,2)+'\n');

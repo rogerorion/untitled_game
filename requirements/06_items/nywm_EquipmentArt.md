@@ -1,10 +1,10 @@
 # 《来年无我》道具与装备像素美术规范
 
-**[像素版装备图鉴](./atlas/untitled_EquipmentAtlas_Pixel.png)是《来年无我》道具与装备的定稿视觉基准。** 开始制作或审看时，先打开原图，选一件同类装备对照。新图放进这一排，遮住名称，仍应能认出它是什么、用什么做成、与旁边那件有何不同。
+**[像素版装备图鉴](./atlas/nywm_EquipmentAtlas_Pixel.png)是《来年无我》道具与装备的定稿视觉基准。** 开始制作或审看时，先打开原图，选一件同类装备对照。新图放进这一排，遮住名称，仍应能认出它是什么、用什么做成、与旁边那件有何不同。
 
-适用于新绘和返修的武器、盾、六部位穿戴、随身道具、材料、证物图标及相关图鉴。角色穿戴和场景内实物沿用同一物件的轮廓特征、材质和配色，比例、视角与动作分别按[角色美术规范](../08_characters/untitled_CharacterArt.md)和[场景规范](../03_scenes/untitled_SceneDesign.md)处理。[旧版图鉴](./atlas/untitled_EquipmentAtlas.png)仅作历史留档。
+适用于新绘和返修的武器、盾、六部位穿戴、随身道具、材料、证物图标及相关图鉴。角色穿戴和场景内实物沿用同一物件的轮廓特征、材质和配色，比例、视角与动作分别按[角色美术规范](../08_characters/nywm_CharacterArt.md)和[场景规范](../03_scenes/nywm_SceneDesign.md)处理。[旧版图鉴](./atlas/nywm_EquipmentAtlas.png)仅作历史留档。
 
-[物品编号与属性](./untitled_ItemCatalog.md) · [持有与损坏规则](./untitled_ItemSystem.md) · [组织配置](./untitled_OrganizationLoadouts.md) · [人物物件与交接](./untitled_CharacterItems.md)
+[物品编号与属性](./nywm_ItemCatalog.md) · [持有与损坏规则](./nywm_ItemSystem.md) · [组织配置](./nywm_OrganizationLoadouts.md) · [人物物件与交接](./nywm_CharacterItems.md)
 
 ## 一、先看轮廓，再画材质
 

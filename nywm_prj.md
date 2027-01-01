@@ -6,7 +6,7 @@
 
 ## 一、每次执行前必读
 
-每次开始或恢复项目任务时，第一步是从项目根目录完整读取最新版 `untitled_prj.md`。在修改文件、操作编辑器、运行脚本、测试或构建之前，先核对本次任务涉及的条款。规范有更新时重新读取，不凭上次会话的记忆执行。
+每次开始或恢复项目任务时，第一步是从项目根目录完整读取最新版 `nywm_prj.md`。在修改文件、操作编辑器、运行脚本、测试或构建之前，先核对本次任务涉及的条款。规范有更新时重新读取，不凭上次会话的记忆执行。
 
 根目录的 [AGENTS.md](./AGENTS.md) 指引 Codex 读取本文件。项目开发规则统一在本文件维护。工程入口和常用命令见[工程首页](./README.md)，各章剧本、设计规范及图鉴见[策划与设计索引](./requirements/README.md)。
 
@@ -17,23 +17,23 @@
 
 ### 故事与剧情
 
-- 任务涉及故事或剧情时，先完整阅读最新版 [untitled_Story.md](./requirements/01_story/overview/untitled_Story.md)，以其中的故事背景和大纲为依据。此要求也适用于涉及叙事的章节脚本、任务、对白、旁白、演出和分支逻辑。随后完整阅读[章节故事设计规范](./requirements/01_story/overview/untitled_ChapterStoryDesign.md)。组织名称要能提示身份或职责，首次出场要让玩家看懂成员的行动与动机。节日、仪式和事件的名称要能让人想到当天要做的事。
+- 任务涉及故事或剧情时，先完整阅读最新版 [nywm_Story.md](./requirements/01_story/overview/nywm_Story.md)，以其中的故事背景和大纲为依据。此要求也适用于涉及叙事的章节脚本、任务、对白、旁白、演出和分支逻辑。随后完整阅读[章节故事设计规范](./requirements/01_story/overview/nywm_ChapterStoryDesign.md)。组织名称要能提示身份或职责，首次出场要让玩家看懂成员的行动与动机。节日、仪式和事件的名称要能让人想到当天要做的事。
 - 如需新增、删改或推翻既有故事设定、人物关系、关键事件、分支或结局，尽量在动手前向用户说明拟改内容、原因和影响，确认后再修改。用户已明确要求或确认的改动无需重复确认。按既有设定实现剧情或修正不改变原意的错字，可直接进行。
-- 每次新增或修改故事设计、剧情大纲或剧本后，必须在同一次交付中更新[大纲](./requirements/01_story/overview/untitled_Story.md)「故事走向」里的 Mermaid 流程图，并从更新后的源码重新导出[完整剧情流程图 PNG](./requirements/01_story/overview/untitled_Story.png)。按章节故事设计规范逐条核对路线、选择后果和结局，检查图片可读性。图文同步属于交稿工作，无须启动游戏。
+- 每次新增或修改故事设计、剧情大纲或剧本后，必须在同一次交付中更新[大纲](./requirements/01_story/overview/nywm_Story.md)「故事走向」里的 Mermaid 流程图，并从更新后的源码重新导出[完整剧情流程图 PNG](./requirements/01_story/overview/nywm_Story.png)。按章节故事设计规范逐条核对路线、选择后果和结局，检查图片可读性。图文同步属于交稿工作，无须启动游戏。
 
 ### 美术资料
 
-美术生成、返修、审看与实装统一参照[全项目美术生成规范](./requirements/00_art/untitled_ArtGeneration.md)，具体尺寸和验收条件见对应专项规范。
+美术生成、返修、审看与实装统一参照[全项目美术生成规范](./requirements/00_art/nywm_ArtGeneration.md)，具体尺寸和验收条件见对应专项规范。
 
 ### 角色美术资源
 
-- 每次开始或恢复角色美术任务时，读完本文件后，必须先完整阅读并遵守最新版[《来年无我》角色美术资源规范](./requirements/08_characters/untitled_CharacterArt.md)。此要求适用于角色设定、像素绘制、换装、动画及角色图鉴的制作与审看。
+- 每次开始或恢复角色美术任务时，读完本文件后，必须先完整阅读并遵守最新版[《来年无我》角色美术资源规范](./requirements/08_characters/nywm_CharacterArt.md)。此要求适用于角色设定、像素绘制、换装、动画及角色图鉴的制作与审看。
 - 任务同时涉及故事或剧情时，还须按上节要求阅读故事大纲。改动完成后，对照角色美术资源规范中的「自行验收清单」复查相关项。
 
 ### 道具与装备美术
 
-- 《来年无我》的像素美术以[像素版装备图鉴](./requirements/06_items/atlas/untitled_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景各自沿用原有比例与视角。
-- 开始或恢复道具、装备图标、穿戴部件及相关图鉴的制作或审看时，先完整阅读[道具与装备像素美术规范](./requirements/06_items/untitled_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及角色换装时同时遵守角色美术资源规范。
+- 《来年无我》的像素美术以[像素版装备图鉴](./requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景各自沿用原有比例与视角。
+- 开始或恢复道具、装备图标、穿戴部件及相关图鉴的制作或审看时，先完整阅读[道具与装备像素美术规范](./requirements/06_items/nywm_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及角色换装时同时遵守角色美术资源规范。
 
 ## 二、强制要求
 
@@ -126,7 +126,7 @@ assets/
 
 1. 制作角色图鉴和帧表时，从工程根目录运行 `npm --prefix tools run characters`，输出到 [08_characters/](./requirements/08_characters/)。更新各章人物关系图时，运行 `node tools/characters/relations.cjs`，该工具读取离线角色图鉴。
 2. 修改地图或序幕美术后，运行 `npm --prefix tools run pack`（等同于 `node tools/pack.cjs`）。工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出圣所资源、底图、物件图集、碰撞数据和序幕插画。绘制工具位于 [tools/art/](./tools/art/)，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
-3. 只更新圣所时，运行 `npm --prefix tools run pack -- --sanctuary`。[圣所导出工具](./tools/art/sanctuary/pack.cjs)读取庭院源图、[角色帧表](./requirements/08_characters/sprites/)、[序章](./requirements/01_story/chapter00/untitled_Chapter00_Prologue.md)和[第一章](./requirements/01_story/chapter01/untitled_Chapter01.md)。角色帧表有变动时先完成角色导出。
+3. 只更新圣所时，运行 `npm --prefix tools run pack -- --sanctuary`。[圣所导出工具](./tools/art/sanctuary/pack.cjs)读取庭院源图、[角色帧表](./requirements/08_characters/sprites/)、[序章](./requirements/01_story/chapter00/nywm_Chapter00_Prologue.md)和[第一章](./requirements/01_story/chapter01/nywm_Chapter01.md)。角色帧表有变动时先完成角色导出。
 4. 更换配音母版后，运行 `npm --prefix tools run audio` 生成配乐、逐句音频、索引和[导出签名](./tools/audio/audio-export.json)。可用 `node tools/audio/export-audio.cjs` 并在首个参数指定 FFmpeg 可执行文件路径。更新音效参数后，同步修改[音效导出工具](./tools/audio/export-effects.cjs)并运行 `npm --prefix tools run effects`。
 5. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
 

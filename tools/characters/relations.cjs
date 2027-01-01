@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createCanvas, loadImage, GlobalFonts} = require('@napi-rs/canvas');
 const root = path.resolve(__dirname, '../../requirements');
-const html = fs.readFileSync(path.join(root,'08_characters','untitled_characters.html'),'utf8');
+const html = fs.readFileSync(path.join(root,'08_characters','nywm_characters.html'),'utf8');
 const records = JSON.parse(/^const people=(\[.*\]);/m.exec(html)[1]);
 const characters = new Map(records.map(p => [p.id,p]));
 const art = new Map();
@@ -363,10 +363,10 @@ function fortress(){
 }
 
 const chapters=[
-  ['chapter00/untitled_Chapter00_Prologue',harvest],
-  ['chapter01/untitled_Chapter01',vigil],
-  ['chapter02/untitled_Chapter02',crossing],
-  ['chapter03/untitled_Chapter03',fortress]
+  ['chapter00/nywm_Chapter00_Prologue',harvest],
+  ['chapter01/nywm_Chapter01',vigil],
+  ['chapter02/nywm_Chapter02',crossing],
+  ['chapter03/nywm_Chapter03',fortress]
 ];
 async function main(){
   const ids='king envoy pope sort tie boat weigher priest xix chant clerk grain lamp debtor young mother monk novice boy wave farmer pull lookout fork axe lid cobbler sister elder forge ferry wounded shell plaster portrait broad page towpath';

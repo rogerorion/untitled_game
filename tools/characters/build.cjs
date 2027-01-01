@@ -75,5 +75,5 @@ if(!process.argv.includes('--sheets')){
   const slots={DATA:JSON.stringify(sheets).replace(/</g,'\\u003c'),PIXELS:read('pixels.js'),LANDSCAPE:read('landscape.js'),VIEWER:read('viewer.js')};
   const html=read('atlas.html').replace(/\/\* ([A-Z]+) \*\//g,(_,slot)=>slots[slot]);
   new Function(html.split('<script>')[1].split('</script>')[0]);
-  fs.writeFileSync(path.join(docs,'untitled_characters.html'),html);
+  fs.writeFileSync(path.join(docs,'nywm_characters.html'),html);
 }

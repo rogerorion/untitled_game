@@ -89,6 +89,6 @@ async function cells(id) {
         .replace('/* ACTORS */',()=>read(path.join(__dirname,'actors.js')))
         .replace('/* STAGE */',()=>read(path.join(__dirname,'stage.js')))
         .replace('/* DATA */',()=>data);
-    fs.writeFileSync(path.join(documents,'untitled_characters_legacy.html'),content);
+    fs.writeFileSync(path.join(documents,'nywm_characters_legacy.html'),content);
     console.log('Verified 5 sheets and 125 strips. Compiled 38 roles, 40 looks, 6 groups.');
 })().catch(e=>{console.error(e);process.exitCode=1});

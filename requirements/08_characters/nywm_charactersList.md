@@ -1,8 +1,8 @@
 # 《来年无我》人物志 · 第七个荒年
 
-[角色美术资源规范](./untitled_CharacterArt.md) · [章节故事设计规范](../01_story/overview/untitled_ChapterStoryDesign.md) · [故事大纲](../01_story/overview/untitled_Story.md) · [场景与站位](../02_maps/untitled_MapDesign.md)
+[角色美术资源规范](./nywm_CharacterArt.md) · [章节故事设计规范](../01_story/overview/nywm_ChapterStoryDesign.md) · [故事大纲](../01_story/overview/nywm_Story.md) · [场景与站位](../02_maps/nywm_MapDesign.md)
 
-[序章《丰收祭》](../01_story/chapter00/untitled_Chapter00_Prologue.md) · [第一章《十九》](../01_story/chapter01/untitled_Chapter01.md) · [第二章《磨剑声》](../01_story/chapter02/untitled_Chapter02.md) · [第三章《无主之田》](../01_story/chapter03/untitled_Chapter03.md)
+[序章《丰收祭》](../01_story/chapter00/nywm_Chapter00_Prologue.md) · [第一章《十九》](../01_story/chapter01/nywm_Chapter01.md) · [第二章《磨剑声》](../01_story/chapter02/nywm_Chapter02.md) · [第三章《无主之田》](../01_story/chapter03/nywm_Chapter03.md)
 
 > 「昨天一天，在我跟前咽气的有五个人。要我在这儿刻，一个名字也刻不出来。」　——十九，旧渡口
 
@@ -698,7 +698,7 @@
 
 ## 美术与演出复用
 
-[离线人物图鉴](./untitled_characters.html)收录序章 39、第一章 30、第二章 25 项造型，共 **94 项**。同一人的不同阶段、回忆、转述、册页与备选造型分别计数。第三章关系图中的头像只用于辨认人物，尚未收录第三章的独立帧表。按章或按随身物件查找，切换静立、行走，拖动进度逐帧查看。双人对照按左侧角色的周期同步。图鉴内嵌图片，可单独复制打开。本版暂不演示标志动作。
+[离线人物图鉴](./nywm_characters.html)收录序章 39、第一章 30、第二章 25 项造型，共 **94 项**。同一人的不同阶段、回忆、转述、册页与备选造型分别计数。第三章关系图中的头像只用于辨认人物，尚未收录第三章的独立帧表。按章或按随身物件查找，切换静立、行走，拖动进度逐帧查看。双人对照按左侧角色的周期同步。图鉴内嵌图片，可单独复制打开。本版暂不演示标志动作。
 
 [全员总览](./sprites/roster.png)按名录顺序从左到右排列。[帧表索引](./sprites/index.json)记录每套造型的文件名、脚底定位点和循环毫秒数。透明 PNG 每格 128 × 128，首行静立、次行行走，每行 12 帧。报晓跪守、册中铁手套与末页、船棚湿像分别在年轻骑士、册中背影、雾中披甲人的资料内展开。序章至第三章的人物与场次对照本文开头的四篇正文，后续按定稿大纲查阅。[装束底稿](../../tools/characters/wardrobe.md)仅供查找衣型与部件。
 

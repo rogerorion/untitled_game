@@ -4,7 +4,7 @@
 
 用 Creator 打开本目录，从 [ChapterOne.scene](./assets/ChapterOne.scene) 预览。全游戏共用这个场景，由 [Journey.prefab](./assets/Prefabs/entry/Journey.prefab) 承载地图和界面。
 
-开始开发前请阅读[项目开发规范](./untitled_prj.md)。查找剧本、地图、系统设计和图鉴，请看[策划与设计索引](./requirements/README.md)。
+开始开发前请阅读[项目开发规范](./nywm_prj.md)。查找剧本、地图、系统设计和图鉴，请看[策划与设计索引](./requirements/README.md)。
 
 ## 工程目录结构
 
@@ -34,7 +34,7 @@ untitled_game/
 ├── package.json                Creator 工程名称、标识和引擎版本
 ├── tsconfig.json               游戏脚本的 TypeScript 配置
 ├── AGENTS.md                   Codex 任务入口
-└── untitled_prj.md             项目开发规范
+└── nywm_prj.md             项目开发规范
 ```
 
 **脚本与预制体按功能配对。** 例如，设置界面的脚本放在 [script/ui/settings/](./assets/script/ui/settings/)，对应预制体放在 [Prefabs/ui/settings/](./assets/Prefabs/ui/settings/)。移动已有 Cocos 资源时，通过 Creator 或项目 MCP 保留 UUID，并核对代码中的加载路径。
@@ -70,4 +70,4 @@ untitled_game/
 | `npm --prefix tools run audio` | 配乐、逐句配音、索引和[导出签名](./tools/audio/audio-export.json) |
 | `npm --prefix tools run effects` | 通用音效和圣所音效 |
 
-角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。回归检查和 Windows 调试步骤见[项目开发规范第五节](./untitled_prj.md)。
+角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。回归检查和 Windows 调试步骤见[项目开发规范第五节](./nywm_prj.md)。
