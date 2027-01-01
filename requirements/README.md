@@ -1,6 +1,6 @@
 # 《来年无我》策划与设计索引
 
-[工程首页](../README.md) · [项目开发规范](../nywm_prj.md) · [全项目美术生成规范](./00_art/nywm_ArtGeneration.md)
+[工程首页](../README.md) · [项目总规范](../nywm_prj.md) · [工程开发规范（实装与工程审查时阅读）](../nywm_Engineering.md) · [全项目美术生成规范](./00_art/nywm_ArtGeneration.md)
 
 ## 故事与章节
 

@@ -4,7 +4,7 @@
 
 用 Creator 打开本目录，从 [ChapterOne.scene](./assets/ChapterOne.scene) 预览。全游戏共用这个场景，由 [Journey.prefab](./assets/Prefabs/entry/Journey.prefab) 承载地图和界面。
 
-开始开发前请阅读[项目开发规范](./nywm_prj.md)。查找剧本、地图、系统设计和图鉴，请看[策划与设计索引](./requirements/README.md)。按任务查关联和修改影响可从 [AI 阅读导航](./ai/README.md)进入。
+每次开始或恢复任务先读[项目总规范](./nywm_prj.md)。实装、工程审查、构建或调试前再完整阅读[工程开发规范](./nywm_Engineering.md)。查找剧本、地图、系统设计和图鉴，请看[策划与设计索引](./requirements/README.md)。按任务查关联和修改影响可从 [AI 阅读导航](./ai/README.md)进入。
 
 ## 工程目录结构
 
@@ -37,7 +37,8 @@ untitled_game/
 ├── package.json                Creator 工程名称、标识和引擎版本
 ├── tsconfig.json               游戏脚本的 TypeScript 配置
 ├── AGENTS.md                   Codex 任务入口
-└── nywm_prj.md                 项目开发规范
+├── nywm_prj.md                 项目总规范与任务阅读指引
+└── nywm_Engineering.md         Cocos 工程开发规范
 ```
 
 **脚本与预制体按功能配对。** 例如，设置界面的脚本放在 [script/ui/settings/](./assets/script/ui/settings/)，对应预制体放在 [Prefabs/ui/settings/](./assets/Prefabs/ui/settings/)。移动已有 Cocos 资源时，通过 Creator 或项目 MCP 保留 UUID，并核对代码中的加载路径。
@@ -66,7 +67,7 @@ untitled_game/
 
 调整圣所庭院底图时，请修改[制作源图](./source-assets/art/sanctuary/court.png)。运行[圣所导出工具](./tools/art/sanctuary/pack.cjs)时，它会用源图覆盖[游戏中的副本](./assets/resources/sanctuary/court.png)。
 
-日常预览直接使用已导入的资源。首次使用 Node.js 工具时，在工程根目录执行 `npm ci --prefix tools`。角色图鉴工具要求 Node.js 22.2 或更高版本，配音导出需要 FFmpeg。
+日常预览直接使用已导入的资源。首次使用需要开发依赖的离线工具时，在工程根目录执行 `npm ci --prefix tools`。角色图鉴工具要求 Node.js 22.2 或更高版本，配音导出需要 FFmpeg。
 
 仅在对应素材发生变化时执行下列命令。导出会写入表中列出的文件或目录。
 
@@ -79,4 +80,4 @@ untitled_game/
 | `npm --prefix tools run audio` | 配乐、逐句配音、索引和[导出签名](./tools/audio/audio-export.json) |
 | `npm --prefix tools run effects` | 通用音效和圣所音效 |
 
-角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。回归检查和 Windows 调试步骤见[项目开发规范第五节](./nywm_prj.md)。
+角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。回归检查和 Windows 调试步骤见[工程开发规范第五节](./nywm_Engineering.md#五当前工程入口)。

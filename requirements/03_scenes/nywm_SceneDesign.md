@@ -27,10 +27,10 @@
 
 ### 资料分工
 
-- 开始或恢复任务时，先完整阅读[项目开发规范](../../nywm_prj.md)。涉及人物比例、造型或动画时，按[角色美术资源规范](../08_characters/nywm_CharacterArt.md)核对。
+- 开始或恢复任务时，先完整阅读[项目总规范](../../nywm_prj.md)。涉及人物比例、造型或动画时，按[角色美术资源规范](../08_characters/nywm_CharacterArt.md)核对。
 - 涉及叙事时，依次完整阅读[故事大纲](../01_story/overview/nywm_Story.md)和[章节故事设计规范](../01_story/overview/nywm_ChapterStoryDesign.md)，再查当章剧本。人物知道什么、物件何时出现、事件先后和选择后果以已确认的剧情为准。
 - [地图设计](../02_maps/nywm_MapDesign.md)决定相对位置、路线、通行与视线。总览用于认方向，详图用于排局部关系。图上的房屋数量、距离和占地均为示意。旧图只供追溯。
-- 若场地容不下已定动作，先调整占地、入口和镜头。涉及改变关键事件、分支或结局时，依项目规范处理。实际改动故事设计或剧本时，同步更新大纲中的 Mermaid 和[高清剧情流程图](../01_story/overview/nywm_Story.png)。
+- 若场地容不下已定动作，先调整占地、入口和镜头。涉及改变关键事件、分支或结局时，依[项目总规范](../../nywm_prj.md#二故事与剧情)处理。实际改动故事设计或剧本时，同步更新大纲中的 Mermaid 和[高清剧情流程图](../01_story/overview/nywm_Story.png)。
 
 ## 第二章　世界比例、像素精度与坐标体系
 
@@ -284,7 +284,7 @@
 
 1. 先核对主场景和已有预制体，使用 Cocos 编辑器或项目 MCP 工具建立可检查的层级。脚本和预制体分别放入 `assets/script/`、`assets/Prefabs/` 下对应功能目录。地图相关内容沿用 `map/`。
 2. 先保存结构，再编写并挂载组件，通过 `@property` 等现有绑定方式连接节点与资源。用用途清楚的名称区分门扇、屋顶和触发范围。保留原 UUID、嵌套引用、动画和对应 `.meta`。不得由启动脚本临时拼出整套关卡。
-3. 现有[离线导出工具](../../tools/pack.cjs)由 `tools/art/maps/` 的源数据导出底图、物件图集和 [MapData.ts](../../assets/script/map/MapData.ts)。例如 `street.png` 和 `streetProps.png` 对应同一区域。调整地图源内容后按项目规范运行 `node tools/pack.cjs`，复核图集裁切、容量、坐标、碰撞和寻路。新增高清素材先检查导出画布和图集能否容纳。
+3. 现有[离线导出工具](../../tools/pack.cjs)由 `tools/art/maps/` 的源数据导出底图、物件图集和 [MapData.ts](../../assets/script/map/MapData.ts)。例如 `street.png` 和 `streetProps.png` 对应同一区域。调整游戏地图源内容后按[工程开发规范](../../nywm_Engineering.md#资源更新)运行 `node tools/pack.cjs`，复核图集裁切、容量、坐标、碰撞和寻路。新增高清素材先检查导出画布和图集能否容纳。
 4. 同一物件的位置、外观与状态分别指定维护来源。已从图集放置的物件不能又在预制体中画一遍。修改源内容后再导出，避免直接改生成数据。运行时使用 Cocos 节点、组件和资源，禁止用 HTML Canvas 2D 绘制整帧或将整帧上传成单张纹理。
 
 ### 加载、退出与性能

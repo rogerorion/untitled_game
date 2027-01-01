@@ -6,6 +6,8 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const kb = 'ai/knowledge';
+const projectRules = ['AGENTS.md', 'nywm_prj.md', 'nywm_Engineering.md'];
+const standaloneDocs = new Set([...projectRules, 'ai/README.md'].map(file => file.toLowerCase()));
 const abs = file => path.join(root, file);
 const hash = data => createHash('sha256').update(data).digest('hex');
 const sorted = object => Object.fromEntries(Object.keys(object).sort().map(key => [key, object[key]]));
@@ -34,7 +36,7 @@ function role(file) {
     if (file.endsWith('-study.png')) return '动作特写';
     if (file.endsWith('/sprites/index.json')) return '帧表清单';
     if (file.includes('/sprites/')) return '帧表';
-    if (file === 'nywm_prj.md' || file === 'AGENTS.md') return '项目规则';
+    if (projectRules.includes(file)) return '项目规则';
     if (file.endsWith('/README.md')) return '目录';
     return file.endsWith('.md') ? '设计资料' : '配套资料';
 }
@@ -105,7 +107,7 @@ function scan() {
     // Scan both raw and authored content. Never walk generated files or review records.
     const sprites = 'requirements/08_characters/sprites/index.json';
     let spriteText;
-    for (const file of ['AGENTS.md', 'nywm_prj.md', ...materials, ...articles]) {
+    for (const file of [...projectRules, ...materials, ...articles]) {
         for (let dir = path.posix.dirname(file); dir !== '.'; dir = path.posix.dirname(dir)) {
             directories.add(dir);
         }
@@ -162,7 +164,7 @@ function scan() {
             if (refs[target].at(-1) !== from) refs[target].push(from);
             // On Windows existsSync alone would accept a wrong-case link with no digest.
             const indexed = /^(requirements|ai\/knowledge\/(entities|topics))(\/|$)/i.test(file) ||
-                /^(ai\/README\.md|AGENTS\.md|nywm_prj\.md)$/i.test(file);
+                standaloneDocs.has(file.toLowerCase());
             const exists = indexed ? (docs.has(file) || Object.hasOwn(sources, file) || directories.has(file))
                 : fs.existsSync(abs(file));
             if (!exists ||

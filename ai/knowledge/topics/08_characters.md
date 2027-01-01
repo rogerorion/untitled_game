@@ -2,7 +2,7 @@
 
 **检索词** 人物志、角色、人物关系、身份揭示、角色图鉴、六组模型、换装、伤侧、动画、帧表、守夜礼、半拍、群演
 
-开始或恢复角色美术任务时，读完[项目规范](../../../nywm_prj.md)先完整读[角色美术资源规范](../../../requirements/08_characters/nywm_CharacterArt.md)。涉及剧情还要依次完整读[故事大纲](../../../requirements/01_story/overview/nywm_Story.md)与[章节设计规范](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)，核对定稿剧本。美术工作还须遵守[全项目规范](../../../requirements/00_art/nywm_ArtGeneration.md)。换装、装备制作或审看另读[装备美术规范](../../../requirements/06_items/nywm_EquipmentArt.md)，打开[定稿图鉴](../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)。
+开始或恢复角色美术任务时，读完[项目总规范](../../../nywm_prj.md)先完整读[角色美术资源规范](../../../requirements/08_characters/nywm_CharacterArt.md)。涉及剧情还要依次完整读[故事大纲](../../../requirements/01_story/overview/nywm_Story.md)与[章节设计规范](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)，核对定稿剧本。美术工作还须遵守[全项目规范](../../../requirements/00_art/nywm_ArtGeneration.md)。换装、装备制作或审看另读[装备美术规范](../../../requirements/06_items/nywm_EquipmentArt.md)，打开[定稿图鉴](../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)。
 
 ## 按章节查身份与状态（含剧透）
 
@@ -34,4 +34,4 @@
 
 [离线图鉴](../../../requirements/08_characters/nywm_characters.html)对照[全身](../../../requirements/08_characters/sprites/roster.png)、[头像](../../../requirements/08_characters/sprites/faces.png)和[帧表索引](../../../requirements/08_characters/sprites/index.json)。当前索引覆盖序章至第二章 39、30、25 项，合计 94 套造型，同人可占多项。每格 128 × 128，脚点 (64, 105)，首行 idle、次行 walk，每行 12 帧，毫秒值为整轮周期。标志动作及[第三章关系图](../../../requirements/01_story/chapter03/nywm_Chapter03_Relations.png)里的头像不能算作已交付的第三章独立帧表。
 
-人物、造型或动作变更时，核对[人物志的审看要求](../../../requirements/08_characters/nywm_charactersList.md#review)、图鉴、各章关系图和实际使用该帧的场景。按项目规范第五节先导出角色再更新相关关系图或圣所资源。若同时改动剧本或故事设计，还须同步大纲流程图和 PNG。
+人物、造型或动作变更时，核对[人物志的审看要求](../../../requirements/08_characters/nywm_charactersList.md#review)、图鉴、各章关系图和实际使用该帧的场景。离线制作时先导出角色，再更新相关关系图。若需同步到游戏，再按[工程开发规范](../../../nywm_Engineering.md#资源更新)更新圣所资源。若同时改动剧本或故事设计，还须同步大纲流程图和 PNG。
