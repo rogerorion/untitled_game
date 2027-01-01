@@ -22,9 +22,13 @@
 | 时点 | 手中与身上 | 交接后要保留的事实 |
 | --- | --- | --- |
 | [序章](../01_Story/untitled_Chapter00_Prologue.md)至[第一章](../01_Story/untitled_Chapter01.md) | 母亲放长的 [C01](./untitled_ItemCatalog.md#c01) 领内有浅色斜针。[A01](./untitled_ItemCatalog.md#a01) 由入伍时领得。[Q01](./untitled_ItemCatalog.md#q01) 夹在 [Q02](./untitled_ItemCatalog.md#q02) | 旁人借披风能看到针脚，不能替代同乡的辨认。旧回执有梯子画，和当场领到的新回执分开 |
-| 报晓至西祭台 | 先收 [Q03](./untitled_ItemCatalog.md#q03)，再领 [Q04](./untitled_ItemCatalog.md#q04)，南堤接 [Q06](./untitled_ItemCatalog.md#q06)。[B01](./untitled_ItemCatalog.md#b01) 左肩挨斧。最后才收 [Q05](./untitled_ItemCatalog.md#q05) | 灰布册先只见封题。祭台上借 [T01](./untitled_ItemCatalog.md#t01) 看两卷缺角印，三笔「待核」写在自己的功绩簿。干靴证词由十九另写 |
-| [第二章](../01_Story/untitled_Chapter02.md) | 左肩甲被撬开垫布。佩剑连鞘靠树，十九右手用 [W18](./untitled_ItemCatalog.md#w18)，老人用 [W17](./untitled_ItemCatalog.md#w17)。老人收回两把练习剑，十九取回自己的剑 | 到渡口仍用自己的剑。右手套破、右食指根包扎，不影响右拇指蘸墨。背上是 [Q09](./untitled_ItemCatalog.md#q09) 捆着的 [Q08](./untitled_ItemCatalog.md#q08)，不增加一件身甲 |
-| [第三章](../01_Story/untitled_Chapter03.md) | 铁匠查验后把肩片还给十九。方楼接收 [Q03](./untitled_ItemCatalog.md#q03)，楼下对 [Q10](./untitled_ItemCatalog.md#q10)、[Q11](./untitled_ItemCatalog.md#q11) | 功绩簿仍在手。第三笔墨尾一致，手写证词未复制。收好 [Q12](./untitled_ItemCatalog.md#q12)，没寄信、没按印、没领田 |
+| 报晓至西祭台 | 先收 [Q03](./untitled_ItemCatalog.md#q03)，再领 [Q04](./untitled_ItemCatalog.md#q04)，南堤接 [Q06](./untitled_ItemCatalog.md#q06)。[B01](./untitled_ItemCatalog.md#b01) 左肩挨斧。最后才收 [Q05](./untitled_ItemCatalog.md#q05) | 灰布册先只见封题。点亮祭台的 [T01](./untitled_ItemCatalog.md#t01)，功绩簿自现三笔「待核」。十九补写干靴证词，再用佩剑割开油布细线，比对两卷令的缺角 |
+| 第二章 · 搬运到出村 | 十九将 [Q04](./untitled_ItemCatalog.md#q04) 与 [Q05](./untitled_ItemCatalog.md#q05) 一同裹回油布，带走自己的功绩簿。祭台 [T01](./untitled_ItemCatalog.md#t01) 先照肩甲，第一人入右仓后十九折返取灯，置于仓门槛 | 认人、闩门后，十九提灯，四十二从祭台取回长包袱。坡顶吹熄，离林时灯挂在十九腰间，余油随灯 |
+| [第二章](../01_Story/untitled_Chapter02.md) · 林中与渡口 | 左肩甲被撬开垫布。佩剑连鞘靠树，十九右手用 [W18](./untitled_ItemCatalog.md#w18)，老人用 [W17](./untitled_ItemCatalog.md#w17)。老人收回两把练习剑，十九取回自己的剑 | 到渡口仍用自己的剑。右手套破、右食指根包扎，不影响右拇指蘸墨。背上是 [Q09](./untitled_ItemCatalog.md#q09) 捆着的 [Q08](./untitled_ItemCatalog.md#q08)，不增加一件身甲 |
+| [第三章](../01_Story/untitled_Chapter03.md) · 进堡 | 老铁匠解下 [Q09](./untitled_ItemCatalog.md#q09) 查验 [Q08](./untitled_ItemCatalog.md#q08)，合模后归还原件，回到炉棚用原皮条捆好 | 夜宿时肩片靠床脚、皮条进靴筒。次晨仍用这根皮条捆好肩片，带下山 |
+| 第三章 · 交差 | 午后将 [Q03](./untitled_ItemCatalog.md#q03) 交到顶层，和 [Q82](./untitled_ItemCatalog.md#q82) 同封进 [T19](./untitled_ItemCatalog.md#t19)。天擦黑才把 [Q04](./untitled_ItemCatalog.md#q04) 单独交给底层书记官，[Q05](./untitled_ItemCatalog.md#q05) 重新裹好 | 十九帮忙收紧绳结，未带走皮筒或副本。楼下先听经过，次晨才对账 |
+| 第三章 · 对账 | 并排核对 [Q02](./untitled_ItemCatalog.md#q02) 与 [Q10](./untitled_ItemCatalog.md#q10)。十九亲手在底册补抄证词，改成前天的日期，签「十九」。[Q11](./untitled_ItemCatalog.md#q11) 只在案上看 | 纸边 [Q12](./untitled_ItemCatalog.md#q12) 先夹在功绩簿，离楼前抽出，对折两次，和旧令一起裹进油布。右拇指沾墨，三处留印栏仍空着 |
+| 第三章 · 回到旧渡口 | 十九仍带 [Q01](./untitled_ItemCatalog.md#q01)、[Q02](./untitled_ItemCatalog.md#q02)、[Q05](./untitled_ItemCatalog.md#q05)、[Q06](./untitled_ItemCatalog.md#q06)、[Q08](./untitled_ItemCatalog.md#q08)、[Q09](./untitled_ItemCatalog.md#q09)、[Q12](./untitled_ItemCatalog.md#q12)。洗右拇指时避开食指上的布 | 证词已签，三户未销账。未领田、未寄信。请后生捎的是口信，旧卷和纸条都没交出去 |
 | 第四至五章 | 出示旧令，写 [Q15](./untitled_ItemCatalog.md#q15)。取出小袋给祭司试麦，余种照旧系结。另寄 [Q72](./untitled_ItemCatalog.md#q72)，取得 [Q22](./untitled_ItemCatalog.md#q22) | 盖印的 [Q21](./untitled_ItemCatalog.md#q21) 托莉妲带回。纸边仍随身。不能由回执推断母亲收到了信 |
 | 第六至九章，王城 | 保留铜徽。第七章受命领河防后才加 [A02](./untitled_ItemCatalog.md#a02)，奉命查 [Q33](./untitled_ItemCatalog.md#q33) 王家箭镞。第九章以 [Q62](./untitled_ItemCatalog.md#q62) 领粮册辨车夫，截下军械后获提名 | 肩绶作指挥衣装标识。若放进饰物格，铜徽仍由本人保管。提名时没有 [A08](./untitled_ItemCatalog.md#a08) |
 | 第六至九章，南渠 | 铜徽留在 [Q26](./untitled_ItemCatalog.md#q26) 所在绞盘。穿旧甲引敌，祖母收剑，开春还剑。领队时取得 [Q37](./untitled_ItemCatalog.md#q37) | 墙头 [Q71](./untitled_ItemCatalog.md#q71) 遮住汤碗。劳作期间不能拔剑或把他人佩剑自动补入。还剑沿用原剑状态。衣装再变也不能还原铜徽 |
@@ -40,19 +44,25 @@
 | 人物 | 独有物件与来处 | 本人用法、旁人可知与去向 |
 | --- | --- | --- |
 | 村尾母子 | [Q68](./untitled_ItemCatalog.md#q68) 小灯与门钩 | 母亲托起儿子的手挂灯。灯留村尾，不并入十九在祭台提走的油灯 |
+| 借桶人与新婚夫妇 | 带白月牙的酒桶、小锤 | 酒桶从街上滚到新郎面前，次年在村尾门口，第七年在磨坊接雨。借桶人仍带小锤来紧铁箍 |
+| 替兄服役的庄稼人 | 征粮名册、船上抛下的纤绳 | 丰收祭次日清晨按在哥哥的户名下，随队下水。名册归祭司、绳归船，不能据此认定已经销账 |
 | 挑穗祭司与白眉老农 | [Q65](./untitled_ItemCatalog.md#q65) 精选初穗、[Q06](./untitled_ItemCatalog.md#q06) 随手抓的小袋 | 前者送去宣告年成，后者由十九转脸后从瓦罐里抓取。来历差异须保留 |
-| 点名书记官 | [Q86](./untitled_ItemCatalog.md#q86) 点名册、[Q87](./untitled_ItemCatalog.md#q87) 告示、[Q04](./untitled_ItemCatalog.md#q04) 新令 | 记下「守满一夜」，再宣读封赏延后。簿册和告示留在圣所。新令交给十九，到西祭台才看出 [Q58](./untitled_ItemCatalog.md#q58) 的印缺相同 |
-| 年轻骑士 | 同款 [H01](./untitled_ItemCatalog.md#h01) 与灰布 [Q03](./untitled_ItemCatalog.md#q03) | 十九替他合盔。抬走时掉册，不能靠物品名揭示番号。十九带册去山堡，不能据此领他的功绩 |
-| 阶下老兵 | 垫膝布 [M02](./untitled_ItemCatalog.md#m02)、割绳小刀 [T08](./untitled_ItemCatalog.md#t08)、[Q51](./untitled_ItemCatalog.md#q51) | 报晓扣臂拉人。圣骑士第十三章递刀求解种绳，十九割扣车缆绳。老兵扣住的是左臂 |
+| 点名书记官 | [Q86](./untitled_ItemCatalog.md#q86) 点名册、[Q87](./untitled_ItemCatalog.md#q87) 告示、[Q04](./untitled_ItemCatalog.md#q04) 新令 | 问清发现时刻，记下「守满一夜」，再宣读封赏延后。簿册和告示留在圣所。新令交给十九，到西祭台才看出 [Q58](./untitled_ItemCatalog.md#q58) 的印缺相同 |
+| 年轻骑士 | 同款 [H01](./untitled_ItemCatalog.md#h01) 与灰布 [Q03](./untitled_ItemCatalog.md#q03) | 序章先摆好两块垫布，第一章摊宽。十九替他合盔。抬走时册子掉在垫布上，不能靠物品名揭示番号。十九带册去山堡，不能据此领他的功绩 |
+| 阶下老兵 | 垫膝布 [M02](./untitled_ItemCatalog.md#m02)、割绳小刀 [T08](./untitled_ItemCatalog.md#t08)、[Q51](./untitled_ItemCatalog.md#q51) | 报晓扣住十九的右小臂拉他起身。圣骑士第十三章递刀求解种绳，十九割扣车缆绳。这次老兵扣住的是十九左臂 |
 | 村口望风人 | 麻衫里另一枚 [A01](./untitled_ItemCatalog.md#a01) | 病死，四十二翻看后放回胸前。第四章才认出是北仓女孩的父亲，不能捡走补十九的徽 |
 | 持叉人、持斧人 | [W04](./untitled_ItemCatalog.md#w04) 守豁口、[W05](./untitled_ItemCatalog.md#w05) 劈左肩 | 第四章由老农辨出石井与南磨。能拾同款农具不等于知道姓名。斧手耸肩是给船家的口信依据 |
 | 守门人 | 左 [W07](./untitled_ItemCatalog.md#w07)、右 [W06](./untitled_ItemCatalog.md#w06)、怀中 [Q05](./untitled_ItemCatalog.md#q05) | 推开布条，十九不扣绷带。还礼后交旧令。第四章莉妲才认出父亲奥伦的指印。他替北仓抵债，和望风人分开 |
 | 北仓女孩、鞋匠与祖母 | [Q07](./untitled_ItemCatalog.md#q07)、[T18](./untitled_ItemCatalog.md#t18)、[Q37](./untitled_ItemCatalog.md#q37) | 小鞋留晾场，第四章鞋匠在旧皮上描脚。祖母在义军线交木桩，在圣骑士线推回 [Q49](./untitled_ItemCatalog.md#q49)。不可用小鞋直接确立继承 |
 | 磨剑老人 | [B11](./untitled_ItemCatalog.md#b11) 右肩旧凹、[C06](./untitled_ItemCatalog.md#c06)、[T04](./untitled_ItemCatalog.md#t04)、[W17](./untitled_ItemCatalog.md#w17)、[W18](./untitled_ItemCatalog.md#w18) | 先认四十二，临别才知安东。右肩旧铁比完扣回。自磨钝的长剑去皮条后沉河，儿时捞来的短剑仍包好。十九借剑不会获得低头半拍的习惯 |
-| 赤脚船家 | [T12](./untitled_ItemCatalog.md#t12) 短篙、[Q83](./untitled_ItemCatalog.md#q83) 所对应的旧渡规矩 | 先问死者的小事再捎口信。过期放行条不能绕过禁渡。船上工具归船，不能靠它取得见证人名单 |
-| 雾中披甲人 | [Q88](./untitled_ItemCatalog.md#q88)、[Q70](./untitled_ItemCatalog.md#q70)、[Q08](./untitled_ItemCatalog.md#q08) 与 [Q81](./untitled_ItemCatalog.md#q81) 的相似处 | 撞落头盔后才展示石膏。右臂折断，长剑入河。湿像岔尖塌陷，旧铁有磨痕，右肩新片没有。仅新片随十九走，不说明为何能动 |
-| 老铁匠、学徒与伤兵 | 左手 [Q13](./untitled_ItemCatalog.md#q13)、[Q66](./untitled_ItemCatalog.md#q66)、模子 | 老铁匠查肩片、还原物。学徒把活扣从腕底移到拇指根。伤兵用右手或牙齿松开缰绳。铁手不作通用手甲或十九的替代肢体 |
-| 方楼年轻人、楼下书记官 | 上楼 [Q82](./untitled_ItemCatalog.md#q82) 与 [T19](./untitled_ItemCatalog.md#t19)，下楼 [A06](./untitled_ItemCatalog.md#a06) 与 [Q10](./untitled_ItemCatalog.md#q10) | 一人按番号核报功，一人按田核债。[Q14](./untitled_ItemCatalog.md#q14) 证明四十二已经免役，不能凭战功记录推断本人在场 |
+| 赤脚后生 | 船上的长篙、挑脚刺的小刀、[Q83](./untitled_ItemCatalog.md#q83) 所涉旧例 | 第二章问死者习惯，去南渠传死讯。第三章在后船挑刺，听十九改托口信。船具和小刀都不交给十九 |
+| 前船船家 | 跳板、垫石 | 回访时指明南渡口能过大车。与后船分开，未接到捎信的委托 |
+| 雾中披甲人 | [Q88](./untitled_ItemCatalog.md#q88)、[Q70](./untitled_ItemCatalog.md#q70)、[Q08](./untitled_ItemCatalog.md#q08) 与 [Q81](./untitled_ItemCatalog.md#q81) 的相似处 | 长剑先落水，头盔撞落后才露出石膏，随后右臂被砸断。湿像岔尖塌陷，旧铁有磨痕，右肩新片没有。仅新片随十九走，不说明为何能动 |
+| 老铁匠 | 墙上的 [Q66](./untitled_ItemCatalog.md#q66)、[Q81](./untitled_ItemCatalog.md#q81) 模匣与小冲子 | 右肩片扣模，冲子岔尖合进凹痕。十九试过还给铁匠，冲子回匣，模房上锁。免役文书 [Q14](./untitled_ItemCatalog.md#q14) 只见领讫记录 |
+| 学徒与伤兵 | 左手 [Q13](./untitled_ItemCatalog.md#q13)、左靴、缰绳、借来的 [T11](./untitled_ItemCatalog.md#t11) | 夜里移活扣、挂缰绳。次晨真摔后伤兵用右手解扣，另一次用牙。左靴加厚后能站平。伤兵在凸砖写字、还炭条，铁手仍归本人 |
+| 方楼年轻人 | [Q03](./untitled_ItemCatalog.md#q03)、[Q82](./untitled_ItemCatalog.md#q82) 与 [T19](./untitled_ItemCatalog.md#t19) | 在末页背面填番号，封筒待上送。战报能证明以谁的番号报功，不能证明安东本人押车 |
+| 山堡书记官 | [A06](./untitled_ItemCatalog.md#a06)、[Q04](./untitled_ItemCatalog.md#q04)、[Q10](./untitled_ItemCatalog.md#q10)、[Q11](./untitled_ItemCatalog.md#q11) | 持有本次追捕令。另纸记望风人，递笔让十九补抄干靴证词。未改「再无后人」，未发地契 |
+| 纤夫与母亲 | 盖印凭据、两双草鞋 | 纤夫折返要书记官再说一遍。母亲听到儿子那笔债划掉才递鞋。凭据由纤夫带走 |
 
 <a id="river"></a>
 

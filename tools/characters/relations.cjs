@@ -166,8 +166,8 @@ function fields(x,y){
   }
   c.restore();
 }
-// Chapter 3 has no animation sheets. Use the atlas's portrait renderer for these
-// four diagram-only faces and keep them separate from the playable roster.
+// Diagram-only faces for the mountain fort use the atlas portrait renderer.
+// They do not create character records or animation sheets.
 function workshopFaces(){
   const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
   const {portraitFace,portraits,dyes}=new Function(
@@ -177,7 +177,9 @@ function workshopFaces(){
     ['apprentice',[8,6,3,23,2,13,4,'bright','stub','part','honey'],'boots','curls','rust','umber',-1],
     ['rider',[11,10,5,26,-1,13,5,'soft','block','crook','sun','short'],'soot','band','ash','blue',1],
     ['registrar',[8,6,3,26,-2,14,4,'down','blade','thin','pale'],'soot','crop','plum','bone',1],
-    ['scribe',[9,8,5,25,0,13,5,'heavy','straight','press','worn','trim'],'ash','bald','umber','flax',0]
+    ['scribe',[9,8,5,25,0,13,5,'heavy','straight','press','worn','trim'],'ash','bald','umber','flax',0],
+    ['towman',[10,8,4,25,2,13,4,'deep','straight','part','sun','patch'],'boots','crop','flax','moss',-1],
+    ['towMother',[9,7,3,25,-3,13,4,'soft','straight','smile','worn'],'ash','wrap','plum','umber',1]
   ];
   for(const [id,features,hair,style,trim,coat,brow] of specs){
     portraits[id]=features;
@@ -234,14 +236,14 @@ function harvest(){
     '「我去的话，几时能回来？」','村尾女人 · 征粮车前');
   horizontal(880,532,295,gold,'交付诏书');
   horizontal(532,185,295,gold,'呈交盖印');
-  horizontal(1575,1228,295,bond,'送来新麦','to',68,96);
+  horizontal(1575,1228,295,bond,'送穗到西岸','to',68,96);
   horizontal(1228,880,295,bond,'献上麦束','to',96,68);
   link([[824,335],[581,581]],gold,'派往乡间',691,470);
   horizontal(185,532,630,gold,'一同征粮','none');
   vertical(185,630,1010,gold,'称量麦种');
   link([[481,674],[236,966]],gold,'告知抵债办法',335,849);
   link([[583,674],[828,965]],gold,'登记手印',684,795);
-  link([[1575,562],[1575,478],[1040,478],[957,541]],gold,'点名列队',1254,478);
+  link([[1575,562],[1575,478],[1040,478],[957,541]],gold,'新兵之后点到十九',1254,478);
   horizontal(1228,880,630,bond,'领祷','to',69,124);
   horizontal(1228,1575,630,bond,'同在圣所','none');
   link([[978,701],[1173,968]],kin,'童年回忆',1090,855,'none');
@@ -251,12 +253,12 @@ function harvest(){
   node(532,295,'envoy','递诏侍从','从西岸赶往王宫',gold);
   node(880,295,'pope','教皇','举起新麦，宣告丰收',gold);
   duo(1228,295,'sort','tie','两名祭司','挑出饱满的穗子，重新扎束',bond);
-  node(1575,295,'boat','送穗船工','雨停后扶起压弯的麦穗',bond);
+  node(1575,295,'boat','送穗船工','扶直麦穗，靠岸递给祭司',bond);
   node(185,630,'weigher','掌秤人','到门前才报征额',gold);
   node(532,630,'priest','乡间祭司','登记各户欠粮',gold);
   hero('xix','守夜人 · 第七次跪上石阶');
   node(1228,630,'chant','献麦祭司','把一小捧麦粒投入祭火',gold);
-  node(1575,630,'clerk','点名书记官','听到应答才往下念',gold);
+  node(1575,630,'clerk','点名书记官','按番号点名，骑士依次跪下',gold);
   node(185,1010,'grain','村尾女人','松手交出最后半袋麦种',kin);
   node(880,1010,'debtor','庄稼人','替卧病的哥哥拉纤抵债',gold);
   node(532,1010,'lamp','挂灯男孩','母亲托起他的胳膊挂灯',kin);
@@ -279,15 +281,15 @@ function vigil(){
   link([[972,706],[1082,959]],foe,'斧劈左肩甲',1047,878,'both');
   link([[993,674],[1378,864],[1560,864],[1560,941]],foe,'临终互行守夜礼',1250,800,'both');
   horizontal(635,1125,1010,foe,'一起守住西栅','none');
-  horizontal(1125,1560,1010,foe,'为车队争取时间','none');
+  horizontal(1125,1560,1010,foe,'等那辆车走远','none');
   duo(200,295,'monk','novice','两名修士','一人托肩，一人抬脚',bond);
-  node(635,295,'boy','年轻骑士','报晓时已经去世',bond);
+  node(635,295,'boy','年轻骑士','报晓后才发现已死',bond);
   node(1125,295,'clerk','点名书记官','登记追捕差事',gold);
   node(1560,295,'order','教会骑士院','实收不足，整队再等一年',gold);
   node(185,630,'wave','扶车把的妇人','老农回头时，她连连摆手',bond);
   node(522,630,'farmer','白眉老农','想知道荒村究竟算不算丰收',bond);
   hero('xix','奉命追捕，杀死三人');
-  node(1430,630,'pull','阶下老兵','扣住十九的右小臂，后仰发力',bond);
+  node(1430,630,'pull','阶下老兵','后仰拉起十九，两人相扶进廊',bond);
   node(200,1010,'lookout','望风人','高热病死，衣领里藏着铜徽',clue);
   node(635,1010,'fork','持叉人','请十九作证，南堤已修好',foe);
   node(1125,1010,'axe','持斧人','听见车轮停住，肩膀也跟着使劲',foe);
@@ -304,7 +306,7 @@ function crossing(){
   horizontal(880,532,630,bond,'托传死讯','to',124);
   horizontal(532,185,630,bond,'上南渠找他');
   horizontal(880,1228,630,foe,'交锋','both',124);
-  vertical(1228,295,630,clue,'三招相同');
+  vertical(1228,295,630,clue,'同样三招，少了半拍');
   horizontal(1228,1575,630,clue,'右肩斜凹相同','none');
   link([[1288,326],[1420,382],[1525,583]],clue,'嘴角深沟相同',1481,498,'none',true);
   link([[777,691],[655,831],[511,871],[185,871],[185,941]],bond,'和老人合力安置',415,871);
@@ -315,11 +317,11 @@ function crossing(){
   link([[1288,663],[1410,760],[1528,962]],clue,'凹痕分岔相同',1440,858,'none',true);
   duo(185,295,'cobbler','sister','父亲与妹妹','父亲做鞋，哥哥给妹妹缝钱袋',kin);
   node(532,295,'boy','年轻骑士','十九还不知道他的姓名',kin);
-  node(1228,295,'elder','磨剑老人','番号四十二，本名安东',bond);
+  node(1228,295,'elder','磨剑老人','番号四十二，临别报出本名安东',bond);
   node(1575,295,'forge','西山老铁匠','老人指点十九去找他问甲',bond);
   node(185,630,'farmer','白眉老农','十九请他回荒村认人',bond);
   node(532,630,'ferry','赤脚后生','追问死者生前的习惯',bond);
-  hero('wounded','左肩负伤 · 受托送待核册');
+  hero('wounded','右手包扎，背着右肩片上山');
   node(1228,630,'shell','雾中披甲人','出剑前不低头',foe);
   node(1575,630,'plaster','湿石膏像','眼睛未刻开，始终留在架上',clue);
   duo(185,1010,'lookout','lid','望风人、守门人','一人戴铜徽，一人还了守夜礼',bond);
@@ -328,34 +330,36 @@ function crossing(){
   node(1575,1010,'page','末页半身像','右肩斜凹的窄端分了岔',clue);
 }
 function fortress(){
-  backdrop('第三章　无主之田',[[gold,'军令与报功'],[bond,'师徒与托付'],[kin,'亲人与故交'],[clue,'查证与线索']],
-    '「能把这四个字改一改么？」「改成什么？」「写我没见着。」','十九与书记官 · 方楼');
+  backdrop('第三章　无主之田',[[gold,'报功与核账'],[bond,'师徒与托付'],[kin,'亲人与故交'],[clue,'查证与线索']],
+    '「能把这四个字改一改么？」「改成什么？」「写我没见着。」','十九与山堡书记官 · 方楼');
   horizontal(532,185,295,bond,'改装铁手活扣');
-  horizontal(880,532,295,bond,'带徒弟离堡');
+  horizontal(880,532,295,bond,'连夜带徒弟离堡');
   horizontal(1228,880,295,gold,'命人照模制甲');
-  horizontal(1575,1228,295,gold,'上报战功');
+  horizontal(1575,1228,295,gold,'核报战功');
   link([[880,509],[880,444]],bond,'请他辨甲',880,477);
   link([[778,568],[581,487],[185,487],[185,445]],bond,'牵缰绳试铁手',391,487);
   link([[981,567],[1166,482],[1575,482],[1575,445]],gold,'交出待核册',1377,482);
   link([[1635,333],[1710,372],[1710,630],[1500,630]],clue,'按战报填番号',1625,542,'none',true);
   horizontal(880,1430,630,kin,'隐瞒老友去向','none',124);
-  horizontal(880,330,630,kin,'给母亲写信','to',124);
-  link([[782,700],[583,965]],bond,'托他打听生还者',648,895);
+  horizontal(880,330,630,kin,'家书写了，未寄','none',124);
+  link([[782,700],[583,965]],bond,'改托他捎话',648,895);
   horizontal(532,185,1010,bond,'已捎去死讯');
   link([[1179,964],[982,700]],gold,'请他核实有无后人',1136,900);
-  horizontal(1228,1575,1010,clue,'按田登记役债','none');
-  node(185,295,'rider','伤兵','左手与左膝以下装着铁制部件',bond);
+  horizontal(1228,880,1010,clue,'按田核债','none');
+  horizontal(1228,1575,1010,gold,'告知已销账','to',69,96);
+  node(185,295,'rider','伤兵','跌倒拨扣，再试用牙咬开',bond);
   node(532,295,'apprentice','学徒','把活扣从腕底移到拇指根',bond);
   node(880,295,'forge','西山老铁匠','认出自己打的右肩甲',bond);
   node(1228,295,'order','教会骑士院','仍以退役骑士的模子订甲',gold);
-  node(1575,295,'registrar','方楼年轻人','在画像背面填番号',gold);
-  node(330,630,'mother','十九的母亲','纸条上只写了「娘，田有了」',kin);
-  hero('towpath','想起小鞋，暂缓按印');
+  node(1575,295,'registrar','方楼年轻人','将待核册与战报一同封筒',gold);
+  node(330,630,'mother','十九的母亲','纸边写着「娘，田有了。」',kin);
+  hero('towpath','暂缓按印，愿去南渡口等人');
   node(1430,630,'elder','安东 · 四十二','前年已免役，今年仍在战报上',kin);
   node(185,1010,'farmer','白眉老农','领着乡亲回荒村认人',bond);
-  node(532,1010,'ferry','赤脚后生','十九请他再给逃出去的人捎句话',bond);
-  node(1228,1010,'scribe','山堡书记官','出示底册，许下北仓的田',gold);
-  node(1575,1010,'fields','石井、南磨、北仓','三户是否还有后人，尚未查明',clue);
+  node(532,1010,'ferry','赤脚后生','追问「又去告诉谁？」',bond);
+  node(880,1010,'fields','石井、南磨、北仓','三户未销账，三处指印仍空着',clue);
+  node(1228,1010,'scribe','山堡书记官','给十九看田图，尚未拨田',gold);
+  duo(1575,1010,'towman','towMother','纤夫与母亲','听见账已划掉，母子并肩换鞋',kin);
 }
 
 const chapters=[
