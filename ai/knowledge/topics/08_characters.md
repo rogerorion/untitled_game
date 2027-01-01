@@ -1,0 +1,37 @@
+# 人物志、角色美术与动作
+
+**检索词** 人物志、角色、人物关系、身份揭示、角色图鉴、六组模型、换装、伤侧、动画、帧表、守夜礼、半拍、群演
+
+开始或恢复角色美术任务时，读完[项目规范](../../../nywm_prj.md)先完整读[角色美术资源规范](../../../requirements/08_characters/nywm_CharacterArt.md)。涉及剧情还要依次完整读[故事大纲](../../../requirements/01_story/overview/nywm_Story.md)与[章节设计规范](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)，核对定稿剧本。美术工作还须遵守[全项目规范](../../../requirements/00_art/nywm_ArtGeneration.md)。换装、装备制作或审看另读[装备美术规范](../../../requirements/06_items/nywm_EquipmentArt.md)，打开[定稿图鉴](../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)。
+
+## 按章节查身份与状态（含剧透）
+
+[分章人物志](../../../requirements/08_characters/nywm_charactersList.md#cast-index)按首次可辨认的场面编排。试声、造型建议与备选群演供制作参考。图鉴收录回忆、转述和册页，不证明真人在场。档案名、检索词仅供查找。台词、物品说明、头像按玩家此时所知命名。
+
+| 时点 | 身份与复查入口 |
+| --- | --- |
+| [序章](../../../requirements/01_story/chapter00/nywm_Chapter00_Prologue.md)至[第一章](../../../requirements/01_story/chapter01/nywm_Chapter01.md) | [十九](../entities/characters/xix.md)与[年轻骑士](../entities/characters/boy.md)跨报幕仍并肩跪守。报晓后才发现新兵死亡。[阶下老兵](../entities/characters/pull.md)扣臂拉起十九。[白眉老农](../entities/characters/farmer.md)托种。村里只用[荒村四人](../../../requirements/08_characters/nywm_charactersList.md#village-cast)当时的称呼 |
+| [第二章](../../../requirements/01_story/chapter02/nywm_Chapter02.md) | [磨剑老人](../entities/characters/anton.md)先被认作四十二，临别报本名。把他、[雾中披甲人](../entities/characters/shell.md)、船棚湿像分开。看[三招](../../../requirements/08_characters/nywm_charactersList.md#duel)时从蹬地后比剑路，真人每招前多一次低头 |
+| [第三章](../../../requirements/01_story/chapter03/nywm_Chapter03.md) | [山堡人物](../../../requirements/08_characters/nywm_charactersList.md#cast03)分炉棚、模房和方楼上下层。回访旧渡口时前船指路，后船[赤脚后生](../entities/characters/ferry.md)捎话 |
+| [第四章](../../../requirements/08_characters/nywm_charactersList.md#cast04)至[第五章](../../../requirements/08_characters/nywm_charactersList.md#cast05) | [莉妲](../entities/characters/lida.md)之父是[守门人](../entities/characters/oren.md)，北仓女孩之父是[望风人](../entities/characters/watcher.md)。老农认[持叉人](../entities/characters/fork.md)属石井、[持斧人](../entities/characters/axe.md)属南磨。王室密探可查账，旁证须看拓本 |
+| [第六章](../../../requirements/08_characters/nywm_charactersList.md#cast06)至[第九章](../../../requirements/08_characters/nywm_charactersList.md#cast09) | [马丁](../entities/characters/martin.md)交柄救人。粮驳去向决定身份和手上物件。[第七章](../../../requirements/08_characters/nywm_charactersList.md#cast07)分开看送汤兄妹和收剑祖母。[第八章](../../../requirements/08_characters/nywm_charactersList.md#cast08)从北境归来的孩子与荒村孩子分组 |
+| [听诉日](../../../requirements/08_characters/nywm_charactersList.md#cast10)至[终章](../../../requirements/08_characters/nywm_charactersList.md#cast-end) | 先查第四章见证记号、第六章来路、第八章契书、第十章是否离队，再按[十一章](../../../requirements/08_characters/nywm_charactersList.md#cast11)、[十二章](../../../requirements/08_characters/nywm_charactersList.md#cast12)、[十三章](../../../requirements/08_characters/nywm_charactersList.md#cast13)各路线看人物。抵抗军十二章后直入终章 |
+
+## 八方职责与关键人物
+
+- [日冠教会](../entities/organizations/church.md)掌征粮与开仓。[教会骑士院](../entities/organizations/order.md)调兵、记功、核赏，[审判庭](../entities/organizations/court.md)记名拘人。查[教皇](../entities/characters/pope.md)、[院长](../entities/characters/master.md)与[点名书记官](../entities/characters/clerk.md)，区分授剑、提名、点名。
+- [阿尔登王室](../entities/organizations/crown.md)以粮、银车和旧驿路争取支持。查[国王](../entities/characters/king.md)、[王室密探](../entities/characters/spy.md)与[留名会](../entities/organizations/names.md)，区分购粮收据、拓本与证词。
+- [三桥商盟](../entities/organizations/trade.md)和[北境七堡联盟](../entities/organizations/north.md)查[船主](../entities/characters/shipowner.md)出示的契书与父母去留。[护田义军](../entities/organizations/field.md)看守田、合旗与拆旗，区分王旗和村旗。
+- 沿途人物另查[西山老铁匠](../entities/characters/forge.md)、[试铁肢的伤兵](../entities/characters/soldier.md)、[山堡书记官](../entities/characters/fortclerk.md)。[北仓女孩](../entities/characters/girl.md)与[祖母](../entities/characters/grandmother.md)关系到继承和领田，[同乡老妇](../entities/characters/neighbor.md)和[十九的母亲](../entities/characters/mother.md)关系到退信与回乡。
+
+## 从档案回到画面
+
+- [角色规范](../../../requirements/08_characters/nywm_CharacterArt.md)第二至四节只保留长袍祭司、重甲骑士、贵族礼服、商人市民、平民流民、特殊兜帽六组基础模型。每人单独设计脸、轮廓、负重、重心、手势和动作节奏，换阵营时保留本人特征。伤侧一律按角色自身，避免整帧镜像。
+- 按[物品交接](../../../requirements/06_items/nywm_CharacterItems.md#routes)查何时失去、借到或取回原物。按[组织配置](../../../requirements/06_items/nywm_OrganizationLoadouts.md)核对常规装束，不能因同穿一套衣服就推定归属。旧称查章节规范第五节。
+- 新角色绘制精度至少 64 × 64。三类表现为静立、行走、标志动作。按规范第五节同时看头像、全身、实际大小、灰度及双人逐帧对照，核支撑脚、持物点、披风和收势。伤者按能力动作，死亡角色和石膏空甲没有呼吸。
+
+## 离线资料与实际制作进度
+
+[离线图鉴](../../../requirements/08_characters/nywm_characters.html)对照[全身](../../../requirements/08_characters/sprites/roster.png)、[头像](../../../requirements/08_characters/sprites/faces.png)和[帧表索引](../../../requirements/08_characters/sprites/index.json)。当前索引覆盖序章至第二章 39、30、25 项，合计 94 套造型，同人可占多项。每格 128 × 128，脚点 (64, 105)，首行 idle、次行 walk，每行 12 帧，毫秒值为整轮周期。标志动作及[第三章关系图](../../../requirements/01_story/chapter03/nywm_Chapter03_Relations.png)里的头像不能算作已交付的第三章独立帧表。
+
+人物、造型或动作变更时，核对[人物志的审看要求](../../../requirements/08_characters/nywm_charactersList.md#review)、图鉴、各章关系图和实际使用该帧的场景。按项目规范第五节先导出角色再更新相关关系图或圣所资源。若同时改动剧本或故事设计，还须同步大纲流程图和 PNG。

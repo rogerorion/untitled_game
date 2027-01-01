@@ -6,6 +6,10 @@
     "audio": "cd .. && node tools/audio/export-audio.cjs",
     "effects": "cd .. && node tools/audio/export-effects.cjs",
     "characters": "cd .. && node tools/characters/build.cjs",
+    "kb:status": "node knowledge/kb.cjs status",
+    "kb:find": "node knowledge/kb.cjs find",
+    "kb:build": "node knowledge/kb.cjs build",
+    "kb:review": "node knowledge/kb.cjs review",
     "check:chapter": "cd .. && node tools/checks/check-chapter.cjs",
     "check:journey": "cd .. && node tools/checks/check-journey.cjs",
     "test": "npm run check:chapter && npm run check:journey"

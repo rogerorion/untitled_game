@@ -35,6 +35,13 @@
 - 《来年无我》的像素美术以[像素版装备图鉴](./requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png)为风格参照，统一清晰的阶梯轮廓、成块明暗与材质配色。角色和场景各自沿用原有比例与视角。
 - 开始或恢复道具、装备图标、穿戴部件及相关图鉴的制作或审看时，先完整阅读[道具与装备像素美术规范](./requirements/06_items/nywm_EquipmentArt.md)，打开定稿图鉴对照同类物件，交付前按规范自查。涉及角色换装时同时遵守角色美术资源规范。
 
+### 项目 AI 知识库
+
+- 本项目根目录及所有子目录的 AI 任务均遵守本节。先完整阅读本规范，按上文的顺序读完任务要求的专项原文。涉及设计资料的查询、制作、实现或审查时，再读 [AI 阅读导航](./ai/README.md)，每次使用知识库前从根目录运行只读命令 `node tools/knowledge/kb.cjs status`。不需要设计资料的任务无须加载知识库。
+- 按任务选择相关专题与重点档案。用 `node tools/knowledge/kb.cjs find 关键词` 定位编号、名称、别称和引用，必要时加 `--all`。回到最新版 [requirements/](./requirements/) 原文和指定图片，核实适用条件、时点和例外。知识摘要不能替代必读原文。区分正式要求、示例、历史稿、原型与待补充内容。说明结论的依据和改动影响，不凭同名或链接推断同一对象，也不据此扩大改动范围。
+- 手动编辑的资料在下次使用时检测。纯问答、只读审查或无写权限时只查原文，不写索引或复核记录。工具不可用、来源缺失、资料冲突或条目过期时，按[策划索引](./requirements/README.md)和原文查证，说明未能确认的部分。
+- AI 改动设计资料或在可写任务中发现资料变化时，按[维护步骤](./tools/knowledge/README.md)在同次交付内回读并更新受影响的说明与关联。用 `node tools/knowledge/kb.cjs build` 刷新索引，再核对当前版本。只有已回读、已确认的条目才能用 `node tools/knowledge/kb.cjs review 条目ID@版本` 记录。未解决的差异保留待复核状态并说明。知识库维护不替代故事图文、策划索引或资源导出的同步要求。
+
 ## 二、强制要求
 
 - **原生兼容。** 禁止用 HTML Canvas 2D 绘制整个游戏，也禁止把整帧画面上传到单张纹理后用一个 `Sprite` 显示。允许使用 Cocos 的 `cc.Canvas` 作为 UI 根节点。游戏内容由引擎节点、组件和资源构成。
@@ -62,7 +69,8 @@
 
 - [requirements/](./requirements/) 按两位编号和小写英文主题归类。新增设计文档时更新[索引](./requirements/README.md)。[故事总览](./requirements/01_story/overview/)存放大纲、流程图和章节规范，剧本与本章人物关系图同放在 `01_story/chapterNN/`。地图设计图按 `02_maps/world/` 或 `02_maps/chapterNN/` 分组，采用中的图片放 `current/`，保留的旧稿放 `history/vNN/`。
 - [source-assets/](./source-assets/) 存放离线制作源文件。修改[圣所庭院源图](./source-assets/art/sanctuary/court.png)后通过导出工具更新[运行副本](./assets/resources/sanctuary/court.png)。配音母版仍在 [assets/VigilVoices.json](./assets/VigilVoices.json)。
-- [tools/](./tools/) 按用途分为 `art/`、`characters/`、`audio/`、`checks/` 和 `build/`。地图导出总入口保留为 [pack.cjs](./tools/pack.cjs)，常用命令集中在 [tools/package.json](./tools/package.json)。`tools/build/` 存放调试工具，根目录的 `build/` 存放构建产物。
+- [ai/](./ai/) 存放 AI 相关资料。`ai/knowledge/` 下的 `topics/` 存专题说明，`entities/` 存重点档案，`generated/` 存可重建索引，`reviews.json` 记录复核依据。新设计仍在 `requirements/` 维护。
+- [tools/](./tools/) 按用途分为 `art/`、`characters/`、`audio/`、`knowledge/`、`checks/` 和 `build/`。地图导出总入口保留为 [pack.cjs](./tools/pack.cjs)，常用命令集中在 [tools/package.json](./tools/package.json)。`tools/build/` 存放调试工具，根目录的 `build/` 存放构建产物。
 - 整理外围文件时同步核对文档相对链接、命令示例、工具的输入与输出、检查脚本和忽略规则。留意目录大小写及相对路径的起点。离线输入移位时保持游戏运行资源的输出路径稳定。
 
 ### 脚本与预制体目录
