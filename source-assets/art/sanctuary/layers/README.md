@@ -16,7 +16,7 @@
 | `SC_CH01_SANCTUARY_MAP` | `runtime/map.json` | 地表、图集、图层次序、锚点、物件占地、通行带、寻路拐点、时段、现有演出引用 |
 | `SC_CH01_SANCTUARY_TERRAIN` | `court.png` | 1536 × 1024，中心锚点 (0.5, 0.5)。供既有 Terrain 使用。已合成固定建筑与陈设，保留原工程人物、灯火、文书与马车的绘制位置 |
 
-`watch.png`、`bell.png`、`morning.png` 是从导出文件重组的三种时段效果，`walk.png` 为 1280 × 720 取景。审看页读取 `preview-data.js` 与 `scale.png`。后者仅取 [cast.png](../../../../assets/resources/sanctuary/cast.png) 中十九静立首帧与桌面文具，分别为第 0、27 行第 0 列。人物站姿只用于核对像素比例，画面不还原整段演出。以上审看文件均不进入运行目录。
+`watch.png`、`bell.png`、`morning.png` 是从导出文件重组的三种时段效果，`walk.png` 为 1280 × 720 取景。审看页读取 `preview-data.js` 与 `scale.png`。后者仅取 [cast.png](../../../../assets/resources/sanctuary/cast.png) 中十九静立首帧与桌面文具，分别为第 0、27 行第 0 列。人物已随护甲 v11 更新为开盔静立首帧，可见高 95 px。站姿只用于核对像素比例，画面不还原整段演出。以上审看文件均不进入运行目录。
 
 ## 制作依据
 

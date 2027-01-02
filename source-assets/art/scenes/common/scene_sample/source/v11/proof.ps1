@@ -1,7 +1,15 @@
-# Offline review typography only. Tiles come from compare.cjs at 3x.
+# No switches reproduces the original review board. -Current uses the released pose.
+param([switch]$Current,[switch]$Publish)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$base=Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../drafts/v11')
+if ($Publish -and !$Current) {throw 'Publish requires -Current'}
+if ($Current) {
+  node (Join-Path $PSScriptRoot 'compose.cjs')
+  if ($LASTEXITCODE -ne 0) {throw 'Scene composition failed'}
+  $base=Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../drafts/armor-v11')
+} else {
+  $base=Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../drafts/v11')
+}
 $iv=[System.Drawing.GraphicsUnit]::Pixel
 $bmp=[System.Drawing.Bitmap]::new(1280,994)
 $g=[System.Drawing.Graphics]::FromImage($bmp)
@@ -38,6 +46,26 @@ $g.DrawString('受',$normal,$gold,28,722)
 $g.DrawString('光',$normal,$gold,28,749)
 $g.Dispose()
 $bmp.Save((Join-Path $base 'SC_SCENE_SAMPLE_v11_light.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+if ($Current) {
+  $comparison=[System.Drawing.Bitmap]::new(1316,544)
+  $g=[System.Drawing.Graphics]::FromImage($comparison)
+  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#181823'))
+  $g.TextRenderingHint=[System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+  $titles=@('静立 v14   ·   原站位 (631, 491)','开盔 v11   ·   同脚点 (631, 491)','开盔 v11   ·   下移 3 px (631, 494)')
+  $tiles=@('before','same','adjusted')
+  for ($i=0;$i -lt 3;$i++){
+    $x=16+432*$i
+    $w=$g.MeasureString($titles[$i],$normal).Width
+    $brush=if($i -eq 2){$gold}else{$white}
+    $g.DrawString($titles[$i],$normal,$brush,($x+210-$w/2),18)
+    $tile=[System.Drawing.Bitmap]::new((Join-Path $base ('work/board/'+$tiles[$i]+'.png')))
+    $g.DrawImageUnscaled($tile,$x,60)
+    $tile.Dispose()
+  }
+  $g.Dispose()
+  $comparison.Save((Join-Path $base 'SC_SCENE_SAMPLE_v11_armor.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+  $comparison.Dispose()
+}
 foreach($resource in @($head,$normal,$small,$gold,$white,$pale,$line,$bmp)){$resource.Dispose()}
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
@@ -72,3 +100,10 @@ $gold.Dispose()
 $white.Dispose()
 $panel.Dispose()
 $pen.Dispose()
+if ($Publish) {
+  $final=Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../final')
+  foreach ($suffix in '','_raw','_light','_wood_4x','_wood_raw_4x','_steps_4x','_steps_raw_4x') {
+    Copy-Item -LiteralPath (Join-Path $base "SC_SCENE_SAMPLE_v11$suffix.png") -Destination (Join-Path $final "SC_SCENE_SAMPLE$suffix.png")
+  }
+  Copy-Item -LiteralPath (Join-Path $base 'SC_SCENE_SAMPLE_v11_armor.png') -Destination (Join-Path $PSScriptRoot '../../history/v11/SC_SCENE_SAMPLE_v11_armor.png')
+}

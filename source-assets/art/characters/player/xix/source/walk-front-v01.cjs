@@ -384,9 +384,12 @@ function front(i,ease=false,cloth=null,armor=null){
       const ey=40+Math.round(stride*.42), wy=50+stride;
       P(ink,-16,35,-9,38,-9,49,-13,54,-16,50);
       P(C[0],-13,42,-11,40,-11,48,-13,51);
-      armPlate(-12,27+turn,ex,ey,false);
-      armPlate(ex,ey,reach,wy+1,true);
-      armor?.frontArm?.(inset,ex,ey,reach,wy,true);
+      if(armor?.swing) armor.swing(r,-12,27+turn);
+      else {
+        armPlate(-12,27+turn,ex,ey,false);
+        armPlate(ex,ey,reach,wy+1,true);
+        armor?.frontArm?.(inset,ex,ey,reach,wy,true);
+      }
       at(-1,-3+turn,()=>{
         watchShoulder(-11,31);
         B(ink,-18,34);
@@ -394,7 +397,7 @@ function front(i,ease=false,cloth=null,armor=null){
         B(A[3],-11,31); B(A[4],-12,31);
         if(armor) armor.frontShoulder(B,true,-11,31);
       });
-      at(reach,wy,()=>looseGlove(r,stride>0?1:0));
+      if(!armor?.swing) at(reach,wy,()=>looseGlove(r,stride>0?1:0));
       // L arm. Connect the elbow to the shoulder above and to the
       // scabbard at the pelvis below. Keep the glove over the throat.
       const grip=lean-sway, elbow=18+grip, level=38-turn;

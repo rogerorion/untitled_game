@@ -265,8 +265,13 @@ function back(i,standing=false,mantle=null,armor=null){
       if(mantle) mantle.lining(p);
       else returnFold(p,flow,rise);
       arm(p,-1,45-tilt,-18,56,-18,66+tilt,armor);
-      arm(p,1,45+tilt,17,elbow,handX,handY,armor);
-      stamp(p,handX-4,handY,freeHand);
+      if(armor?.swing){
+        armor.swing(p,13,45+tilt);
+        stamp(p,5,38+tilt-(armor.rearLift||0),armor.rear(1));
+      }else{
+        arm(p,1,45+tilt,17,elbow,handX,handY,armor);
+        stamp(p,handX-4,handY,freeHand);
+      }
       if(armor?.rearSword)p.A(-14,64+tilt,()=>armor.rearSword(p.B,9+roll));
       else sword(p,-14,64+tilt,9+roll);
       stamp(p,-22,65+tilt,swordHand);

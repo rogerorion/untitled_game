@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createCanvas, loadImage} = require('@napi-rs/canvas');
 const people = require('../../characters/roster.cjs');
+const nineteen = require('./xix.cjs');
 const root = 'assets/resources/sanctuary/';
 const cast = ['xix','boy','clerk','monk','novice','pull','chant','front','rear'];
 const art = new Function(['pixels.js','figures.js','faces.js','ensemble.js']
@@ -19,7 +20,8 @@ function sheet(w,h,cols,rows,draw) {
 }
 function actor(c,id,t,options={},mode='idle'){
   c.save();
-  if(['xix','boy','clerk'].includes(id)){
+  if(id==='xix')nineteen.front(c,t,options);
+  else if(['boy','clerk'].includes(id)){
     c.translate(0,-78); art.paintActor(c,id,mode,t,options);
   } else art.ensemble(c,people.find(p=>p.id===id),mode==='walk',t,options);
   c.restore();
@@ -105,7 +107,7 @@ function rite(c,i){
   c.translate(56,105);
   if(i<48){
     const probe=i<12, t=probe?.48:.49+.51*(i-12)/35;
-    actor(c,'boy',t,{support:true,second:probe&&i>=6,probe:probe?Math.max(.01,Math.sin((i+.5)*Math.PI/6)**2):0},'pose');
+    actor(c,'boy',t,{helper:nineteen.vigil,support:true,second:probe&&i>=6,probe:probe?Math.max(.01,Math.sin((i+.5)*Math.PI/6)**2):0},'pose');
     return;
   }
   if(i<72){
@@ -113,17 +115,19 @@ function rite(c,i){
     const pull=Math.min(1,Math.max(0,(k-.48)*2.1)), bend=Math.sin(pull*Math.PI);
     const x=mix(50,41,reach)+Math.round(6*bend);
     const y=mix(-36,-42,pull);
-    c.save();c.translate(x,0);actor(c,'xix',k,{kneel:1-pull,lean:-Math.round(4*reach),
+    c.save();c.translate(x,0);actor(c,'xix',k,{kneel:1-pull,lean:-Math.round(4*reach),grip:reach?y:null,
       hands:[[mix(-2,-19,reach),mix(33,39,reach)],[11,45]]});c.restore();
     actor(c,'pull',k,{lean:-Math.round(6*bend),lift:[mix(-18,0,salute),mix(44,31,salute)]});
     if(reach){
       // Quarter turn: the extended hand is visible against the other man's sleeve.
       const ax=mix(1,21,reach),ay=mix(-40,y,reach);
-      for(const [sx,sy,ex,ey,tx,ty] of [[-12,-48,-4,-32,ax,ay],[x-11,y-7,x-17,y+4,x-23,y]]){
+      const joined=[[-12,-48,-4,-32,ax,ay],[x-11,y-7,x-17,y+4,x-23,y]];
+      for(const [sx,sy,ex,ey,tx,ty] of joined){
         L(ink,sx,sy,ex,ey,11);L(ice[2],sx,sy,ex,ey,8);L(ice[4],sx-2,sy,ex-2,ey,2);
         L(ink,ex,ey,tx,ty,10);L(ice[1],ex,ey,tx,ty,8);L(ice[3],ex,ey-2,tx,ty-2,3);
         O(ink,tx,ty,5,4);B(boots[3],tx-4,ty-3,8,6);B(flax[3],tx-3,ty-3,5,2);
       }
+      nineteen.clasp(B,...joined[1]);
     }
     return;
   }
@@ -170,17 +174,24 @@ function cart(c,i){
   }
 }
 module.exports=async function(){
-  fs.mkdirSync(root,{recursive:true});
-  const save=(name,c)=>fs.writeFileSync(root+name+'.png',c.toBuffer('image/png'));
-  fs.copyFileSync('source-assets/art/sanctuary/court.png',root+'court.png');
   // Leave the walk, the other actors and all scripted rows at their original
   // coordinates. Put the rest of the standing cycle down the right edge.
   const dir='requirements/08_characters/sprites/';
-  const {size,frames:columns,characters}=JSON.parse(fs.readFileSync(dir+'index.json','utf8'));
+  const {size,frames:columns,characters,anchor}=JSON.parse(fs.readFileSync(dir+'index.json','utf8'));
+  // This runtime atlas has a fixed stride. Never slice an expanded offline
+  // sheet as 128px cells or publish a partial court before reporting it.
+  for(const id of cast){
+    const frame=characters.find(p=>p.id===id)?.frame;
+    if(frame&&(frame.width!==size||frame.height!==size||frame.anchor.join()!==anchor.join()))
+      throw Error('圣所图集尚未适配 '+id+' 的帧格或脚点，请先核对取帧与定位。');
+  }
   const hero=characters.find(p=>p.id==='xix');
   const rows=cast.length*2+13;
   if(size!==128||columns!==12||cast[0]!==hero.id||hero.idleRows[0]!==0||
      hero.idleDurations.length>columns+rows)throw Error('Review sanctuary cast layout');
+  fs.mkdirSync(root,{recursive:true});
+  const save=(name,c)=>fs.writeFileSync(root+name+'.png',c.toBuffer('image/png'));
+  fs.copyFileSync('source-assets/art/sanctuary/court.png',root+'court.png');
   const castSheet=createCanvas((columns+1)*size,rows*size),c=castSheet.getContext('2d');
   const width=columns*size;
   let end=0,travelSheet;

@@ -75,7 +75,7 @@ const entries=people.map((p,i)=>{
 function makeScene(index){
   const fig=document.createElement('figure');fig.className='scene';
   fig.innerHTML='<canvas class="world" width="320" height="240" aria-hidden="true"></canvas>'+
-    '<div class="shadow"></div><canvas class="sprite" width="128" height="128"></canvas>'+
+    '<div class="shadow"></div><canvas class="sprite"></canvas>'+
     '<div class="frame"><i></i><i></i><i></i><i></i></div><div class="place"></div>'+
     '<select class="pick"></select><figcaption class="caption"></figcaption>';
   const pick=fig.querySelector('select');
@@ -95,15 +95,34 @@ function makeScene(index){
   $('#scenes').append(fig);
   const sprite=fig.querySelector('.sprite');
   scenes.push({fig,pick,sprite,ctx:sprite.getContext('2d'),chapter:-1});
-  new ResizeObserver(()=>{
-    const {clientWidth:w,clientHeight:h}=fig;
-    if(!w||!h)return;
-    const size=Math.min(w/112,h/133);
-    const zoom=Math.max(1,Math.floor(Math.min(w-32,h-128)/42));
-    fig.style.setProperty('--portrait',42*zoom+'px');
-    fig.style.setProperty('--size',128*(size>=3?Math.floor(size):size)+'px');
-    fig.style.setProperty('--yard-width',688*Math.min(w/344,h/256)+'px');
-  }).observe(fig);
+  new ResizeObserver(layoutScenes).observe(fig);
+}
+function layoutScenes(){
+  const panes=scenes.slice(0,dual?2:1);
+  const w=Math.min(...panes.map(s=>s.fig.clientWidth)),h=panes[0].fig.clientHeight;
+  if(!w||!h)return;
+  const grids=panes.map((_,i)=>people[i?second:first].frame||defaultFrame);
+  // Compare at one zoom and ground line, even with asymmetric padding.
+  // Keep the original framing when neither figure needs extra room.
+  const extended=grids.some(g=>g!==defaultFrame);
+  const above=Math.max(...grids.map(g=>g.anchor[1]));
+  const below=Math.max(...grids.map(g=>g.height-g.anchor[1]));
+  const side=Math.max(...grids.map(g=>Math.max(g.anchor[0],g.width-g.anchor[0])));
+  const top=dual?64:48,bottom=46;
+  const fit=extended?Math.min((w-(dual?16:76))/(2*side),(h-top-bottom)/(above+below)):Math.min(w/112,h/133);
+  const scale=fit>=3?Math.floor(fit):Math.max(0.01,fit);
+  const feet=extended?Math.max(top+above*scale,Math.min(h*.83,h-bottom-below*scale)):h*.83;
+  const zoom=Math.max(1,Math.floor(Math.min(w-32,h-128)/42));
+  for(const [k,{fig}] of panes.entries()){
+    const {width,height,anchor:[ax,ay]}=grids[k];
+    const css=(name,value)=>fig.style.setProperty('--'+name,value+'px');
+    css('feet',feet);
+    css('frame-w',width*scale);css('frame-h',height*scale);
+    css('offset-x',-ax*scale);css('offset-y',-ay*scale);
+    css('shadow-w',defaultFrame.width*.47*scale);
+    css('portrait',42*zoom);
+    css('yard-width',688*Math.min(w/344,h/256));
+  }
 }
 makeScene(0);makeScene(1);
 function filter(){
@@ -123,6 +142,10 @@ function filter(){
 }
 tabs.forEach((b,i)=>b.onclick=()=>{chapter=i-1;filter()});search.oninput=filter;kind.onchange=filter;
 function info(p){
+  const {width,height}=p.frame||defaultFrame;
+  $('#dimensions').textContent=width+' × '+height+' 像素';
+  const mini=$('#actual');
+  mini.width=width;mini.height=height;
   $('#folio').textContent='Nº  '+number(first+1)+'   /   '+people.length+'　·　'+p.model;
   for(const key of ['name','story','role','note'])$('#'+key).textContent=p[key];
   $('#name').classList.toggle('long',p.name.length>5);
@@ -202,6 +225,7 @@ function refresh(){
   driver=dual&&mode==='idle'&&people[second].idleStarts?people[second]:people[first];
   seek.max=(startsFor(driver)?.length??columns)-1;
   seek.setAttribute('aria-label',driver.name+'动作进度');
+  layoutScenes();
   last=null;draw(true);
 }
 function startsFor(p){
@@ -224,24 +248,24 @@ function draw(force=false){
     const look=appearance(p);
     const sheet=step?.row===null?look.yard.transfer:look.sheet;
     const row=step?(step.row??0):mode==='walk'?(p.walkRows?.[facing.value]??1):(p.idleRows?.[Math.floor(frame/columns)]??0);
-    const x=(step?step.col:frame%columns)*128,y=row*128;
-    const size=closeup?42:128;
-    const [w,h]=step&&!closeup?[688,512]:[size,size];
-    if(ctx.canvas.width!==w){ctx.canvas.width=w;ctx.canvas.height=h;}
+    const {width,height,anchor:[ax,ay]}=p.frame||defaultFrame;
+    const x=(step?step.col:frame%columns)*width,y=row*height;
+    const [w,h]=closeup?[42,42]:step?[688,512]:[width,height];
+    if(ctx.canvas.width!==w||ctx.canvas.height!==h){ctx.canvas.width=w;ctx.canvas.height=h;}
     ctx.clearRect(0,0,w,h);
     if(step&&!closeup){
       const {ground,shadows}=look.yard;
       if(ground.naturalWidth)ctx.drawImage(ground,0,0);
       if(shadows.naturalWidth)ctx.drawImage(shadows,frame%columns*144,Math.floor(frame/columns)*52,144,52,step.x-44,step.y-13,144,52);
-      if(sheet.naturalWidth)ctx.drawImage(sheet,x,y,128,128,step.x-64,step.y-105,128,128);
+      if(sheet.naturalWidth)ctx.drawImage(sheet,x,y,width,height,step.x-ax,step.y-ay,width,height);
     }else{
-      const [sx,sy]=closeup?(mode!=='idle'&&p.walkCrop?p.walkCrop:p.crop):[0,0];
-      if(sheet.naturalWidth)ctx.drawImage(sheet,x+sx,y+sy,size,size,0,0,size,size);
+      const idle=step?p.idleRows.includes(step.row):mode==='idle';
+      const [sx,sy]=closeup?(!idle&&p.walkCrop?p.walkCrop:p.crop):[0,0];
+      if(sheet.naturalWidth)ctx.drawImage(sheet,x+sx,y+sy,w,h,0,0,w,h);
     }
     if(!k){
-      const mini=$('#actual').getContext('2d');mini.clearRect(0,0,104,104);
-      // The raised visor and the walking soles span rows 9–109.
-      if(sheet.naturalWidth)mini.drawImage(sheet,x+12,y+(p.closed?7:10),104,104,0,0,104,104);
+      const mini=$('#actual').getContext('2d');mini.clearRect(0,0,width,height);
+      if(sheet.naturalWidth)mini.drawImage(sheet,x,y,width,height,0,0,width,height);
     }
     if(p===driver){
       const count=Number(seek.max)+1;

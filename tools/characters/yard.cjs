@@ -31,7 +31,15 @@ module.exports=function yard(p,open,closed,stride){
       const cell=dir===-2?transfer:cut(dir===-1?standing:walking,[frame*size,Math.max(0,dir)*size,size,size]);
       shadows.paste(projection(cell,dir,frame),index%columns*144,Math.floor(index/columns)*52);
     });
-    return {shadows:png(shadows),transfer:png(transfer)};
+    // The transfer is a single, separately drawn cell. Keep its shadow on
+    // the original grid, but align the embedded cell with both atlas sheets.
+    let single=transfer;
+    if(p.frame){
+      const {width,height,anchor:[x,y]}=p.frame;
+      single=surface(width,height);
+      single.paste(transfer,x-anchor[0],y-anchor[1]);
+    }
+    return {shadows:png(shadows),transfer:png(single)};
   }
   return {
     open:{frames,ground:png(ground),...layers(open,armor.plates)},

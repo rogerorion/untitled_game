@@ -145,7 +145,7 @@ export class JourneyPage {
 
     private hud(a: VigilView, notice: string) {
         const c = this.c, l = this.labels;
-        this.icon('knight', 6, 4, 20, 9, 8, 22);
+        this.icon('walk', ...a.portraitCrop, 42, 9, 8, 22);
         for (let i = 0; i < 3; i++) {
             box(c, 33 + i * 21, 12, 20, 6, '#1e1119');
             if (a.hp > i) {
@@ -187,14 +187,16 @@ export class JourneyPage {
 
     private dialogue(a: VigilView) {
         const l = this.labels, c = this.c, [name, phrase] = a.lines[a.line].split('｜');
-        const portraits: Record<string, string> = { '十九': 'knight', '书记官': 'scribe', '老农': 'man', '丰收祭': 'knight' };
+        const portraits: Record<string, string> = { '十九': 'walk', '书记官': 'scribe', '老农': 'man', '丰收祭': 'walk' };
         const key = portraits[name], i = relics.findIndex(([title]) => name.endsWith('· ' + title));
         l.Name.string = name === '丰收祭' ? '十九 · 丰收祭' : key ? name : '旁白 · ' + name;
         l.Chapter.node.active = a.forest?.step === 0;
         l.Phrase.string = phrase;
         l.Replay.string = a.sound.voiced && !a.sound.muted ? (a.touch ? '点图标重听' : 'R  重听') : '';
         l.Next.string = (a.line + 1) + ' / ' + a.lines.length + '    ' + (a.touch ? '轻触继续' : 'E  继续');
-        if (key)
+        if (key === 'walk')
+            this.icon(key, ...a.portraitCrop, 42, 26, 164, 32);
+        else if (key)
             this.icon(key, 6, 4, 20, 26, 164, 32);
         else if (i >= 0)
             this.item(i, 42, 180, 25);

@@ -602,6 +602,7 @@ export class Chapter {
         }
         if(this.auto&&this.near){this.begin();return}
         const [a,b]=this.moveDir();
+        const continuing=this.moving;
         this.moving=!!(a||b)&&this.attack<=0;
         if(this.moving)this.face=direction(a,b);
         if(this.moving||this.dash>0){
@@ -613,9 +614,13 @@ export class Chapter {
                 if(this.path.length){this.path=[];this.auto=false;this.say('前面被挡住了，换个位置再试')}
                 else if(a<0&&this.x<[0,1017,1017,564,367,267,250,171][this.stage])this.say(goals[this.stage]);
                 this.moving=false;
-            }else{
-                const step=Math.floor(this.stride/2);this.stride+=dt*11;
-                if(Math.floor(this.stride/2)!==step)this.sound.tone(92,.08,.036,51);
+            }else if(this.moving){
+                // Same Journey pace (11 / 4 cycles per second). Start between
+                // contacts and sound each heel strike at columns 6 and 0.
+                if(!continuing)this.stride=3;
+                const step=Math.floor(this.stride/6);
+                this.stride=(this.stride+dt*33)%12;
+                if(Math.floor(this.stride/6)!==step)this.sound.tone(92,.08,.036,51);
             }
         }
         if(this.forest?.battle)this.forest.fight(this,dt);

@@ -361,13 +361,15 @@ function side(i, dir, standing=false, mantle=null, armor=null) {
     const wx=free?[-9,-10,-8,-4,1,7,12,13,10,5,0,-5][i]+reach:guard-5;
     const wy=free?[67,67,68,69,69,68,66,65,66,68,69,68][i]:66;
     const ey=free?56-Math.round(Math.abs(ex)/4):55;
-    if(near&&armor?.sideArm) armor.sideArm(plate,colors,sx,ex,ey,wx,wy);
+    if(free&&armor?.swing) armor.swing({B,L,P,T},sx,44);
+    else if(near&&armor?.sideArm) armor.sideArm(plate,colors,sx,ex,ey,wx,wy);
     else {
       plate(sx,44,ex,ey+2,['#33322211#','#22222111#','#2332211#','#1111111#','#3322211#','#3222111#'],colors);
       plate(ex,ey,wx,wy+1,['#2222111#','#34332211#','#43322211#','#33222211#','#3322211#','#3222111#'],colors);
     }
     if(armor) mask(sx-7*dir,39,armor.shoulder(right),colors,right);
     else mask(sx-7*dir,40,pauldron,colors,right);
+    if (free&&armor?.swing) return;
     if (free) mask(wx+4,wy,freeHand,colors);
     else mask(wx+5,wy,swordHand,colors);
   }

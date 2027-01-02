@@ -22,8 +22,8 @@ function read(file){
   d.copy(s.data);return s;
 }
 function original(){
-  // The approved sample's lighting and shadows belong to the v14 silhouette.
-  // Rebuilding it must not pull a newer costume from the live character atlas.
+  // Historical studies keep the v14 silhouette. The current composite takes
+  // its pose directly from the character atlas in v11/compose.cjs.
   const cell=read(path.join(__dirname,'v11/idle.png'));
   if(cell.width!==128||cell.height!==128)throw Error('Review scene sample pose');
   return {cell,anchor:[64,105]};
@@ -89,4 +89,4 @@ function figure(bg,foot,onStep=false,lit=true){
   view.paste(cell,x-anchor[0],y-anchor[1]);
   return view;
 }
-module.exports={...kit,W,H,dir,png,reload,blend,original,cut,dice,paper,layer,shade,opacity,figure};
+module.exports={...kit,W,H,dir,png,read,reload,blend,original,cut,dice,paper,layer,shade,opacity,figure};

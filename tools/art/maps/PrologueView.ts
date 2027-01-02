@@ -279,39 +279,87 @@ export class Plate {
                 this.b(x+s*16,y-24,2,25,'#ecbd88');this.b(x+s*16-4,y-19,10,2,gold)
             }
         }
-        this.knight();
+        this.knight(art);
         light(this.c,192,44,85,'#ffbe441f')
     }
-    private knight(){
-        // Back view of the kneeling knight, cloak pooled on the stone.
-        const x=192;
+    private knight(art:Art){
+        // The kneeling pose keeps the back view's helmet, collar and paired lames
+        // at native size. Only the lower folds spread over the tucked greaves.
+        const x=192, rear=3*128+64;
         shadow(this.c,x,112,33,5);
-        for(const s of [-1,1]){
-            this.oval(x+s*14,107,7,4,ink);
-            this.oval(x+s*14,105,6,3,'#464362');
-            this.oval(x+s*12,92,8,9,ink);
-            this.oval(x+s*12,91,7,7,'#4a4564');
-            this.oval(x+s*13,89,6,4,'#8183a1');
-            this.line(x+s*10,85,x+s*16,87,'#c4d6ef',2);
-            this.line(x+s*13,94,x+s*19,92,gold);
+        const palette:Record<string,string>={
+            '#':'#16131c',a:'#301925',b:'#49202b',c:'#682733',d:'#8b3740',e:'#ae5150',
+            i:'#20232f',j:'#2e3948',k:'#485a6a',l:'#698798',m:'#9fb9bf',
+            p:'#412927',q:'#603a2c',r:'#895637',s:'#a06635',t:'#c78d44',u:'#ecc371',v:'#fff0ac'
+        };
+        const detail=(left:number,top:number,rows:string[],direction=1)=>{
+            rows.forEach((row,j)=>{
+                for(let i=0;i<row.length;i++)if(row[i]!=='.')
+                    this.b(left+direction*i,top+j,1,1,palette[row[i]])
+            });
+        };
+        for(const side of [-1,1]){
+            detail(x+side*10,96,[
+                '##########..',
+                '#kllkkkjji#.',
+                '#jkkjjiii#..',
+                '#iiijjjj#...',
+                '#iijjii#....',
+                '#ii####.....',
+                '#i#rrqpp#...',
+                '###pppqqr#..',
+                '#kjjiijjkk#.',
+                '#ijlmllkkjj#',
+                '#kjjkkjiiij#',
+                '#iipppqqppp#',
+                '.#qqppppppi#',
+                '..#########.'
+            ],side);
         }
-        for(let j=0;j<25;j++){
-            const w=10+Math.round((j/24)**2*10),y=87+j;
-            this.b(x-w-1,y,2*w+3,1,ink);this.b(x-w+1,y,2*w-2,1,'#701937');
-            this.b(x-w+1,y,w,1,'#ad2439');this.b(x-w+2,y,2,1,'#ed5644');
-            this.b(x+w*.57,y,2,1,'#451831');
-            if(j===22)this.b(x-w+1,y,w*2-2,1,'#d5884f')
-        }
-        this.wheat(x,107,0,11,gold,gold);
-        this.oval(x,77,12,12,ink);this.oval(x,76,11,11,'#bdd3e2');
-        this.oval(x,77,10,10,'#686c91');this.oval(x+2,78,8,9,'#37354c');
-        this.b(x-2,65,4,20,'#252137');this.b(x-1,65,2,18,'#aaabbc');
-        this.b(x-12,77,25,3,ink);this.b(x-11,77,22,1,'#a5adc8');
-        this.b(x-9,85,19,4,ink);this.b(x-8,86,17,1,gold);
-        for(const s of [-1,1])this.b(x+s*8,77,2,2,gold);
-        this.b(214,74,5,39,ink);this.b(215,81,3,30,'#82a4bf');this.b(215,82,1,28,ivory);
-        this.b(208,79,17,4,ink);this.b(209,79,15,2,gold);this.b(215,71,3,8,'#a05134');
-        this.oval(216,70,2,2,gold);this.b(216,69,1,2,ivory)
+        this.c.drawImage(art.xixStops,rear-21,37,43,13,x-21,83,43,13);
+        this.c.drawImage(art.xixStops,rear-11,10,23,26,x-11,65,23,26);
+        detail(x-17,96,[
+            '.....#cbedeedeeeecccdccdcbccd#.....',
+            '.....#cdbedecccdddccddcdcbbdd#.....',
+            '.....#cdbedccddddcccddcdcbbdd#.....',
+            '.....#cdbedccdddddccddcccbbdd#.....',
+            '....#cdbeddcedddcccdccccbbbcdd#....',
+            '....#bdbddcceddcccdcccccbbbcdd#....',
+            '....#bdcdcceddccccddccccbbbcdd#....',
+            '...#bbdcdccedccccccddccccbbcddc#...',
+            '...#bdcdccddcccdbccddccccbbbddc#...',
+            '..#bbdcdccddccdbbbcdddccccbbcddc#..',
+            '..#bdccdcddccdbbbbbcddccccbbbddc#..',
+            '.#bdccdddcccbbbaabbbcdcccccbbcddc#.',
+            '#bdcdddeccbbbbaaaabbccdddccbbbcdd#.',
+            '#cceddcccbbbaabbbaabbccddddcccbbcc#',
+            '.#ccccbbbbba#####aaabbbccccccbbbb#.',
+            '..#########......################..'
+        ]);
+        // W01 remains upright beside the right arm, resting point-down.
+        this.b(214,82,5,27,palette['#']);
+        this.b(215,82,3,27,palette.k);
+        this.b(215,83,1,26,palette.m);
+        this.b(216,83,1,26,palette.l);
+        detail(214,109,['#mlk#','#mlk#','.#l#.','..#..']);
+        detail(208,68,[
+            '.......###.......',
+            '......#vut#......',
+            '......#uts#......',
+            '.......#s#.......',
+            '......#ceb#......',
+            '......#edb#......',
+            '......#dbb#......',
+            '......#bce#......',
+            '......#edb#......',
+            '......#dbb#......',
+            '......#tut#......',
+            '.#####sutts#####.',
+            '#uuttutuvuttuttt#',
+            '#ts#ssssutssssst#',
+            '.##.###sts#######',
+            '.......###.......'
+        ]);
     }
     private seventhNight(art:Art){
         this.sky(true,192);
@@ -358,7 +406,7 @@ export class Plate {
             }
         }
         light(this.c,192,68,82,'#9ccfff52');
-        this.knight()
+        this.knight(art)
     }
     paint(art:Art,page:number){
         if(page===0)this.fields(art);

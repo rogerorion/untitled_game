@@ -12,7 +12,7 @@
 | 这个人通常带什么 | [十九与各组织装备配置](../../../requirements/06_items/nywm_OrganizationLoadouts.md)的职责行和现场行动表 | 「防／重」按全新、未装油、弹药未射出计算。剧情交接与实际消耗优先于默认配置 |
 | 此刻谁拿着，玩家知道什么 | [人物物件交接](../../../requirements/06_items/nywm_CharacterItems.md#nineteen)、[各路线检查](../../../requirements/06_items/nywm_CharacterItems.md#routes)与当章剧本 | [大纲](../../../requirements/01_story/overview/nywm_Story.md)定路线，[章节规范第四、六节](../../../requirements/01_story/overview/nywm_ChapterStoryDesign.md)定揭示与衔接。未相认前只展示可见特征，原文有实质冲突时列出分歧 |
 | 能否装备、交出、收缴、修理 | [道具与装备系统](../../../requirements/06_items/nywm_ItemSystem.md) | 核身体、占手、工具和授权。会用同款盾不代表学会马丁的锁剑。设计验收项不能当作实机结论 |
-| 怎样画、怎样显示 | [全项目美术规范](../../../requirements/00_art/nywm_ArtGeneration.md)、[装备美术规范](../../../requirements/06_items/nywm_EquipmentArt.md)和[定稿像素图鉴](../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png) | 旧版图鉴只留档。单件图标与状态角标分开，图鉴只供离线对照。换装还要查[角色美术规范](../../../requirements/08_characters/nywm_CharacterArt.md) |
+| 怎样画、怎样显示 | [全项目美术规范](../../../requirements/00_art/nywm_ArtGeneration.md)、[装备美术规范](../../../requirements/06_items/nywm_EquipmentArt.md)和[定稿像素图鉴](../../../requirements/06_items/atlas/nywm_EquipmentAtlas_Pixel.png) | 旧版图鉴只留档。单件图标与状态角标分开，图鉴只供离线对照。图标换成穿戴部件时，先看[活动部件与配装的区别](../../../requirements/06_items/nywm_EquipmentArt.md#穿到人物身上怎样检查)，换装还要查[角色美术规范](../../../requirements/08_characters/nywm_CharacterArt.md) |
 
 ## 从取得到离场
 

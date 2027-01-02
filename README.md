@@ -25,13 +25,13 @@ untitled_game/
 │   ├── art/                    角色、场景、道具、装备、界面等源稿
 │   └── templates/asset/        新建素材组时复制的目录与记录模板
 ├── tools/                      离线工具及其依赖配置
-│   ├── art/                    地图、圣所和标题画面的制作工具
+│   ├── art/                    地图、圣所、旧旅程主角和标题画面的制作工具
 │   ├── audio/                  配音、配乐和音效导出工具
 │   ├── characters/             角色帧表、图鉴及关系图生成工具
 │   ├── knowledge/              知识库扫描、查询与增量维护工具
 │   ├── checks/                 章节逻辑与工程资源回归检查
 │   ├── build/                  Windows 本机调试脚本
-│   └── pack.cjs                地图、序幕和圣所资源导出入口
+│   └── pack.cjs                圣所、旧旅程主角、地图与序幕资源导出入口
 ├── archive/html-prototype/     早期 HTML 原型
 ├── settings/                   Creator 工程设置
 ├── build-templates/            构建模板
@@ -86,9 +86,21 @@ untitled_game/
 | --- | --- |
 | `npm --prefix tools run characters` | [角色图鉴及帧表](./requirements/08_characters/) |
 | `node tools/characters/relations.cjs` | 从角色图鉴生成各章人物关系图 |
+| `node source-assets/art/characters/player/xix/source/reference-v11.cjs` | 图鉴导出后生成[十九的规范配图](./source-assets/art/characters/player/xix/README.md#各处如何同步) |
 | `npm --prefix tools run pack -- --sanctuary` | 仅更新[圣所资源](./assets/resources/sanctuary/) |
-| `npm --prefix tools run pack` | 圣所资源、地图与序幕图集、[地图数据](./assets/script/map/MapData.ts) |
+| `node tools/art/journey-xix.cjs` | 仅更新[旧旅程的十九](./source-assets/nywm_ArtManifest.md#共享图集)，写入 [vigil/](./assets/resources/vigil/) 下的 `walk.png`、`strike.png`、`fallen.png` |
+| `npm --prefix tools run pack` | 全量导出。先更新圣所和上述三张旧旅程主角图，再写入[序幕插画、地图底图与物件图集](./assets/resources/scenery/)及[地图数据](./assets/script/map/MapData.ts) |
 | `npm --prefix tools run audio` | 配乐、逐句配音、索引和[导出签名](./tools/audio/audio-export.json) |
 | `npm --prefix tools run effects` | 通用音效和圣所音效 |
 
-角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。回归检查和 Windows 调试步骤见[工程开发规范第五节](./nywm_Engineering.md#五当前工程入口)。
+角色帧表和圣所素材一起调整时，先导出角色，再导出圣所。十九母版变更时按[同步清单](./source-assets/art/characters/player/xix/README.md#各处如何同步)核对关系图、序幕、旧旅程和样图。回归检查和 Windows 调试步骤见[工程开发规范第五节](./nywm_Engineering.md#五当前工程入口)。
+
+### 为单个造型扩展图鉴画布
+
+在[角色名录](./tools/characters/roster.cjs)的 `frameOverrides` 中按造型 `id` 配置。例如要给国王的王冠向上留出 32 px，可加入 `king: {width:128, height:160, anchor:[64,137]}`。帧内脚点随新增的 32 行下移，人物在场景中的落脚位置不变。[扩框](./requirements/08_characters/nywm_CharacterArt.md#人物比例与帧格)只增加画布空间，保留角色原始比例。
+
+帧宽和帧高分别设置，均为至少 128 的整数。省略 `anchor` 时脚点默认水平居中，距底边 23 px。若武器只向一侧伸出，可单独增加那一侧的留白。例如向左增加 48 px，可用 `width:176, height:128, anchor:[112,105]`。
+
+头像的取景框默认跟随脚点平移，临近边界时会收进单格内。需要微调时，在同一配置中添加 `crop`（静立）或 `walkCrop`（行走），用 `[x,y]` 标出 42 × 42 取景框的左上角。坐标从扩展后的单格左上角起算，向右、向下为正。
+
+运行 `npm --prefix tools run characters` 后，在[帧表索引](./requirements/08_characters/sprites/index.json)中优先读该条目的 `frame`（`width`、`height`、`anchor`）。未扩框的造型沿用全局 `size: 128` 和 `anchor: [64,105]`。扩框用于[离线图鉴](./requirements/08_characters/nywm_characters.html)，接入游戏前另查[圣所与旧旅程的取帧要求](./nywm_Engineering.md#资源更新)。

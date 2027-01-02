@@ -13,16 +13,10 @@ const save=(id,s)=>{png(to+id,s);return reload(to+id);};
 const {cell}=original(),master=reload('../../../../characters/player/xix/history/pre-armor-v11/CHR_XIX_IDLE');
 if(!cut(master,[0,0,128,128]).data.equals(cell.data)||!reload('v10/checks/idle').data.equals(cell.data))
   throw Error('Use the approved v14 pose');
-const fields=[
- ['open',[631,491],[485,330,312,208]],['bench',[312,394],[201,226,312,208]],
- ['steps',[650,363],[480,214,312,208]],['wood',[806,406],[700,230,312,208]],
- ['cart',[1073,466],[968,229,312,264]],['rain',[371,527],[220,413,312,208]],
- ['door',[650,303],[480,106,312,232]],['oak',[312,394],[49,211,312,228]],
- ['shade',[307,406],[201,226,312,208]]
-];
+const {fields,fx}=require('./framing.cjs');
 const study=process.argv.includes('--study');
 const names=fs.readdirSync(path.join(dir,'v10','layers')).filter(n=>n.endsWith('.png')).sort();
-const fx=[3,4,7,11,16,17,20,28,29,30,31],copy=s=>cut(s,[0,0,W,H]);
+const copy=s=>cut(s,[0,0,W,H]);
 if(names.length!==32)throw Error('Check v10 environment layers');
 let lit=paper().s,plain=paper().s;
 const base=paper().s,basePlain=paper().s;

@@ -25,7 +25,7 @@
 | 06 道具与装备 | [系统设计](./06_items/nywm_ItemSystem.md) · [完整物品库](./06_items/nywm_ItemCatalog.md) · [人物专属物品](./06_items/nywm_CharacterItems.md) · [组织配装](./06_items/nywm_OrganizationLoadouts.md) |
 | 06 装备美术 | [像素美术规范](./06_items/nywm_EquipmentArt.md) · [定稿图鉴](./06_items/atlas/nywm_EquipmentAtlas_Pixel.png) |
 | 07 成长 | [成长系统](./07_growth/nywm_GrowthSystem.md) · [PNG 图](./07_growth/diagrams/nywm_GrowthSystem.png) · [SVG 图](./07_growth/diagrams/nywm_GrowthSystem.svg) |
-| 08 角色 | [分章人物志](./08_characters/nywm_charactersList.md) · [角色美术规范](./08_characters/nywm_CharacterArt.md) · [离线图鉴](./08_characters/nywm_characters.html) · [帧表索引](./08_characters/sprites/index.json) |
+| 08 角色 | [分章人物志](./08_characters/nywm_charactersList.md) · [角色美术规范](./08_characters/nywm_CharacterArt.md) · [十九定稿与返修取舍](./08_characters/nywm_CharacterArt.md#返修时如何取舍) · [离线图鉴](./08_characters/nywm_characters.html) · [帧表索引](./08_characters/sprites/index.json) |
 | 09 音频 | [音效设计](./09_audio/nywm_Audio.md)（待补充） |
 | 99 记录 | [开发记录](./99_records/nywm_record.md) |
 

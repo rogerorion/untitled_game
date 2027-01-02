@@ -15,7 +15,9 @@ function save(name,canvas){fs.writeFileSync(out+name+'.png',canvas.toBuffer('ima
 async function bake(){
     await require('./art/sanctuary/pack.cjs')();
     if(process.argv.includes('--sanctuary'))return;
+    require('./art/journey-xix.cjs')();
     const art={},dir='assets/resources/vigil/';
+    art.xixStops=await loadImage('source-assets/art/characters/player/xix/final/CHR_XIX_STOPS.png');
     for(const file of fs.readdirSync(dir).filter(x=>x.endsWith('.png')))
         art[file.slice(0,-4)]=await loadImage(dir+file);
     for(let i=0;i<4;i++)save('intro'+i,new Plate().paint(art,i));

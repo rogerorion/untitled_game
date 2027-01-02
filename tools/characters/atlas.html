@@ -54,8 +54,8 @@ nav{display:flex;flex-direction:column;min-width:0}
 .scene{position:relative;flex:1;min-width:0;overflow:hidden;isolation:isolate;background:#262327}
 .scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b0d10bb,transparent 21%,transparent 76%,#0d0f12bd),radial-gradient(ellipse at center,transparent 43%,#100f1440 76%,#0a0c11bf)}
 .world{width:100%;height:100%;position:absolute;inset:0;z-index:-2}
-.sprite{position:absolute;top:83%;left:50%;transform:translate(-50%,-78.125%);width:var(--size);height:var(--size)}
-.shadow{position:absolute;z-index:-1;top:83%;left:50%;width:calc(var(--size)*.47);height:5%;background:radial-gradient(ellipse,#0f0b10ef 20%,#100b14af 50%,transparent 70%);transform:translate(-50%,-50%)}
+.sprite{position:absolute;top:var(--feet);left:50%;transform:translate(var(--offset-x),var(--offset-y));width:var(--frame-w);height:var(--frame-h)}
+.shadow{position:absolute;z-index:-1;top:var(--feet);left:50%;width:var(--shadow-w);height:5%;background:radial-gradient(ellipse,#0f0b10ef 20%,#100b14af 50%,transparent 70%);transform:translate(-50%,-50%)}
 .yard .world,.yard .shadow{display:none}
 body:not(.closeup) .yard .sprite{width:var(--yard-width);height:auto;top:50%;transform:translate(-50%,-50%)}
 .yard:after{background:linear-gradient(#0b0d10df,transparent 16%,transparent 84%,#0d0f12df)}
@@ -152,7 +152,6 @@ kbd{display:inline-block;font:13px Georgia;border:1px solid var(--line);padding:
 #search::placeholder{color:#a49f92}
 .tabs{display:flex;gap:3px}.tabs button{font-size:13px;padding:5px 1px;flex:1;white-space:nowrap}
 #empty{color:var(--muted);text-align:center;padding:14px}
-.sprite{transform:translate(-50%,-82.03125%)}
 .paper{display:flex;flex-direction:column}
 .paper>*{flex:none}
 .titleline h2{font-size:clamp(24px,2.2vw,38px)}
@@ -161,8 +160,9 @@ h2.long{font-size:clamp(22px,1.8vw,32px)}
 #colors{height:15px}
 #story{line-height:1.8}
 .paper .label{margin-top:22px}
-#inspect{margin-top:auto;padding-top:21px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#inspect canvas{width:104px;height:104px;border:1px solid var(--line);background:#111314;box-sizing:content-box}
+#inspect{margin-top:auto;padding-top:21px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#inspect .original{overflow:auto;max-width:100%;border:1px solid var(--line);background:#111314}
+#inspect canvas{display:block}
 #inspect a{display:block;margin-top:6px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 #inspect div{font-size:13px;color:var(--muted)}
 #counter{font:13px Georgia;color:var(--gold);min-width:40px;white-space:nowrap}
@@ -276,7 +276,7 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
   <h3 class="label"><i class="diamond"></i><span id="cue"></span></h3><p id="note"></p>
   <details id="later" hidden><summary></summary><p></p></details>
   <details id="study" hidden><summary></summary><figure><img alt=""><figcaption></figcaption></figure></details>
-  <div id="inspect"><canvas id="actual" width="104" height="104" aria-label="原始像素预览"></canvas><div>原寸预览 · 1×<br>128 × 128 像素<a id="save" download>下载透明帧表 ↓</a></div></div>
+  <div id="inspect"><div class="original"><canvas id="actual" aria-label="原始像素预览"></canvas></div><div>原寸预览 · 1×<br><span id="dimensions"></span><a id="save" download>下载透明帧表 ↓</a></div></div>
 </article>
 </div>
 </main>
@@ -286,6 +286,7 @@ summary{cursor:pointer}details img{width:min(100%,256px);display:block;margin:au
 'use strict';
 (()=>{
 const people=/* DATA */;
+const defaultFrame=/* FRAME */;
 /* PIXELS */
 
 /* LANDSCAPE */

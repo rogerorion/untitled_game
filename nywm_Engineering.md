@@ -38,7 +38,7 @@
 - [requirements/](./requirements/) 按两位编号和小写英文主题归类。新增设计文档时更新[索引](./requirements/README.md)。[故事总览](./requirements/01_story/overview/)存放大纲、流程图和章节规范，剧本与本章人物关系图同放在 `01_story/chapterNN/`。地图设计图按 `02_maps/world/` 或 `02_maps/chapterNN/` 分组，采用中的图片放 `current/`，保留的旧稿放 `history/vNN/`。
 - [source-assets/](./source-assets/) 存放离线制作源文件。修改[圣所庭院源图](./source-assets/art/sanctuary/court.png)后通过导出工具更新[运行副本](./assets/resources/sanctuary/court.png)。配音母版仍在 [assets/VigilVoices.json](./assets/VigilVoices.json)。
 - [ai/](./ai/) 存放 AI 相关资料。`ai/knowledge/` 下的 `topics/` 存专题说明，`entities/` 存重点档案，`generated/` 存可重建索引，`reviews.json` 记录复核依据。新设计仍在 `requirements/` 维护。
-- [tools/](./tools/) 按用途分为 `art/`、`characters/`、`audio/`、`knowledge/`、`checks/` 和 `build/`。地图导出总入口保留为 [pack.cjs](./tools/pack.cjs)，常用命令集中在 [tools/package.json](./tools/package.json)。`tools/build/` 存放调试工具，根目录的 `build/` 存放构建产物。
+- [tools/](./tools/) 按用途分为 `art/`、`characters/`、`audio/`、`knowledge/`、`checks/` 和 `build/`。圣所、旧旅程主角、地图与序幕的导出总入口保留为 [pack.cjs](./tools/pack.cjs)，常用命令集中在 [tools/package.json](./tools/package.json)。`tools/build/` 存放调试工具，根目录的 `build/` 存放构建产物。
 - 整理外围文件时同步核对文档相对链接、命令示例、工具的输入与输出、检查脚本和忽略规则。留意目录大小写及相对路径的起点。离线输入移位时保持游戏运行资源的输出路径稳定。
 
 ### 脚本与预制体目录
@@ -100,11 +100,14 @@ assets/
 
 首次使用需要开发依赖的离线工具时，从项目根目录运行 `npm ci --prefix tools` 安装依赖。知识库命令只需 Node.js。
 
-1. 制作角色图鉴和帧表时，从工程根目录运行 `npm --prefix tools run characters`，输出到 [08_characters/](./requirements/08_characters/)。更新各章人物关系图时，运行 `node tools/characters/relations.cjs`，该工具读取离线角色图鉴。
-2. 修改地图或序幕美术后，运行 `npm --prefix tools run pack`（等同于 `node tools/pack.cjs`）。工具使用 Node.js、TypeScript 和 `@napi-rs/canvas` 离线导出圣所资源、底图、物件图集、碰撞数据和序幕插画。绘制工具位于 [tools/art/](./tools/art/)，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
-3. 只更新圣所时，运行 `npm --prefix tools run pack -- --sanctuary`。[圣所导出工具](./tools/art/sanctuary/pack.cjs)读取庭院源图、[角色帧表](./requirements/08_characters/sprites/)、[序章](./requirements/01_story/chapter00/nywm_Chapter00_Prologue.md)和[第一章](./requirements/01_story/chapter01/nywm_Chapter01.md)。角色帧表有变动时先完成角色导出。
-4. 更换配音母版后，运行 `npm --prefix tools run audio` 生成配乐、逐句音频、索引和[导出签名](./tools/audio/audio-export.json)。可用 `node tools/audio/export-audio.cjs` 并在首个参数指定 FFmpeg 可执行文件路径。更新音效参数后，同步修改[音效导出工具](./tools/audio/export-effects.cjs)并运行 `npm --prefix tools run effects`。
-5. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
+1. 制作角色图鉴和帧表时，从工程根目录运行 `npm --prefix tools run characters`，输出到 [08_characters/](./requirements/08_characters/)。单独扩展某个造型的帧格见[工程首页](./README.md#为单个造型扩展图鉴画布)。更新各章人物关系图时，运行 `node tools/characters/relations.cjs`，该工具读取离线角色图鉴。
+2. 地图或序幕变更时运行 `npm --prefix tools run pack`（等同于 `node tools/pack.cjs`）。[全量导出](./tools/pack.cjs)依次更新圣所、旧旅程的十九、序幕插画、地图底图与物件图集、含碰撞信息的 [MapData.ts](./assets/script/map/MapData.ts)。即使只改了地图，也会重写下文列出的三张主角图。导出使用 Node.js、TypeScript 和 `@napi-rs/canvas`。绘制工具位于 [tools/art/](./tools/art/)，不参与游戏运行。修改地图布局时同时检查碰撞和寻路。
+3. 只更新圣所时，运行 `npm --prefix tools run pack -- --sanctuary`，导出后即停止。[圣所导出工具](./tools/art/sanctuary/pack.cjs)读取庭院源图、[角色帧表](./requirements/08_characters/sprites/)、[序章](./requirements/01_story/chapter00/nywm_Chapter00_Prologue.md)和[第一章](./requirements/01_story/chapter01/nywm_Chapter01.md)。角色帧表有变动时先完成角色导出。
+4. 只更新旧旅程的十九时，运行 `node tools/art/journey-xix.cjs`。[该工具](./tools/art/journey-xix.cjs)从[开盔母版](./source-assets/art/characters/player/xix/README.md#正式素材与导出)和动作源稿生成 [vigil/](./assets/resources/vigil/) 下的 `walk.png`（静立、行走、站定和头像）、`strike.png`（出剑）、`fallen.png`（倒地）。旧旅程与圣所共用 [xix-idle.json](./assets/resources/sanctuary/xix-idle.json)。若改动静立时序或头像裁切，还需导出圣所。
+5. 更换配音母版后，运行 `npm --prefix tools run audio` 生成配乐、逐句音频、索引和[导出签名](./tools/audio/audio-export.json)。可用 `node tools/audio/export-audio.cjs` 并在首个参数指定 FFmpeg 可执行文件路径。更新音效参数后，同步修改[音效导出工具](./tools/audio/export-effects.cjs)并运行 `npm --prefix tools run effects`。
+6. Creator 导入完成后核对资源引用，提交资源时带上 Creator 生成的对应 `.meta`。
+
+**扩框后的游戏接入。** [圣所人物图集](./source-assets/nywm_ArtManifest.md#圣所帧表对照)取用九张基础帧表，单人帧格固定为 128 × 128。若其中某个造型在图鉴中扩框或改变脚点，圣所导出会在写入前停止并提示角色编号。全量导出也会停在这一步。其他造型的扩框不影响圣所。[旧旅程主角](./source-assets/nywm_ArtManifest.md#共享图集)另由 128 × 128 的母版帧拼成。把新规格接入游戏时，按实际使用处同步适配图集、脚点、头像裁切和游戏取帧。
 
 ### 回归检查（仅在用户要求时执行）
 

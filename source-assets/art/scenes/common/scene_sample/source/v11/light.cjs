@@ -1,10 +1,10 @@
 'use strict';
-// Lighting keys are authored in the v14 cell's coordinate system. Each
+// Lighting keys use the common 128 px cell of both standing poses. Each
 // output pixel is an opaque swatch to be placed OVER a pristine base pose.
 // There is no interpolation, global tint or modification of the silhouette.
 const {paper,original}=require('../paper.cjs');
 const {shadow}=require('../v10/shadow.cjs');
-const {cell,anchor}=original();
+const archived=original();
 const iron='20232f 2e3948 485a6a 698798 9fb9bf e8f2e0';
 const fabric='301925 49202b 682733 8b3740 ae5150';
 const skin='482628 78382a ab583b cd7950 e89f69 f8c48a d6cebb';
@@ -73,7 +73,7 @@ function key(x,y,stage){
   if((x<68&&y<=67)||bounce||(x>70&&y<=45)||x<49||y>97)return indirect;
   return null;
 }
-function actor(name,foot){
+function actor(name,foot,{cell,anchor}=archived){
   const [mode,strength]=setups[name];
   const [x,y]=foot,ox=x-anchor[0],oy=y-anchor[1];
   const raw=paper().s,light=paper().s;

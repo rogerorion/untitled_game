@@ -96,7 +96,7 @@ lookout 村口望风人 F flax ash soot wet collar 72 11 4 8 1 2 1490|紧领麻�
 `);
 group(1,'教会骑士院 · 授徽',`
 veteran 授徽的老骑士 K steel red bone whiskers badge 79 14 1 9 -2 3 1225|灰眉　徽绳　制式铜徽|在教会骑士院受训时，老骑士挨个为新兵挂上铜徽。|横移小步，双手分开绳圈。
-recruit 十九·初入伍 K ice red soot crop belt 78 12 -1 9 0 4 901|新甲　干净下颌|还没守过头一夜，胸前的日冠也是新的。|脖子绷直，手指贴在新扣好的皮带上。
+recruit 十九·初入伍 K ice red soot crop belt 92 14 0 9 0 4 901|新甲　干净下颌|还没守过头一夜，胸前的日冠也是新的。|脖子绷直，手指贴在新扣好的皮带上。
 `);
 group(1,'荒村 · 西栅',`
 fork 持叉人 F moss flax boots crop fork 78 13 -1 8 2 4 1005|硬短发　短褂　铁叉|他肯跟十九去山堡，只求等车走远。十九刚迈向墙边豁口，叉尖就抵住了胸甲。|瘦颊一边有笑窝，扛土磨白了肩缝。两手一前一后平握长柄。
@@ -110,7 +110,7 @@ group(1,'往年 · 追捕',`
 partner 同行追捕骑士 K steel blue boots temples hip 80 13 3 9 -2 5 897|高束皮带　佩剑|往年两人一同出来，一个开口，另一个就该绕到前面去了。|侧着肩走，手掌压住剑鞘。
 `);
 group(1,'荒村 · 西祭台',`
-wounded 十九·左肩受伤 K ice red soot helm sword 79 14 0 10 1 3 1210|左肩甲裂口　日冠铜徽　旧披风|斧刃劈歪了左肩甲。车轴在栅外又响了，他把右耳转向那边。|左肩压低，甲叶咬在一起。左臂贴紧身体，右手仍能拔剑。靴面沾了一小块湿泥。
+wounded 十九·左肩受伤 K ice red soot helm sword 95 14 0 10 1 3 1210|左肩甲裂口　日冠铜徽　旧披风|斧刃劈歪了左肩甲。车轴在栅外又响了，他把右耳转向那边。|左肩压低，甲叶咬在一起。左臂贴紧身体，右手仍能拔剑。靴面沾了一小块湿泥。
 `);
 group(1,'石阶 · 姿势参考',`
 helper 身后扶人者 F soot umber bone temples reach 74 12 3 8 -1 4 1070|灰鬓　粗呢袖　方补丁|承托姿势参考。正文由两名修士抬人，这一姿势供抬肩者参考。|重心靠前，双臂微曲。外衣没有身份标志。
@@ -181,7 +181,7 @@ group(2,'旧渡口 · 问甲',`
 forge 西山老铁匠 C ash boots bone full tongs 76 15 2 9 -2 3 1250|灰胡子　高皮裙　铁钳|那身旧甲，他前后改过五回。|老人记忆中的模样。一眼半闭，指腹摸着肩片的接缝。
 `);
 group(2,'上游纤道 · 晨雾渐散',`
-towpath 十九·离渡 K ice red soot helm sword 79 14 0 10 1 3 1150|右食指根包布　旧皮条　新肩片|离渡时，老人把新肩片绑在他背上。试走几步，结又往右挪了挪，避开左肩挨过斧子的地方。|左肩甲内衬已垫好碎布。右手套破了，布条绕过食指根，露出拇指。肩片跟着步子轻晃。
+towpath 十九·离渡 K ice red soot helm sword 95 14 0 10 1 3 1150|右食指根包布　旧皮条　新肩片|离渡时，老人把新肩片绑在他背上。试走几步，结又往右挪了挪，避开左肩挨过斧子的地方。|左肩甲内衬已垫好碎布。右手脱下破手套，布条绕过食指根，露出拇指。肩片跟着步子轻晃。
 `);
 
 // These labels describe the source of a depiction, not a different identity.
@@ -205,6 +205,17 @@ const later={
   elder:['本章后续 · 相认与道别','他抱怨十九又在数到二时抢着抬。灯下露出旧甲的凹痕，十九才叫出「四十二」。他每次出剑前都低头看脚，晚半拍。临别穿靴时，他两次说出本名「安东」。'],
   shell:['本章后续 · 破甲','三招跟老人相同，偏偏少了低头的半拍。直到头盔撞落，才看见石膏和空腔。右臂折断，空甲只剩左手能撑石。湿像始终留在船棚。'],
 };
+// Extra space belongs to a specific appearance, not to its whole model.
+// Coordinates are relative to the new frame. Leave crops out to follow the feet.
+const frameOverrides={
+  // king: {width:128,height:160,anchor:[64,137]},
+};
+for(const [id,layout] of Object.entries(frameOverrides)){
+  const p=people.find(person=>person.id===id);
+  if(!p)throw Error('Unknown frame override: '+id);
+  const {crop,walkCrop,...frame}=layout;
+  Object.assign(p,{frame,crop,walkCrop});
+}
 for(const p of people){
   p.kind=kindById.get(p.id)||'正篇';
   p.later=later[p.id];

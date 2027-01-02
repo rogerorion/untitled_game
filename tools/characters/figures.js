@@ -1215,7 +1215,8 @@ function paintActor(ctx,id,mode,progress,acting={}) {
     const bend=Math.sqrt(Math.max(0,upper*upper-along*along));
     const ex=sx+along*ux+bend*uy, ey=sy+along*uy-bend*ux;
     armPlate(sx,sy,ex,ey,false);
-    watchShoulder(sx+2*reach,sy-1);
+    if(acting.helper)acting.helper.shoulder(B,sx+2*reach,sy-1);
+    else watchShoulder(sx+2*reach,sy-1);
     armPlate(ex,ey,wx,wy,true);
     const turn=beat(.565,.673,.859,.96);
     const loose=Math.atan2(ey-wy,ex-wx)-.8+.22*release;
@@ -1321,6 +1322,7 @@ function paintActor(ctx,id,mode,progress,acting={}) {
     P(A[2],4,11,11,10,10,16,7,19,5,18);
     T(A[3],10,12,9,16,7,18);B(A[1],5,16,2,2);
     // Same vented steel, ear rivet and low crest as his full-face portrait.
+    if(acting.helper)return acting.helper.visor(B,dip,tuck);
     P(ink,-14,12+dip,-9,7+dip,0,4,7,5,13,9,11,12,5,11,-4,11+tuck,-14,15+dip);
     P(A[2],-13,12+dip,-9,8+dip,0,5,6,6,11,9,5,9,-4,10+tuck,-13,14+dip);
     P(A[3],-12,12+dip,-7,8+tuck,0,5,5,6,-4,9+tuck);
@@ -1336,6 +1338,7 @@ function paintActor(ctx,id,mode,progress,acting={}) {
     ctx.globalAlpha=cue(.36,.44);
     vigilTorso(sx,sy);
     vigilLegs();
+    acting.helper?.harness(B,sx,sy);
     if(acting.second){
       // On the second check the far hand searches the neck, the near one rests.
       const x=headX+1,y=headY+27;

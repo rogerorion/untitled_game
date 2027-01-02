@@ -5,6 +5,7 @@ import { landmarks, trials } from '../chapter/Street';
 import { Chapter, axis, direction } from '../chapter/Chapter';
 import { clamp, VW, VH, W, H } from './PilgrimMap';
 import { box, jewel, light, shadow, Effects, Prop, ScenePool } from './MapLayer';
+import type { StandingCycle } from './sanctuary/SanctuaryStage';
 const cream = '#fff0c2', gold = '#ffd072', dark = '#261722', border = '#68372a', pale = '#fff6dd', rim = '#492739', ink = '#241f35', bronze = '#be7144';
 
 export class VigilView extends Chapter {
@@ -20,7 +21,11 @@ export class VigilView extends Chapter {
         bottom: number;
     })[] = [];
 
-    attachMap(terrain: Node, pool: ScenePool, world: Effects, overlay: Graphics) {
+    private standing!: StandingCycle;
+    get portraitCrop() { return this.standing.crop; }
+
+    attachMap(terrain: Node, pool: ScenePool, world: Effects, overlay: Graphics, idle: StandingCycle) {
+        this.standing = idle;
         this.terrain = terrain;
         this.pool = pool;
         this.world = world;
@@ -52,28 +57,38 @@ export class VigilView extends Chapter {
         c.image(key, frame * 32, strip ? 0 : dir * 32, 32, 32, x - 16, y - 23, 32, 32);
     }
 
-    player() {
+    player(cameraX: number, cameraY: number) {
         const c = this.world;
         c.save();
         if (this.invuln > 0 && Math.floor(this.t * 14) % 2 === 0)
             c.alpha = .58;
-        const frame = this.moving ? Math.floor(this.stride) % 4 : Math.floor(this.t * 2) % 2 * 2;
+        // 128px master shown in a 96px square on this camera only. Snap the
+        // origin after projection so the nearest-neighbour sample stays stable.
+        const pixel = VW / 1280, size = 96 * pixel;
+        const left = cameraX + Math.round((this.x - cameraX) / pixel - 64 * .75) * pixel;
+        const top = cameraY + Math.round((this.y - cameraY) / pixel - 105 * .75) * pixel;
+        const draw = (key: string, col: number, row: number) =>
+            c.image(key, col * 128, row * 128, 128, 128, left, top, size, size);
+        shadow(c, this.x, this.y, this.mode === 'death' ? 11 : 6, 2);
         if (this.mode === 'death')
-            this.actor('fallen', this.x, this.y, 0, 3, true);
+            draw('fallen', 0, 0);
         else if (this.attack > 0) {
             const n = clamp(Math.floor((.34 - this.attack) * 12), 0, 3);
-            if (this.face === 1)
-                this.actor('strike', this.x, this.y, 0, n, true);
-            else
-                this.actor('knight', this.x, this.y, this.face, 12 + n);
+            draw('strike', n, this.face);
             const [a, b] = axis[this.face];
             const r = Math.atan2(b, a);
             c.arc(this.x, this.y - 7, 13 + n * 3, '#eaffffc9', 1.4, r - 1.45 + n * .45, r - .45 + n * .55);
         }
-        else if (this.face === 1)
-            this.actor('walk', this.x, this.y, 0, frame, true);
-        else
-            this.actor('knight', this.x, this.y, this.face, frame);
+        else if (this.moving)
+            draw('walk', Math.floor(this.stride), 4 + this.face);
+        else if (this.face)
+            draw('walk', 2 + this.face, 3);
+        else {
+            // Journey packs the same 38 holds consecutively in twelve columns.
+            const phase = this.t * 1000 % this.standing.milliseconds;
+            const frame = this.standing.frames.findIndex(f => phase < f.end);
+            draw('walk', frame % 12, Math.floor(frame / 12));
+        }
         c.restore();
         if (this.dash > 0)
             for (let j = 0; j < 6; j++)
@@ -230,7 +245,7 @@ export class VigilView extends Chapter {
         const actors: Prop[] = this.scenery.filter(p => p.right >= X && p.left < X + VW && p.bottom >= Y && p.top < Y + VH);
         const actor = (x: number, y: number, draw: () => void) => actors.push({ x, y, draw });
         if (this.mode !== 'title')
-            actor(this.x, this.y, () => this.player());
+            actor(this.x, this.y, () => this.player(X, Y));
         if (this.forest)
             forestActors(this, actors);
         else if (this.street)

@@ -321,7 +321,7 @@ function crossing(){
   node(1575,295,'forge','西山老铁匠','老人指点十九去找他问甲',bond);
   node(185,630,'farmer','白眉老农','十九请他回荒村认人',bond);
   node(532,630,'ferry','赤脚后生','追问死者生前的习惯',bond);
-  hero('wounded','右手包扎，背着右肩片上山');
+  hero('towpath','右手包扎，背着右肩片上山');
   node(1228,630,'shell','雾中披甲人','出剑前不低头',foe);
   node(1575,630,'plaster','湿石膏像','眼睛未刻开，始终留在架上',clue);
   duo(185,1010,'lookout','lid','望风人、守门人','一人戴铜徽，一人还了守夜礼',bond);
@@ -369,7 +369,7 @@ const chapters=[
   ['chapter03/nywm_Chapter03',fortress]
 ];
 async function main(){
-  const ids='king envoy pope sort tie boat weigher priest xix chant clerk grain lamp debtor young mother monk novice boy wave farmer pull lookout fork axe lid cobbler sister elder forge ferry wounded shell plaster portrait broad page towpath';
+  const ids='king envoy pope sort tie boat weigher priest xix chant clerk grain lamp debtor young mother monk novice boy wave farmer pull lookout fork axe lid cobbler sister elder forge ferry shell plaster portrait broad page towpath';
   await Promise.all(ids.split(' ').map(async id=>{
     const uri=id==='plaster'?characters.get('shell').study.image:
       id==='page'?characters.get('back').study.image:characters.get(id).image;

@@ -7,6 +7,7 @@ import { JourneyPage } from '../ui/JourneyPage';
 import { pagePaths } from '../ui/PagePaths';
 import { Effects, ScenePool } from '../map/MapLayer';
 import { SanctuarySession } from '../chapter/sanctuary/SanctuarySession';
+import type { StandingCycle } from '../map/sanctuary/SanctuaryStage';
 const { ccclass, property } = _decorator;
 const sharedSheets = ['knight', 'walk', 'strike', 'fallen', 'icons', 'defeat', 'youth', 'scribe', 'peasant', 'man', 'villager', 'clerk'];
 const scale = 1280 / 384;
@@ -135,8 +136,9 @@ export class ChapterOne extends Component {
             // The title prefab owns its illustration. Do not show the old road while it loads.
             const paths = name === 'title' ? [] : name === 'intro' ?
                 [0, 1, 2, 3].map(i => 'scenery/intro' + i) : ['scenery/' + name, 'scenery/' + name + 'Props'];
-            const [index] = await Promise.all([
+            const [index, idle] = await Promise.all([
                 this.assets.load('sound/cues', JsonAsset),
+                name === 'title' || name === 'intro' ? undefined : this.assets.load('sanctuary/xix-idle', JsonAsset),
                 ...(name === 'title' ? [] : sharedSheets).map(id => this.assets.sheet('vigil/' + id)),
                 ...paths.map(path => next.sheet(path))
             ]);
@@ -154,7 +156,7 @@ export class ChapterOne extends Component {
                 terrain.getComponent(Sprite)!.spriteFrame = next.frame('scenery/' + name);
                 const pool = new ScenePool(field.getChildByName('Objects')!, this.spritePrefab, this.effectPrefab);
                 const atmosphere = field.getChildByName('Atmosphere')!.getComponent(Graphics)!;
-                this.chapter.attachMap(terrain, pool, new Effects(pool, this.assets, next), atmosphere);
+                this.chapter.attachMap(terrain, pool, new Effects(pool, this.assets, next), atmosphere, idle!.json as StandingCycle);
             }
             this.loaded = name;
             this.status.node.active = false;
