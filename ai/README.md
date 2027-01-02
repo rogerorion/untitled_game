@@ -25,6 +25,7 @@
 | 故事、剧本、分支、演出 | [故事](knowledge/topics/01_story.md) · [序章](knowledge/topics/01_story/chapter00.md) · [第一章](knowledge/topics/01_story/chapter01.md) · [第二章](knowledge/topics/01_story/chapter02.md) · [第三章](knowledge/topics/01_story/chapter03.md) | 大纲与规范必读、后续后果、图文同步 |
 | 路线、搭建、回访 | [地图](knowledge/topics/02_maps.md) · [场景](knowledge/topics/03_scenes.md) | 现用图与旧图局部例外、碰撞、遮挡、保留状态 |
 | 称呼、选项、配音、回放 | [对话](knowledge/topics/04_dialogue.md) · [音频](knowledge/topics/09_audio.md) | 揭露时点、静音、输入、目标体验与实装的差别 |
+| 调试场景、标题页入口 | [调试场景](knowledge/topics/10_DebugScene.md) | 区分搭建计划和已实现内容，核对上下方向、重复交谈与主线存档隔离 |
 | 招式、行囊、配装、掉落、升级 | [战斗](knowledge/topics/05_combat.md) · [道具与装备](knowledge/topics/06_items.md) · [成长](knowledge/topics/07_growth.md) | 起手条件、负重、实物去向、路线与重试 |
 | 人物身份、组织、造型和换装 | [角色](knowledge/topics/08_characters.md) · [全项目美术](knowledge/topics/00_art.md) · [装备](knowledge/topics/06_items.md) | 同名异人、角色帧表、装备图鉴与章节状态 |
 | 历史方案、评分与参考 | [开发记录](knowledge/topics/99_records.md) | 区分历史想法、现行规范和已实现内容 |

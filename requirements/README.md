@@ -27,6 +27,7 @@
 | 07 成长 | [成长系统](./07_growth/nywm_GrowthSystem.md) · [PNG 图](./07_growth/diagrams/nywm_GrowthSystem.png) · [SVG 图](./07_growth/diagrams/nywm_GrowthSystem.svg) |
 | 08 角色 | [分章人物志](./08_characters/nywm_charactersList.md) · [角色美术规范](./08_characters/nywm_CharacterArt.md) · [十九定稿与返修取舍](./08_characters/nywm_CharacterArt.md#返修时如何取舍) · [离线图鉴](./08_characters/nywm_characters.html) · [帧表索引](./08_characters/sprites/index.json) |
 | 09 音频 | [音效设计](./09_audio/nywm_Audio.md)（待补充） |
+| 10 调试场景 | [调试场景搭建计划 · 仓前小院「雨后斜阳」](./10_DebugScene/nywm_DebugScene.md) |
 | 99 记录 | [开发记录](./99_records/nywm_record.md) |
 
 ## 策划目录结构
@@ -58,6 +59,7 @@ requirements/
 ├── 08_characters/          人物志、角色美术规范和离线图鉴
 │   └── sprites/            角色帧表及 index.json 索引
 ├── 09_audio/               音效设计
+├── 10_DebugScene/          调试场景搭建计划与入口参考图
 └── 99_records/             开发记录
 ```
 

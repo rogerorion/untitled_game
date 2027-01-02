@@ -2,11 +2,11 @@
 
 [返回 AI 阅读导航](../../README.md) · 本页随索引重建，含剧情剧透。
 
-## 专题（11）
+## 专题（12）
 
 [美术生成、返修与实装](../topics/00_art.md) · [故事、章节与分支](../topics/01_story.md) · [地图、路线与视线](../topics/02_maps.md) · [场景搭建、换场与回访](../topics/03_scenes.md) · [对话、演出推进与历史回放](../topics/04_dialogue.md) · [战斗系统与交锋判定](../topics/05_combat.md)
 
-[道具、装备与物件交接](../topics/06_items.md) · [成长点、技艺与路线继承](../topics/07_growth.md) · [人物志、角色美术与动作](../topics/08_characters.md) · [音频、配音与重听](../topics/09_audio.md) · [开发记录与历史参考](../topics/99_records.md)
+[道具、装备与物件交接](../topics/06_items.md) · [成长点、技艺与路线继承](../topics/07_growth.md) · [人物志、角色美术与动作](../topics/08_characters.md) · [音频、配音与重听](../topics/09_audio.md) · [调试场景与仓前小院](../topics/10_DebugScene.md) · [开发记录与历史参考](../topics/99_records.md)
 
 ## 分章导航（4）
 
